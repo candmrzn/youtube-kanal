@@ -39,6 +39,9 @@ export const bolumSemasi = z
     sahneler: z.array(sahneSemasi).min(1),
     shorts: z.array(z.object({ ad: z.string(), etiket: z.string(), ilk: z.string(), son: z.string() })).optional(),
     kapaklar: z.array(z.object({ metin: z.string(), vurgu: z.string(), gorsel: z.string() })).optional(),
+    aciklama: z.object({ giris: z.string(), karakterler: z.string(), soru: z.string() }).optional(),
+    etiketler: z.array(z.string()).optional(),
+    muzik: z.string().optional(), // kanal/muzik/ altındaki dosya adı
   })
   .superRefine((b, ctx) => {
     const ids = new Set<string>();

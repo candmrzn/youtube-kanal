@@ -16,3 +16,6 @@ video-motoru/public/bolum/
 .ffmpeg-yolu
 public/_onizleme/
 !video-motoru/public/fonts/*
+!video-motoru/test/**/*.jpg
+!video-motoru/test/ornek-bolum/ses/_birlesik.wav
+.props/

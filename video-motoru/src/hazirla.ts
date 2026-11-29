@@ -1,0 +1,104 @@
+import { existsSync, lstatSync, mkdirSync, readFileSync, rmSync, symlinkSync } from "node:fs";
+import { relative, resolve } from "node:path";
+import { bolumOku } from "./bolumOku";
+import { varlikCoz } from "./varliklar";
+import { sahneKareleri } from "./kareler";
+import { guvenliKadraj } from "./hareket";
+import { gorselBoyutu } from "./gorselBoyutu";
+import { VARSAYILAN_KADRAJ, type Bolum } from "./sema";
+import type { Zamanlama } from "./zamanlama";
+import { FPS, type BolumProps, type BolumSahnesi } from "./bolumTipleri";
+
+export function zamanlamaOku(klasor: string, bolum: Bolum): Zamanlama {
+  const yol = `${klasor}/zamanlama.json`;
+  if (!existsSync(yol)) throw new Error(`${yol} yok — önce: cd video-motoru/hizalama && uv run python hizala.py ${klasor}`);
+  const z: Zamanlama = JSON.parse(readFileSync(yol, "utf8"));
+  const a = z.sahneler.map((s) => s.id).join(","), b = bolum.sahneler.map((s) => s.id).join(",");
+  if (a !== b) throw new Error("zamanlama.json sahneleri sahneler.json ile eşleşmiyor — hizala.py'yi yeniden çalıştır");
+  return z;
+}
+
+/** public/<hedef> → kaynak sembolik bağlantısı (varsa yenilenir). */
+export function baglantiKur(kaynak: string, hedef: string) {
+  mkdirSync(resolve(hedef, ".."), { recursive: true });
+  if (existsSync(hedef) || (() => { try { return lstatSync(hedef).isSymbolicLink(); } catch { return false; } })()) rmSync(hedef, { recursive: true, force: true });
+  symlinkSync(resolve(kaynak), hedef, "dir");
+}
+
+async function klipSuresi(yol: string): Promise<number | undefined> {
+  try {
+    const { getVideoMetadata } = await import("@remotion/renderer");
+    const m = await getVideoMetadata(yol);
+    return m.durationInSeconds ?? undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export async function hazirla(klasor: string, publicKlasor: string): Promise<{ bolum: Bolum; props: BolumProps; rapor: string[] }> {
+  klasor = resolve(klasor);
+  const bolum = bolumOku(klasor);
+  const z = zamanlamaOku(klasor, bolum);
+  const kok = `bolum/${bolum.bolum}`;
+  baglantiKur(klasor, `${publicKlasor}/${kok}`);
+
+  const rapor: string[] = [];
+  const varliklar = new Map(varlikCoz(bolum, klasor).map((v) => [v.sahneId, v]));
+  const kareler = new Map(sahneKareleri(z, FPS).map((k) => [k.id, k]));
+  const kirpmaUyarilari: string[] = [];
+
+  const sahneler: BolumSahnesi[] = [];
+  for (const sahne of bolum.sahneler) {
+    const v = varliklar.get(sahne.id)!;
+    const k = kareler.get(sahne.id)!;
+    const bs: BolumSahnesi = { sahne: { ...sahne }, ilk: k.ilk, sure: k.sure, tur: v.tur };
+    if (v.yol) bs.src = `${kok}/${relative(klasor, v.yol)}`;
+    if (v.tur === "gorsel" && v.yol) {
+      const boyut = gorselBoyutu(v.yol);
+      if (boyut) {
+        const g = guvenliKadraj(sahne.kadraj ?? VARSAYILAN_KADRAJ, boyut.genislik);
+        if (g.uyari) {
+          bs.sahne.kadraj = g.kadraj;
+          kirpmaUyarilari.push(`${sahne.id}: ${g.uyari}`);
+        }
+      }
+    }
+    if (v.tur === "klip" && v.yol) {
+      const sn = await klipSuresi(v.yol);
+      if (sn) bs.klipSureKare = Math.max(1, Math.floor(sn * FPS));
+    }
+    sahneler.push(bs);
+  }
+
+  const chapterBaslari: number[] = [];
+  bolum.sahneler.forEach((s, i) => {
+    if (i > 0 && s.chapter !== bolum.sahneler[i - 1].chapter) chapterBaslari.push(kareler.get(s.id)!.ilk);
+  });
+
+  const eksik = sahneler.filter((s) => s.tur === "eksik").map((s) => s.sahne.id);
+  rapor.push(`Eksik görseller (${eksik.length}): ${eksik.join(", ") || "yok"}`);
+  rapor.push(`Kırpma uyarıları (${kirpmaUyarilari.length}):`, ...kirpmaUyarilari.map((u) => "  " + u));
+  rapor.push(`Zamanlama uyarıları (${z.uyarilar.length}):`, ...z.uyarilar.map((u) => "  " + u));
+
+  const sesYolu = `${klasor}/ses/_birlesik.wav`;
+  if (!existsSync(sesYolu)) rapor.push("UYARI: ses/_birlesik.wav yok — video sessiz render edilecek");
+
+  let muzik: string | undefined;
+  if (bolum.muzik) {
+    const muzikKlasoru = resolve(klasor, "../../kanal/muzik");
+    if (existsSync(`${muzikKlasoru}/${bolum.muzik}`)) {
+      baglantiKur(muzikKlasoru, `${publicKlasor}/muzik`);
+      muzik = `muzik/${bolum.muzik}`;
+    } else rapor.push(`UYARI: müzik bulunamadı: kanal/muzik/${bolum.muzik}`);
+  }
+
+  const props: BolumProps = {
+    fps: FPS,
+    toplamKare: Math.round(z.sure * FPS),
+    sahneler,
+    chapterBaslari,
+    ses: existsSync(sesYolu) ? `${kok}/ses/_birlesik.wav` : undefined,
+    muzik,
+  };
+  return { bolum, props, rapor };
+}

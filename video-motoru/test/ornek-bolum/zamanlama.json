@@ -1,0 +1,6 @@
+{ "sure": 10.0, "uyarilar": ["S004: anlatımla eşleşme bulunamadı, zaman tahmin edildi"], "sahneler": [
+  { "id": "S001", "baslangic": 0.0, "bitis": 2.0 },
+  { "id": "S002", "baslangic": 2.0, "bitis": 4.0 },
+  { "id": "S003", "baslangic": 4.0, "bitis": 5.5 },
+  { "id": "S004", "baslangic": 5.5, "bitis": 8.0 },
+  { "id": "S005", "baslangic": 8.0, "bitis": 10.0 } ] }
