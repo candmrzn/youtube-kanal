@@ -59,6 +59,21 @@ const Yagmur: React.FC = () => {
   );
 };
 
+const Kar: React.FC = () => {
+  const f = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  return (
+    <AbsoluteFill>
+      {Array.from({ length: 90 }, (_, i) => {
+        const r = 2 + random(`k-r-${i}`) * 4;
+        const x = (random(`k-x-${i}`) * width + Math.sin((f + i * 20) / 25) * 12 + width) % width;
+        const y = (random(`k-y-${i}`) * height + f * (1.2 + random(`k-v-${i}`) * 1.8)) % height;
+        return <div key={i} style={{ position: "absolute", left: x, top: y, width: r, height: r, borderRadius: r, background: "rgba(255,255,255,0.85)" }} />;
+      })}
+    </AbsoluteFill>
+  );
+};
+
 const Sis: React.FC = () => {
   const f = useCurrentFrame();
   return (
@@ -86,7 +101,7 @@ const Gren: React.FC = () => {
   );
 };
 
-const ESLEME: Record<AtmosferTuru, React.FC> = { ampul: Ampul, toz: Toz, buhar: Buhar, yagmur: Yagmur, sis: Sis, gren: Gren };
+const ESLEME: Record<AtmosferTuru, React.FC> = { ampul: Ampul, toz: Toz, buhar: Buhar, yagmur: Yagmur, kar: Kar, sis: Sis, gren: Gren };
 
 /** gren her zaman açıktır (spec: tüm sahnelerde varsayılan). */
 export const AtmosferKatmanlari: React.FC<{ katmanlar?: AtmosferTuru[] }> = ({ katmanlar = [] }) => {

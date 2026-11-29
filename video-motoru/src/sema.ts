@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const hareketler = ["zoom-in", "zoom-out", "pan-sol", "pan-sag", "pan-yukari", "pan-asagi", "sabit"] as const;
-export const atmosferler = ["ampul", "toz", "buhar", "yagmur", "sis", "gren"] as const;
+export const atmosferler = ["ampul", "toz", "buhar", "yagmur", "kar", "sis", "gren"] as const;
 export const kartTurleri = ["takvim", "zaman-cizgisi", "ucret", "cubuk", "saat", "rota", "liste"] as const;
 
 export const kadrajSemasi = z.object({
@@ -38,7 +38,7 @@ export const bolumSemasi = z
     referanslar: z.array(z.object({ id: z.string(), ad: z.string(), prompt: z.string() })),
     sahneler: z.array(sahneSemasi).min(1),
     shorts: z.array(z.object({ ad: z.string(), etiket: z.string(), ilk: z.string(), son: z.string() })).optional(),
-    kapaklar: z.array(z.object({ metin: z.string(), vurgu: z.string(), gorsel: z.string() })).optional(),
+    kapaklar: z.array(z.object({ metin: z.string(), vurgu: z.string(), gorsel: z.string(), prompt: z.string().optional() })).optional(),
     aciklama: z.object({ giris: z.string(), karakterler: z.string(), soru: z.string() }).optional(),
     etiketler: z.array(z.string()).optional(),
     muzik: z.string().optional(), // kanal/muzik/ altındaki dosya adı

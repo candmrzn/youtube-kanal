@@ -1,0 +1,2610 @@
+{
+  "bolum": "01-london-milkman-1962",
+  "baslik": "What If You Were a Milkman in 1960s London?",
+  "damga": "1962 · LONDON",
+  "chapters": [
+    {
+      "no": 1,
+      "baslik": "Before You Woke Up"
+    },
+    {
+      "no": 2,
+      "baslik": "You'll Grow Into It"
+    },
+    {
+      "no": 3,
+      "baslik": "You Don't Need the Book"
+    },
+    {
+      "no": 4,
+      "baslik": "Little Thieves"
+    },
+    {
+      "no": 5,
+      "baslik": "Read Every Note Twice"
+    },
+    {
+      "no": 6,
+      "baslik": "They Know It's Friday"
+    },
+    {
+      "no": 7,
+      "baslik": "Extra Pint, Just in Case"
+    },
+    {
+      "no": 8,
+      "baslik": "The Milk Stands Up"
+    },
+    {
+      "no": 9,
+      "baslik": "Thank the Boy With the Red Scarf"
+    },
+    {
+      "no": 10,
+      "baslik": "People Will Always Want It at the Door"
+    },
+    {
+      "no": 11,
+      "baslik": "Everybody Gets One"
+    },
+    {
+      "no": 12,
+      "baslik": "One for the New Boy"
+    }
+  ],
+  "referanslar": [
+    {
+      "id": "R01",
+      "ad": "Hero character sheet",
+      "prompt": "Character sheet of a 19-year-old London milkman in 1962: slim, dark overcoat, peaked cap, signal red knitted scarf, dark trousers, gloves. Front view, side view and back view side by side on a plain light background, full body."
+    },
+    {
+      "id": "R02",
+      "ad": "Reg character sheet",
+      "prompt": "Character sheet of Reg, a stocky London milkman in his fifties in 1962: grey moustache, dark jacket, peaked cap, dark trousers, worn boots. Front, side and back views side by side on a plain light background, full body."
+    },
+    {
+      "id": "R03",
+      "ad": "Mrs Dunn character sheet",
+      "prompt": "Character sheet of Mrs Dunn, a tiny 81-year-old East London woman in 1962: white hair in a bun, grey cardigan over a dark dress, slippers. Front, side and back views on a plain light background, full body."
+    },
+    {
+      "id": "R04",
+      "ad": "Mrs Campbell character sheet",
+      "prompt": "Character sheet of Mrs Campbell, a Jamaican-born nurse in her thirties in 1962 London: navy nurse's cape over a white uniform, sensible shoes, handbag. Front, side and back views on a plain light background, full body."
+    },
+    {
+      "id": "R05",
+      "ad": "Mr Pike character sheet",
+      "prompt": "Character sheet of Mr Pike, a tall thin dairy depot foreman in 1962: brown warehouse coat, pencil behind his ear, clipboard. Front, side and back views on a plain light background, full body."
+    },
+    {
+      "id": "R06",
+      "ad": "Dennis character sheet",
+      "prompt": "Character sheet of Dennis, a skinny 13-year-old boy in 1963 London: oversized grey jumper, short trousers, cap too big for him. Front, side and back views on a plain light background, full body."
+    },
+    {
+      "id": "R07",
+      "ad": "Street reference",
+      "prompt": "Empty wide establishing view of a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962: identical brick terraces with stone doorsteps, dark painted front doors, chimney pots, cobbles, a cast-iron street lamp. Early morning light."
+    },
+    {
+      "id": "R08",
+      "ad": "Depot reference",
+      "prompt": "Empty wide establishing view of a 1962 London dairy depot yard: brick sheds, a row of electric milk floats parked and charging, stacks of wire milk crates, bare bulbs."
+    }
+  ],
+  "sahneler": [
+    {
+      "id": "S001",
+      "chapter": 1,
+      "anlatim": "Today, your milk waits in a fridge you walk past without looking.",
+      "prompt": "A modern supermarket chilled aisle at night, rows of plastic milk jugs under cold white light, nobody there. Wide shot. Main subject centered in the frame.",
+      "hareket": "pan-sag"
+    },
+    {
+      "id": "S002",
+      "chapter": 1,
+      "anlatim": "Nobody brings it. Nobody knows your name.",
+      "gorsel": "S001",
+      "kadraj": {
+        "x": 0.55,
+        "y": 0.5,
+        "zoom": 1.5
+      },
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S003",
+      "chapter": 1,
+      "anlatim": "In 1962, it came to your door before you woke up.",
+      "prompt": "Close-up of a worn stone doorstep of a terraced house at first light, two glass pint bottles with silver foil caps waiting beside a dark green front door with a brass letterbox. Frost on the step. Main subject centered in the frame.",
+      "referanslar": [
+        "R07"
+      ],
+      "atmosfer": [
+        "buhar"
+      ]
+    },
+    {
+      "id": "S004",
+      "chapter": 1,
+      "anlatim": "On every step in the street. On every street.",
+      "prompt": "Wide shot of a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 at first light, a pair of milk bottles on every doorstep down the whole row, chimneys smoking, wet cobbles. Main subject centered in the frame.",
+      "referanslar": [
+        "R07"
+      ],
+      "hareket": "pan-sag"
+    },
+    {
+      "id": "S005",
+      "chapter": 1,
+      "anlatim": "Left on the step by someone you never saw.",
+      "prompt": "A lone milkman seen from behind walking away down a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 in the dark, carrying a crate, lit by one street lamp. Only a red scarf shows colour. Main subject centered in the frame.",
+      "referanslar": [
+        "R01",
+        "R07"
+      ],
+      "hareket": "zoom-out",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S006",
+      "chapter": 1,
+      "anlatim": "A clink of glass. Footsteps. Then nothing.",
+      "gorsel": "S005",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.55,
+        "zoom": 1.5
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S007",
+      "chapter": 1,
+      "anlatim": "This time, you're the one who leaves it.",
+      "prompt": "Medium shot of the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) standing beside a small three-wheeled electric milk float with an open cab, loaded with wire crates of glass pint bottles with silver foil caps on a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 before dawn, breath visible in the cold air, looking down the street. Main subject centered in the frame.",
+      "referanslar": [
+        "R01",
+        "R07"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "buhar"
+      ]
+    },
+    {
+      "id": "S008",
+      "chapter": 2,
+      "anlatim": "March 1962. Hackney, East London. You are nineteen, and it is still dark.",
+      "kart": {
+        "tur": "takvim",
+        "veri": {
+          "ay": "March",
+          "yil": 1962
+        }
+      }
+    },
+    {
+      "id": "S009",
+      "chapter": 2,
+      "anlatim": "Your mother has knitted you a red scarf for the cold.",
+      "prompt": "A small 1962 kitchen lit by a single bulb before dawn. the young man's mother (forties, floral apron, hair in curlers) wraps a signal red knitted scarf around the neck of the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf). Kettle on the gas stove, steam. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "atmosfer": [
+        "ampul",
+        "buhar"
+      ]
+    },
+    {
+      "id": "S010",
+      "chapter": 2,
+      "anlatim": "She says it's so the dogs can see you coming.",
+      "gorsel": "S009",
+      "kadraj": {
+        "x": 0.45,
+        "y": 0.45,
+        "zoom": 1.5
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S011",
+      "chapter": 2,
+      "anlatim": "You walk to the dairy depot through streets that are still asleep.",
+      "prompt": "the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) walking alone along a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 in the dark, hands in pockets, every window dark, one street lamp. Main subject centered in the frame.",
+      "referanslar": [
+        "R01",
+        "R07"
+      ],
+      "hareket": "pan-sag",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S012",
+      "chapter": 2,
+      "anlatim": "The only other people awake are bakers, and men coming home from the night shift.",
+      "prompt": "Two tired factory workers in caps and donkey jackets walking home along a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 in the dark, lunch tins under their arms. Main subject centered in the frame.",
+      "referanslar": [
+        "R07"
+      ],
+      "hareket": "pan-sol",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S013",
+      "chapter": 2,
+      "anlatim": "The gates are already open.",
+      "prompt": "Tall iron gates of a dairy depot standing open at night, a yard beyond lit by bare bulbs, crates stacked high. Wide shot. Main subject centered in the frame.",
+      "referanslar": [
+        "R08"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S014",
+      "chapter": 2,
+      "anlatim": "Rows of floats sit in the yard, plugged in all night.",
+      "prompt": "Wide shot of a dairy depot yard at night: a long row of a small three-wheeled electric milk float with an open cab, loaded with wire crates of glass pint bottles with silver foil capss parked side by side, thick charging cables running to the wall, men loading crates. Main subject centered in the frame.",
+      "referanslar": [
+        "R08"
+      ],
+      "hareket": "pan-sag",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S015",
+      "chapter": 2,
+      "anlatim": "They don't roar like a lorry. They hum.",
+      "prompt": "Close-up of the front of an electric milk float at night, round headlamp glowing, crates of bottles behind, a thin charging cable plugged in. Main subject centered in the frame.",
+      "referanslar": [
+        "R08"
+      ],
+      "klip_prompt": "The headlamp flickers on and the float shudders very slightly as it powers up. Camera completely still. Keep the exact illustration style.",
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S016",
+      "chapter": 2,
+      "anlatim": "Glass rattles in a hundred crates at once.",
+      "prompt": "Close-up of stacked wire crates full of glass pint bottles with silver foil caps, gleaming under a bare bulb. Main subject centered in the frame.",
+      "referanslar": [
+        "R08"
+      ],
+      "hareket": "pan-yukari",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S017",
+      "chapter": 2,
+      "anlatim": "Men in caps shout numbers to each other across the yard.",
+      "gorsel": "S014",
+      "kadraj": {
+        "x": 0.6,
+        "y": 0.5,
+        "zoom": 1.4
+      },
+      "hareket": "pan-sol",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S018",
+      "chapter": 2,
+      "anlatim": "Nobody tells you what the numbers mean.",
+      "gorsel": "S016",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.3
+      },
+      "hareket": "zoom-out",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S019",
+      "chapter": 2,
+      "anlatim": "The yard smells of wet concrete and cold milk.",
+      "gorsel": "S014",
+      "kadraj": {
+        "x": 0.35,
+        "y": 0.6,
+        "zoom": 1.5
+      },
+      "hareket": "zoom-out",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S020",
+      "chapter": 2,
+      "anlatim": "Mr Pike, the foreman, hands you a cap that is one size too big.",
+      "prompt": "Mr Pike from the reference (tall thin foreman, brown warehouse coat, clipboard) handing a peaked cap to the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) in the depot yard at night. The cap is clearly too big. Main subject centered in the frame.",
+      "referanslar": [
+        "R05",
+        "R01",
+        "R08"
+      ],
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S021",
+      "chapter": 2,
+      "anlatim": "You'll grow into it, he says. Or you won't.",
+      "gorsel": "S020",
+      "kadraj": {
+        "x": 0.4,
+        "y": 0.4,
+        "zoom": 1.5
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S022",
+      "chapter": 2,
+      "anlatim": "He doesn't look up from his clipboard.",
+      "gorsel": "S020",
+      "kadraj": {
+        "x": 0.3,
+        "y": 0.45,
+        "zoom": 1.8
+      },
+      "hareket": "sabit",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S023",
+      "chapter": 2,
+      "anlatim": "Then he points across the yard. That's Reg. You're with Reg.",
+      "prompt": "Reg from the reference (stocky milkman in his fifties, grey moustache, dark jacket, peaked cap) lifting a crate of bottles onto a small three-wheeled electric milk float with an open cab, loaded with wire crates of glass pint bottles with silver foil caps in the depot yard at night, seen across the yard. Main subject centered in the frame.",
+      "referanslar": [
+        "R02",
+        "R08"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S024",
+      "chapter": 2,
+      "anlatim": "Reg is loading crates as if they weigh nothing.",
+      "gorsel": "S023",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.45,
+        "zoom": 1.5
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S025",
+      "chapter": 2,
+      "anlatim": "He looks at your cap. He looks at your scarf.",
+      "prompt": "Reg from the reference (stocky milkman in his fifties, grey moustache, dark jacket, peaked cap) looking the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) up and down beside the float, arms folded. Medium shot. Main subject centered in the frame.",
+      "referanslar": [
+        "R02",
+        "R01",
+        "R08"
+      ],
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S026",
+      "chapter": 2,
+      "anlatim": "Get in, he says. Mind the crates.",
+      "gorsel": "S025",
+      "kadraj": {
+        "x": 0.55,
+        "y": 0.45,
+        "zoom": 1.4
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S027",
+      "chapter": 3,
+      "anlatim": "Reg has worked this round for twenty years.",
+      "prompt": "Reg from the reference (stocky milkman in his fifties, grey moustache, dark jacket, peaked cap) driving a small three-wheeled electric milk float with an open cab, loaded with wire crates of glass pint bottles with silver foil caps standing up in the open cab, one hand on the tiller, rolling down a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 in the dark. Main subject centered in the frame.",
+      "referanslar": [
+        "R02",
+        "R07"
+      ],
+      "hareket": "pan-sag",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S028",
+      "chapter": 3,
+      "anlatim": "He hands you the order book.",
+      "prompt": "Close-up of a weathered hand passing a thick hard-backed order book with a rubber band around it to a younger gloved hand. Night. Main subject centered in the frame.",
+      "referanslar": [
+        "R02",
+        "R01"
+      ]
+    },
+    {
+      "id": "S029",
+      "chapter": 3,
+      "anlatim": "Then he takes it straight back.",
+      "gorsel": "S028",
+      "kadraj": {
+        "x": 0.6,
+        "y": 0.5,
+        "zoom": 1.4
+      },
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S030",
+      "chapter": 3,
+      "anlatim": "You don't need the book, he says. You need the street.",
+      "prompt": "Reg from the reference (stocky milkman in his fifties, grey moustache, dark jacket, peaked cap) pointing down a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 from the float, the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) beside him following his gaze. Dark, a few lit windows. Main subject centered in the frame.",
+      "referanslar": [
+        "R02",
+        "R01",
+        "R07"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S031",
+      "chapter": 3,
+      "anlatim": "The float moves at walking pace.",
+      "prompt": "Wide shot: a small three-wheeled electric milk float with an open cab, loaded with wire crates of glass pint bottles with silver foil caps creeping along a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 in the dark, Reg from the reference (stocky milkman in his fifties, grey moustache, dark jacket, peaked cap) driving standing, the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) walking beside it carrying a crate. Main subject centered in the frame.",
+      "referanslar": [
+        "R02",
+        "R01",
+        "R07"
+      ],
+      "klip_prompt": "The float rolls slowly forward from left to right and the young man walks beside it carrying the crate. Camera static. Keep the exact illustration style.",
+      "hareket": "pan-sag",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S032",
+      "chapter": 3,
+      "anlatim": "You walk beside it with a crate in each hand.",
+      "gorsel": "S031",
+      "kadraj": {
+        "x": 0.55,
+        "y": 0.55,
+        "zoom": 1.5
+      },
+      "hareket": "pan-sag",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S033",
+      "chapter": 3,
+      "anlatim": "The glass is cold through your gloves.",
+      "prompt": "Close-up of two gloved hands gripping the wire handle of a crate of glass milk bottles, breath vapour in the cold air. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "atmosfer": [
+        "buhar"
+      ]
+    },
+    {
+      "id": "S034",
+      "chapter": 3,
+      "anlatim": "Your breath hangs in front of you like smoke.",
+      "gorsel": "S033",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.35,
+        "zoom": 1.5
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "buhar"
+      ]
+    },
+    {
+      "id": "S035",
+      "chapter": 3,
+      "anlatim": "Reg calls out the houses without looking at them.",
+      "gorsel": "S027",
+      "kadraj": {
+        "x": 0.45,
+        "y": 0.45,
+        "zoom": 1.5
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S036",
+      "chapter": 3,
+      "anlatim": "Number two, one pint. Number four, two. Number six, a half.",
+      "prompt": "Low angle view along the doorsteps of a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 at night, front doors receding into darkness, one step lit by a street lamp. Main subject centered in the frame.",
+      "referanslar": [
+        "R07"
+      ],
+      "hareket": "pan-sag",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S037",
+      "chapter": 3,
+      "anlatim": "He hasn't opened the book in years.",
+      "gorsel": "S028",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.2
+      },
+      "hareket": "zoom-out"
+    },
+    {
+      "id": "S038",
+      "chapter": 3,
+      "anlatim": "Every house tells you what it wants.",
+      "prompt": "A row of doorsteps along a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 at night: some with one empty bottle, some with two, one with a rolled note in a bottle neck. Main subject centered in the frame.",
+      "referanslar": [
+        "R07"
+      ],
+      "hareket": "pan-sag",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S039",
+      "chapter": 3,
+      "anlatim": "One empty bottle on the step means one pint.",
+      "gorsel": "S038",
+      "kadraj": {
+        "x": 0.3,
+        "y": 0.6,
+        "zoom": 1.8
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S040",
+      "chapter": 3,
+      "anlatim": "Two empties mean two.",
+      "gorsel": "S038",
+      "kadraj": {
+        "x": 0.55,
+        "y": 0.6,
+        "zoom": 1.8
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S041",
+      "chapter": 3,
+      "anlatim": "A note rolled into the neck means read me.",
+      "prompt": "Close-up of a paper note rolled up and pushed into the neck of an empty milk bottle on a stone step, lit by a street lamp. Main subject centered in the frame.",
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S042",
+      "chapter": 3,
+      "anlatim": "At number fourteen, the note says two extra today, please.",
+      "prompt": "Close-up over the shoulder of the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) unrolling a small handwritten note under a street lamp. The writing is not legible. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S043",
+      "chapter": 3,
+      "anlatim": "Grandson visiting.",
+      "gorsel": "S042",
+      "kadraj": {
+        "x": 0.55,
+        "y": 0.5,
+        "zoom": 1.6
+      },
+      "hareket": "sabit",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S044",
+      "chapter": 3,
+      "anlatim": "You set down three.",
+      "prompt": "Close-up of a gloved hand setting a third glass pint bottle down beside two others on a stone doorstep, beside a dark green door. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "klip_prompt": "The gloved hand sets the third bottle down gently and withdraws out of frame. Camera completely still. Keep the exact illustration style."
+    },
+    {
+      "id": "S045",
+      "chapter": 3,
+      "anlatim": "Reg picks one back up without a word.",
+      "prompt": "Reg from the reference (stocky milkman in his fifties, grey moustache, dark jacket, peaked cap) bending down and picking one milk bottle back up from a doorstep, the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) watching, confused. Main subject centered in the frame.",
+      "referanslar": [
+        "R02",
+        "R01"
+      ],
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S046",
+      "chapter": 3,
+      "anlatim": "Two extra, he says. Not three. Mrs Dunn counts.",
+      "gorsel": "S045",
+      "kadraj": {
+        "x": 0.4,
+        "y": 0.4,
+        "zoom": 1.5
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S047",
+      "chapter": 3,
+      "anlatim": "At the corner, the bakery lights are already on.",
+      "prompt": "A small corner bakery at the end of a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 before dawn, warm yellow light spilling from the window onto the pavement, steam on the glass. Main subject centered in the frame.",
+      "referanslar": [
+        "R07"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul",
+        "buhar"
+      ]
+    },
+    {
+      "id": "S048",
+      "chapter": 3,
+      "anlatim": "Reg sends you in to ask for a long weight.",
+      "prompt": "Reg from the reference (stocky milkman in his fifties, grey moustache, dark jacket, peaked cap) on the float gesturing towards the bakery door, the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) nodding seriously. Main subject centered in the frame.",
+      "referanslar": [
+        "R02",
+        "R01"
+      ],
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S049",
+      "chapter": 3,
+      "anlatim": "The baker nods. He tells you to stand by the counter.",
+      "prompt": "Inside a small 1962 bakery: a big baker in a white apron and flour-dusted arms leaning on the counter, the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) standing stiffly by the counter, trays of loaves behind. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "atmosfer": [
+        "ampul",
+        "toz"
+      ]
+    },
+    {
+      "id": "S050",
+      "chapter": 3,
+      "anlatim": "So you stand there.",
+      "gorsel": "S049",
+      "kadraj": {
+        "x": 0.65,
+        "y": 0.5,
+        "zoom": 1.5
+      },
+      "hareket": "sabit",
+      "atmosfer": [
+        "ampul",
+        "toz"
+      ]
+    },
+    {
+      "id": "S051",
+      "chapter": 3,
+      "anlatim": "The bread comes out of the oven. The clock ticks.",
+      "prompt": "Close-up of a round wall clock above trays of fresh bread in a bakery, warm steam rising. Main subject centered in the frame.",
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "buhar"
+      ]
+    },
+    {
+      "id": "S052",
+      "chapter": 3,
+      "anlatim": "After five minutes, he asks if that was long enough.",
+      "gorsel": "S049",
+      "kadraj": {
+        "x": 0.35,
+        "y": 0.45,
+        "zoom": 1.6
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul",
+        "toz"
+      ]
+    },
+    {
+      "id": "S053",
+      "chapter": 3,
+      "anlatim": "Outside, Reg is laughing so hard the float shakes.",
+      "prompt": "Reg from the reference (stocky milkman in his fifties, grey moustache, dark jacket, peaked cap) doubled over with laughter in the cab of a small three-wheeled electric milk float with an open cab, loaded with wire crates of glass pint bottles with silver foil caps outside the bakery, slapping the side of the float. Main subject centered in the frame.",
+      "referanslar": [
+        "R02"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S054",
+      "chapter": 3,
+      "anlatim": "Everybody gets one, he says.",
+      "gorsel": "S053",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.45,
+        "zoom": 1.5
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S055",
+      "chapter": 4,
+      "anlatim": "By the time you reach the last street, the sky has gone grey.",
+      "prompt": "Wide shot of a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 at grey dawn, the first lights coming on in windows, the milk float small in the distance. Main subject centered in the frame.",
+      "referanslar": [
+        "R07"
+      ],
+      "hareket": "pan-sag"
+    },
+    {
+      "id": "S056",
+      "chapter": 4,
+      "anlatim": "Curtains move. Doors open a crack.",
+      "prompt": "A front door of a terraced house opening a crack at dawn, a hand in a dressing-gown sleeve reaching down for the milk bottles on the step. Main subject centered in the frame.",
+      "referanslar": [
+        "R07"
+      ],
+      "klip_prompt": "The door opens a few inches and a hand reaches down and lifts one bottle inside. Camera completely still. Keep the exact illustration style."
+    },
+    {
+      "id": "S057",
+      "chapter": 4,
+      "anlatim": "A hand takes the milk inside, and the door closes again.",
+      "gorsel": "S056",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.6,
+        "zoom": 1.4
+      },
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S058",
+      "chapter": 4,
+      "anlatim": "At number thirty, a small blue bird is sitting on a bottle.",
+      "prompt": "A blue tit perched on top of a glass milk bottle on a doorstep at dawn, pecking at the silver foil cap. Close-up. Main subject centered in the frame.",
+      "klip_prompt": "The blue tit pecks twice at the foil cap and tears it open. Camera completely still. Keep the exact illustration style.",
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S059",
+      "chapter": 4,
+      "anlatim": "It has pecked straight through the foil.",
+      "prompt": "Extreme close-up of a torn silver foil milk bottle cap with a small hole pecked through it, cream visible inside. Main subject centered in the frame.",
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S060",
+      "chapter": 4,
+      "anlatim": "It's drinking the cream off the top.",
+      "gorsel": "S058",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.4,
+        "zoom": 1.6
+      },
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S061",
+      "chapter": 4,
+      "anlatim": "Reg waves his cap at it. Little thieves, he says.",
+      "prompt": "Reg from the reference (stocky milkman in his fifties, grey moustache, dark jacket, peaked cap) waving his cap at a small blue bird that flutters up from a milk bottle on a doorstep. Main subject centered in the frame.",
+      "referanslar": [
+        "R02"
+      ],
+      "hareket": "zoom-out"
+    },
+    {
+      "id": "S062",
+      "chapter": 4,
+      "anlatim": "The birds are famous.",
+      "gorsel": "S058",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.2
+      },
+      "hareket": "zoom-out"
+    },
+    {
+      "id": "S063",
+      "chapter": 4,
+      "anlatim": "Scientists wrote them up in 1949.",
+      "prompt": "A 1940s scientist's desk with a stack of pecked milk bottle foil caps pinned to cards, a pair of binoculars and a bird book, lamplight. No legible text. Main subject centered in the frame.",
+      "hareket": "pan-sag",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S064",
+      "chapter": 4,
+      "anlatim": "Blue tits all over Britain had learned how to open milk bottles.",
+      "prompt": "Several blue tits perched on milk bottles along a row of doorsteps of terraced houses, morning light. Main subject centered in the frame.",
+      "referanslar": [
+        "R07"
+      ],
+      "hareket": "pan-sag"
+    },
+    {
+      "id": "S065",
+      "chapter": 4,
+      "anlatim": "Reg has his own answer.",
+      "gorsel": "S061",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.45,
+        "zoom": 1.4
+      },
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S066",
+      "chapter": 4,
+      "anlatim": "Behind the gate, he says. Not on top of it.",
+      "prompt": "Close-up of the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf)'s gloved hand placing two milk bottles behind a low iron front gate, out of sight of the street. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ]
+    },
+    {
+      "id": "S067",
+      "chapter": 4,
+      "anlatim": "By eight, the float is light, and so are your arms.",
+      "prompt": "a small three-wheeled electric milk float with an open cab, loaded with wire crates of glass pint bottles with silver foil caps with mostly empty crates parked by the kerb in grey daylight, the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) stretching his tired arms, Reg from the reference (stocky milkman in his fifties, grey moustache, dark jacket, peaked cap) pouring tea from a flask. Main subject centered in the frame.",
+      "referanslar": [
+        "R01",
+        "R02",
+        "R07"
+      ],
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S068",
+      "chapter": 4,
+      "anlatim": "Back at the depot, you count the empties in.",
+      "prompt": "Wire crates of empty milk bottles being stacked back in a dairy depot in morning light, a man ticking a clipboard. Main subject centered in the frame.",
+      "referanslar": [
+        "R08"
+      ],
+      "hareket": "pan-sag"
+    },
+    {
+      "id": "S069",
+      "chapter": 4,
+      "anlatim": "Mr Pike ticks his clipboard. Not bad, he says. For a first day.",
+      "gorsel": "S020",
+      "kadraj": {
+        "x": 0.3,
+        "y": 0.45,
+        "zoom": 1.6
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S070",
+      "chapter": 4,
+      "anlatim": "You sleep through the afternoon in your clothes.",
+      "prompt": "the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) asleep fully dressed on a narrow bed in a small bedroom in afternoon light, boots still on, the red scarf hanging on the bedpost. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "toz"
+      ]
+    },
+    {
+      "id": "S071",
+      "chapter": 5,
+      "anlatim": "By the end of the first week, you know Reg's rules by heart.",
+      "kart": {
+        "tur": "liste",
+        "veri": {
+          "baslik": "Reg's rules",
+          "ogeler": [
+            "Never wake a house",
+            "Behind the gate, not on it",
+            "Read every note twice",
+            "Friday: collect. Never chase."
+          ]
+        }
+      }
+    },
+    {
+      "id": "S072",
+      "chapter": 5,
+      "anlatim": "Never rattle a crate under a baby's window.",
+      "prompt": "the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) setting a crate down very slowly and carefully beneath a window with a pram parked outside, in the dark. Main subject centered in the frame.",
+      "referanslar": [
+        "R01",
+        "R07"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S073",
+      "chapter": 5,
+      "anlatim": "Never leave milk where the sun will find it.",
+      "prompt": "Two milk bottles in cool shadow inside a porch while bright sunlight falls on the step outside. Close-up. Main subject centered in the frame."
+    },
+    {
+      "id": "S074",
+      "chapter": 5,
+      "anlatim": "Read every note twice.",
+      "prompt": "the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) reading a small note under a street lamp, holding it close. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S075",
+      "chapter": 5,
+      "anlatim": "Because the notes are never just about milk.",
+      "gorsel": "S074",
+      "kadraj": {
+        "x": 0.55,
+        "y": 0.5,
+        "zoom": 1.6
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S076",
+      "chapter": 5,
+      "anlatim": "One says the dog is poorly, please don't whistle.",
+      "prompt": "Close-up of a small folded note tucked under an empty milk bottle beside an enamel dog bowl on a doorstep at dawn. The writing is not legible. Main subject centered in the frame.",
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S077",
+      "chapter": 5,
+      "anlatim": "One says gone to my sister's, no milk till Thursday.",
+      "gorsel": "S041",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.2
+      },
+      "hareket": "sabit",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S078",
+      "chapter": 5,
+      "anlatim": "One just says thank you, with a shilling folded inside.",
+      "prompt": "Close-up of a folded paper note opened in a gloved palm with a pre-decimal British shilling coin inside, dawn light. The writing is not legible. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S079",
+      "chapter": 5,
+      "anlatim": "And on Friday, you collect. You never chase.",
+      "gorsel": "S074",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.45,
+        "zoom": 1.5
+      },
+      "hareket": "zoom-out",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S080",
+      "chapter": 5,
+      "anlatim": "You learn the street by its sounds.",
+      "gorsel": "S004",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.3
+      },
+      "hareket": "pan-sol"
+    },
+    {
+      "id": "S081",
+      "chapter": 5,
+      "anlatim": "A cough behind one door. A radio behind another.",
+      "prompt": "A terraced house window at dawn with a warm-lit kitchen inside, a small radio on the sill, a man shaving in a vest. Main subject centered in the frame.",
+      "referanslar": [
+        "R07"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S082",
+      "chapter": 5,
+      "anlatim": "A dog that barks at Reg and never at you.",
+      "prompt": "A scruffy terrier behind a low gate barking at Reg from the reference (stocky milkman in his fifties, grey moustache, dark jacket, peaked cap) while ignoring the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) who stands beside him smiling. Main subject centered in the frame.",
+      "referanslar": [
+        "R02",
+        "R01"
+      ],
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S083",
+      "chapter": 5,
+      "anlatim": "It must be the scarf.",
+      "gorsel": "S082",
+      "kadraj": {
+        "x": 0.6,
+        "y": 0.45,
+        "zoom": 1.6
+      },
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S084",
+      "chapter": 5,
+      "anlatim": "Mrs Campbell at number twenty-two works nights at the hospital.",
+      "prompt": "Mrs Campbell from the reference (Jamaican-born nurse in her thirties, navy cape over a white uniform) walking home along a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 at dawn, tired, handbag on her arm. Main subject centered in the frame.",
+      "referanslar": [
+        "R04",
+        "R07"
+      ],
+      "hareket": "pan-sag"
+    },
+    {
+      "id": "S085",
+      "chapter": 5,
+      "anlatim": "She comes home just as you arrive.",
+      "gorsel": "S084",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.45,
+        "zoom": 1.5
+      },
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S086",
+      "chapter": 5,
+      "anlatim": "Some mornings, she hands you a cup of tea over the gate.",
+      "prompt": "Mrs Campbell from the reference (Jamaican-born nurse in her thirties, navy cape over a white uniform) handing a steaming cup of tea over a low front gate to the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) at dawn. Main subject centered in the frame.",
+      "referanslar": [
+        "R04",
+        "R01",
+        "R07"
+      ],
+      "klip_prompt": "Mrs Campbell holds out the cup of tea and the young milkman takes it with both hands. Steam rises. Camera static. Keep the exact illustration style.",
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "buhar"
+      ]
+    },
+    {
+      "id": "S087",
+      "chapter": 5,
+      "anlatim": "You drink it standing up. Reg says that's the only way.",
+      "gorsel": "S086",
+      "kadraj": {
+        "x": 0.6,
+        "y": 0.45,
+        "zoom": 1.6
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "buhar"
+      ]
+    },
+    {
+      "id": "S088",
+      "chapter": 6,
+      "anlatim": "Friday is collecting night.",
+      "prompt": "a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 in the evening, street lamps lit, windows glowing, the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) walking from door to door. Main subject centered in the frame.",
+      "referanslar": [
+        "R01",
+        "R07"
+      ],
+      "hareket": "pan-sag",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S089",
+      "chapter": 6,
+      "anlatim": "You go back to every door with a leather bag and the book.",
+      "prompt": "Close-up of a worn leather money bag on a shoulder strap and a hard-backed order book held under an arm, evening lamplight. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S090",
+      "chapter": 6,
+      "anlatim": "A pint costs eight pence ha'penny. In today's money, that's about a pound.",
+      "kart": {
+        "tur": "ucret",
+        "veri": {
+          "tutar": "8½d",
+          "donem": "a pint",
+          "bugun": "≈ £1 today",
+          "aciklama": "Pint of milk, 1962"
+        }
+      }
+    },
+    {
+      "id": "S091",
+      "chapter": 6,
+      "anlatim": "Some doors open with the money already counted out on a saucer.",
+      "prompt": "Close-up of a china saucer on a hall table with pre-1971 British coins counted out in neat little stacks, warm hallway light. Main subject centered in the frame.",
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S092",
+      "chapter": 6,
+      "anlatim": "Some doors don't open at all.",
+      "prompt": "A closed front door of a terraced house at night, dark windows, a curtain twitching slightly. Main subject centered in the frame.",
+      "referanslar": [
+        "R07"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S093",
+      "chapter": 6,
+      "anlatim": "Behind them, a radio goes quiet as you reach the step.",
+      "gorsel": "S092",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.45,
+        "zoom": 1.4
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S094",
+      "chapter": 6,
+      "anlatim": "Next Friday, the money is there. Mostly.",
+      "gorsel": "S091",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.3
+      },
+      "hareket": "zoom-out",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S095",
+      "chapter": 6,
+      "anlatim": "Don't knock twice, Reg says. They know it's Friday.",
+      "prompt": "Reg from the reference (stocky milkman in his fifties, grey moustache, dark jacket, peaked cap) and the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) standing at a garden gate at night, Reg holding up one finger. Main subject centered in the frame.",
+      "referanslar": [
+        "R02",
+        "R01"
+      ],
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S096",
+      "chapter": 6,
+      "anlatim": "Mrs Dunn at number fourteen pays from a tea tin on the mantelpiece.",
+      "prompt": "Mrs Dunn from the reference (tiny 81-year-old woman, white hair in a bun, grey cardigan) in a cosy cluttered front room taking coins from an old tea tin on a mantelpiece, a coal fire glowing. Main subject centered in the frame.",
+      "referanslar": [
+        "R03"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S097",
+      "chapter": 6,
+      "anlatim": "She counts every coin twice.",
+      "prompt": "Close-up of old wrinkled hands counting British pre-decimal coins into a younger gloved palm, firelight. Main subject centered in the frame.",
+      "referanslar": [
+        "R03",
+        "R01"
+      ],
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S098",
+      "chapter": 6,
+      "anlatim": "She is eighty-one. She has lived on this street since before the first war.",
+      "gorsel": "S096",
+      "kadraj": {
+        "x": 0.45,
+        "y": 0.4,
+        "zoom": 1.5
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S099",
+      "chapter": 6,
+      "anlatim": "Her husband drove this round before Reg did.",
+      "prompt": "Close-up of a framed old photograph on a mantelpiece: a young man standing proudly beside a horse-drawn milk cart. Sepia. Main subject centered in the frame.",
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S100",
+      "chapter": 6,
+      "anlatim": "You've got his walk, she tells Reg.",
+      "gorsel": "S096",
+      "kadraj": {
+        "x": 0.6,
+        "y": 0.45,
+        "zoom": 1.3
+      },
+      "hareket": "sabit",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S101",
+      "chapter": 6,
+      "anlatim": "Reg pretends not to hear.",
+      "gorsel": "S095",
+      "kadraj": {
+        "x": 0.4,
+        "y": 0.4,
+        "zoom": 1.6
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S102",
+      "chapter": 6,
+      "anlatim": "Your own pay comes in a small brown envelope.",
+      "prompt": "Close-up of a small brown wage packet with a cellophane window held in a gloved hand. No legible text. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S103",
+      "chapter": 6,
+      "anlatim": "That autumn, the average working man in Britain earns about fifteen pounds seventeen a week.",
+      "kart": {
+        "tur": "ucret",
+        "veri": {
+          "tutar": "£15 17s",
+          "donem": "a week",
+          "bugun": "≈ £440 today",
+          "aciklama": "Average pay, male manual worker, Oct 1962"
+        }
+      }
+    },
+    {
+      "id": "S104",
+      "chapter": 6,
+      "anlatim": "You hand the envelope to your mother, unopened.",
+      "prompt": "the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) handing a small brown envelope to the young man's mother (forties, floral apron, hair in curlers) at a kitchen table in the evening. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S105",
+      "chapter": 6,
+      "anlatim": "She gives you back ten shillings and a look.",
+      "gorsel": "S104",
+      "kadraj": {
+        "x": 0.4,
+        "y": 0.45,
+        "zoom": 1.5
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S106",
+      "chapter": 7,
+      "anlatim": "In October, the radio is full of Cuba.",
+      "prompt": "A 1962 kitchen at night, a family gathered close around a wooden radio on the table, tense postures. the young man's mother (forties, floral apron, hair in curlers) with her hand at her mouth. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S107",
+      "chapter": 7,
+      "anlatim": "Russian missiles. American ships. Talk of war.",
+      "gorsel": "S106",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.45,
+        "zoom": 1.6
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S108",
+      "chapter": 7,
+      "anlatim": "Your mother won't turn the radio off, even to sleep.",
+      "gorsel": "S106",
+      "kadraj": {
+        "x": 0.6,
+        "y": 0.4,
+        "zoom": 1.4
+      },
+      "hareket": "sabit",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S109",
+      "chapter": 7,
+      "anlatim": "On the round, the streets are as quiet as ever.",
+      "gorsel": "S031",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.2
+      },
+      "hareket": "pan-sag",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S110",
+      "chapter": 7,
+      "anlatim": "But more lights are on.",
+      "prompt": "a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 before dawn with unusually many windows lit, the milk float passing small below them. Main subject centered in the frame.",
+      "referanslar": [
+        "R07"
+      ],
+      "hareket": "pan-sag",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S111",
+      "chapter": 7,
+      "anlatim": "For a week, the whole street reads the paper on the doorstep.",
+      "prompt": "Several neighbours standing on their doorsteps along a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 in the morning, each reading a newspaper, wrapped in dressing gowns. Newspapers have no legible text. Main subject centered in the frame.",
+      "referanslar": [
+        "R07"
+      ],
+      "hareket": "pan-sag"
+    },
+    {
+      "id": "S112",
+      "chapter": 7,
+      "anlatim": "Nobody says much to the milkman.",
+      "gorsel": "S111",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.4
+      },
+      "hareket": "pan-sol"
+    },
+    {
+      "id": "S113",
+      "chapter": 7,
+      "anlatim": "The notes change.",
+      "gorsel": "S041",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.45,
+        "zoom": 1.5
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S114",
+      "chapter": 7,
+      "anlatim": "One of them just says: extra pint. Just in case.",
+      "prompt": "Close-up of the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf)'s gloved hands holding a short handwritten note in the early morning, the handwriting not legible. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S115",
+      "chapter": 7,
+      "anlatim": "Reg reads it over your shoulder.",
+      "prompt": "Reg from the reference (stocky milkman in his fifties, grey moustache, dark jacket, peaked cap) looking over the shoulder of the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) at a small note, both silent, a doorstep in front of them. Main subject centered in the frame.",
+      "referanslar": [
+        "R02",
+        "R01"
+      ]
+    },
+    {
+      "id": "S116",
+      "chapter": 7,
+      "anlatim": "He leaves the extra pint without a word.",
+      "gorsel": "S044",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.2
+      },
+      "hareket": "zoom-out"
+    },
+    {
+      "id": "S117",
+      "chapter": 7,
+      "anlatim": "Then, one morning, the notes go back to normal.",
+      "prompt": "a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 on a calm bright autumn morning, children with satchels walking to school, milk bottles on the steps. Main subject centered in the frame.",
+      "referanslar": [
+        "R07"
+      ],
+      "hareket": "pan-sag"
+    },
+    {
+      "id": "S118",
+      "chapter": 7,
+      "anlatim": "Two pints. No eggs. Rent man Friday.",
+      "gorsel": "S038",
+      "kadraj": {
+        "x": 0.45,
+        "y": 0.6,
+        "zoom": 1.5
+      },
+      "hareket": "pan-sag",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S119",
+      "chapter": 7,
+      "anlatim": "Nobody mentions it again.",
+      "gorsel": "S117",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.4
+      },
+      "hareket": "zoom-out"
+    },
+    {
+      "id": "S120",
+      "chapter": 8,
+      "anlatim": "Just after Christmas, the snow comes.",
+      "prompt": "a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 at night as heavy snow starts falling, street lamps glowing through the flakes, the first snow settling on the cobbles. Main subject centered in the frame.",
+      "referanslar": [
+        "R07"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "kar",
+        "ampul"
+      ]
+    },
+    {
+      "id": "S121",
+      "chapter": 8,
+      "anlatim": "It doesn't stop for weeks.",
+      "prompt": "a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 buried in deep snow, drifts against the front doors, a narrow trodden path down the middle. Main subject centered in the frame.",
+      "referanslar": [
+        "R07"
+      ],
+      "hareket": "pan-sag",
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S122",
+      "chapter": 8,
+      "anlatim": "At the depot, the men pour hot water on the frozen locks.",
+      "prompt": "A man pouring steaming water from a kettle onto a frozen padlock on an iron depot gate, snow everywhere. Main subject centered in the frame.",
+      "referanslar": [
+        "R08"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "kar",
+        "buhar"
+      ]
+    },
+    {
+      "id": "S123",
+      "chapter": 8,
+      "anlatim": "The float's wheels spin on the ice.",
+      "prompt": "a small three-wheeled electric milk float with an open cab, loaded with wire crates of glass pint bottles with silver foil caps stuck in snow on a street, its wheel spinning, slush spraying, Reg from the reference (stocky milkman in his fifties, grey moustache, dark jacket, peaked cap) leaning out of the cab. Main subject centered in the frame.",
+      "referanslar": [
+        "R02"
+      ],
+      "klip_prompt": "The back wheel spins in the snow, spraying slush, and the float rocks but does not move. Camera static. Keep the exact illustration style.",
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S124",
+      "chapter": 8,
+      "anlatim": "You push. Reg steers. You push again.",
+      "prompt": "the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) pushing the back of a small three-wheeled electric milk float with an open cab, loaded with wire crates of glass pint bottles with silver foil caps through snow with his shoulder, Reg from the reference (stocky milkman in his fifties, grey moustache, dark jacket, peaked cap) steering, both straining. Main subject centered in the frame.",
+      "referanslar": [
+        "R01",
+        "R02"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "kar",
+        "buhar"
+      ]
+    },
+    {
+      "id": "S125",
+      "chapter": 8,
+      "anlatim": "On the doorsteps, the milk freezes solid.",
+      "prompt": "Close-up of milk bottles frozen to a snowy doorstep, ice crusted on the glass, icicles on the door frame above. Main subject centered in the frame.",
+      "referanslar": [
+        "R07"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S126",
+      "chapter": 8,
+      "anlatim": "The cream rises out of the bottle like a little white chimney.",
+      "prompt": "Extreme close-up of a frozen glass milk bottle with a column of frozen cream pushed up out of the neck, the silver foil cap sitting on top of it like a tiny hat. Main subject centered in the frame.",
+      "hareket": "pan-yukari",
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S127",
+      "chapter": 8,
+      "anlatim": "The foil cap sits on top of it, like a hat.",
+      "gorsel": "S126",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.3,
+        "zoom": 1.6
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S128",
+      "chapter": 8,
+      "anlatim": "Some streets you can't reach at all.",
+      "prompt": "The float stopped at the corner of a street completely blocked by deep snow drifts, Reg from the reference (stocky milkman in his fifties, grey moustache, dark jacket, peaked cap) looking down the white street. Main subject centered in the frame.",
+      "referanslar": [
+        "R02",
+        "R07"
+      ],
+      "hareket": "zoom-out",
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S129",
+      "chapter": 8,
+      "anlatim": "So you carry the crates on foot, two at a time.",
+      "prompt": "the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) trudging through knee-deep snow carrying a crate of milk in each hand, head down against the wind. Main subject centered in the frame.",
+      "referanslar": [
+        "R01",
+        "R07"
+      ],
+      "klip_prompt": "The young milkman trudges forward through deep snow carrying two crates, snow falling. Camera static. Keep the exact illustration style.",
+      "hareket": "pan-sag",
+      "atmosfer": [
+        "kar",
+        "buhar"
+      ]
+    },
+    {
+      "id": "S130",
+      "chapter": 8,
+      "anlatim": "Your red scarf is the only colour on the street.",
+      "prompt": "Very wide shot of an all-white snow-covered a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962, tiny lone figure of the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) in the middle, his red scarf the only colour in the frame. Main subject centered in the frame.",
+      "referanslar": [
+        "R01",
+        "R07"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S131",
+      "chapter": 8,
+      "anlatim": "Across London, thousands of homes go without their milk that winter.",
+      "prompt": "Wide view across snow-covered London rooftops and chimneys in the grey morning, smoke rising, the city silent. Main subject centered in the frame.",
+      "hareket": "pan-sag",
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S132",
+      "chapter": 8,
+      "anlatim": "Not on Reg's round.",
+      "gorsel": "S124",
+      "kadraj": {
+        "x": 0.45,
+        "y": 0.45,
+        "zoom": 1.5
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "kar",
+        "buhar"
+      ]
+    },
+    {
+      "id": "S133",
+      "chapter": 8,
+      "anlatim": "Twice that winter, you finish the round long after dark.",
+      "gorsel": "S129",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.2
+      },
+      "hareket": "zoom-out",
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S134",
+      "chapter": 8,
+      "anlatim": "Your fingers stop working by the third street.",
+      "prompt": "Close-up of red-raw cold hands without gloves held to a mouth, breath warming them, snow falling. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "kar",
+        "buhar"
+      ]
+    },
+    {
+      "id": "S135",
+      "chapter": 8,
+      "anlatim": "Reg gives you his own gloves and says nothing about it.",
+      "prompt": "Reg from the reference (stocky milkman in his fifties, grey moustache, dark jacket, peaked cap) silently handing his thick work gloves to the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) in the falling snow. Main subject centered in the frame.",
+      "referanslar": [
+        "R02",
+        "R01"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S136",
+      "chapter": 9,
+      "anlatim": "In February, at number fourteen, yesterday's milk is still on the step.",
+      "prompt": "Two frozen milk bottles standing untouched on a snowy doorstep in front of a dark green door, a fresh dusting of snow on their caps. Main subject centered in the frame.",
+      "referanslar": [
+        "R07"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S137",
+      "chapter": 9,
+      "anlatim": "Frozen. Untouched.",
+      "gorsel": "S136",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.6,
+        "zoom": 1.6
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S138",
+      "chapter": 9,
+      "anlatim": "Reg looks at it for a long time.",
+      "prompt": "Reg from the reference (stocky milkman in his fifties, grey moustache, dark jacket, peaked cap) seen from behind, standing still in the snow, staring at a doorstep with two milk bottles on it. Main subject centered in the frame.",
+      "referanslar": [
+        "R02"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S139",
+      "chapter": 9,
+      "anlatim": "Mrs Dunn has never missed a morning.",
+      "gorsel": "S096",
+      "kadraj": {
+        "x": 0.45,
+        "y": 0.45,
+        "zoom": 1.3
+      },
+      "hareket": "zoom-out",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S140",
+      "chapter": 9,
+      "anlatim": "You knock. Nothing.",
+      "prompt": "Close-up of the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf)'s gloved fist knocking on a dark green front door, snow on the step. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S141",
+      "chapter": 9,
+      "anlatim": "You knock again.",
+      "gorsel": "S140",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.4
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S142",
+      "chapter": 9,
+      "anlatim": "You crouch and look through the letterbox.",
+      "prompt": "Point of view through the open flap of a brass letterbox into a dark narrow hallway with a staircase. Dim grey light. Main subject centered in the frame.",
+      "klip_prompt": "The letterbox flap is pushed open from outside, revealing the dark hallway. Camera static. Keep the exact illustration style.",
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S143",
+      "chapter": 9,
+      "anlatim": "She's on the hall floor, under a coat she pulled down from the hook.",
+      "prompt": "Inside a dark narrow hallway, Mrs Dunn from the reference (tiny 81-year-old woman, white hair in a bun, grey cardigan) lying on the floor covered with a heavy coat, a fallen coat hook above her, her eyes open. Muted. Main subject centered in the frame.",
+      "referanslar": [
+        "R03"
+      ],
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S144",
+      "chapter": 9,
+      "anlatim": "She's cold. But she's talking.",
+      "gorsel": "S143",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.55,
+        "zoom": 1.5
+      },
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S145",
+      "chapter": 9,
+      "anlatim": "Mrs Campbell is just coming home from her shift.",
+      "prompt": "Mrs Campbell from the reference (Jamaican-born nurse in her thirties, navy cape over a white uniform) hurrying through the snow towards the doorstep, cape flying, the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) waving her over. Main subject centered in the frame.",
+      "referanslar": [
+        "R04",
+        "R01",
+        "R07"
+      ],
+      "hareket": "pan-sag",
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S146",
+      "chapter": 9,
+      "anlatim": "She doesn't take her coat off. She kneels on the cold floor and takes over.",
+      "prompt": "Mrs Campbell from the reference (Jamaican-born nurse in her thirties, navy cape over a white uniform) kneeling on a hallway floor beside Mrs Dunn from the reference (tiny 81-year-old woman, white hair in a bun, grey cardigan), checking her pulse calmly, the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) standing in the doorway with snow behind him. Main subject centered in the frame.",
+      "referanslar": [
+        "R04",
+        "R03",
+        "R01"
+      ],
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S147",
+      "chapter": 9,
+      "anlatim": "Blankets. Hot water. Somebody find a telephone.",
+      "gorsel": "S146",
+      "kadraj": {
+        "x": 0.45,
+        "y": 0.5,
+        "zoom": 1.5
+      },
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S148",
+      "chapter": 9,
+      "anlatim": "Reg is already running.",
+      "prompt": "Reg from the reference (stocky milkman in his fifties, grey moustache, dark jacket, peaked cap) running heavily through the snow down the street, cap in hand. Main subject centered in the frame.",
+      "referanslar": [
+        "R02",
+        "R07"
+      ],
+      "hareket": "pan-sag",
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S149",
+      "chapter": 9,
+      "anlatim": "You have never seen him run before.",
+      "gorsel": "S148",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.45,
+        "zoom": 1.5
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S150",
+      "chapter": 9,
+      "anlatim": "The ambulance takes an hour through the snow.",
+      "prompt": "A 1960s British ambulance with its lights on, creeping slowly up a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 through the snow at grey morning. No legible text. Main subject centered in the frame.",
+      "referanslar": [
+        "R07"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S151",
+      "chapter": 9,
+      "anlatim": "In March, Mrs Dunn comes home.",
+      "prompt": "Mrs Dunn from the reference (tiny 81-year-old woman, white hair in a bun, grey cardigan) at her front door on a bright March morning, the snow melting, a small suitcase beside her. Main subject centered in the frame.",
+      "referanslar": [
+        "R03",
+        "R07"
+      ],
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S152",
+      "chapter": 9,
+      "anlatim": "The next morning, there is a note in the bottle.",
+      "gorsel": "S041",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.4
+      },
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S153",
+      "chapter": 9,
+      "anlatim": "Two pints, please. And thank the boy with the red scarf.",
+      "prompt": "Close-up of the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf)'s hands unrolling a note under the morning light, a doorstep and green door behind. The writing is not legible. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S154",
+      "chapter": 9,
+      "anlatim": "You read it twice. Then you put it in your pocket.",
+      "gorsel": "S153",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.2
+      },
+      "hareket": "zoom-out"
+    },
+    {
+      "id": "S155",
+      "chapter": 10,
+      "anlatim": "That spring, a self-service grocer opens on the high street.",
+      "prompt": "A bright new early-1960s self-service grocery shop on a London high street, big plate glass windows, shoppers with wire baskets inside, neat shelves of tins. No legible signs. Main subject centered in the frame.",
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S156",
+      "chapter": 10,
+      "anlatim": "Customers pick up wire baskets and serve themselves.",
+      "prompt": "Inside a 1960s self-service grocery: a woman in a headscarf carrying a wire basket along tidy shelves, a cashier at a till. Main subject centered in the frame.",
+      "hareket": "pan-sag"
+    },
+    {
+      "id": "S157",
+      "chapter": 10,
+      "anlatim": "There's milk in there too.",
+      "prompt": "Close-up of a shop shelf with rows of glass milk bottles in a chilled cabinet, a hand reaching in. Main subject centered in the frame.",
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S158",
+      "chapter": 10,
+      "anlatim": "Reg presses his nose to the window.",
+      "prompt": "Reg from the reference (stocky milkman in his fifties, grey moustache, dark jacket, peaked cap) peering through the big plate glass window of the self-service grocery from the pavement, hands cupped around his eyes. Main subject centered in the frame.",
+      "referanslar": [
+        "R02"
+      ],
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S159",
+      "chapter": 10,
+      "anlatim": "People will always want it at the door, he says.",
+      "gorsel": "S158",
+      "kadraj": {
+        "x": 0.45,
+        "y": 0.45,
+        "zoom": 1.5
+      },
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S160",
+      "chapter": 10,
+      "anlatim": "He doesn't go in. He never goes in.",
+      "gorsel": "S158",
+      "kadraj": {
+        "x": 0.55,
+        "y": 0.5,
+        "zoom": 1.3
+      },
+      "hareket": "sabit"
+    },
+    {
+      "id": "S161",
+      "chapter": 10,
+      "anlatim": "For a long time, he's right.",
+      "gorsel": "S158",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.2
+      },
+      "hareket": "zoom-out"
+    },
+    {
+      "id": "S162",
+      "chapter": 10,
+      "anlatim": "Mrs Dunn says she'll never shop anywhere she can't sit down.",
+      "gorsel": "S151",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.45,
+        "zoom": 1.4
+      },
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S163",
+      "chapter": 10,
+      "anlatim": "Mrs Campbell says she's too tired to carry milk home after a night shift.",
+      "gorsel": "S084",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.45,
+        "zoom": 1.3
+      },
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S164",
+      "chapter": 10,
+      "anlatim": "For years, nine pints in every ten still come to the door.",
+      "gorsel": "S004",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.2
+      },
+      "hareket": "zoom-out"
+    },
+    {
+      "id": "S165",
+      "chapter": 11,
+      "anlatim": "A year after your first morning, Reg takes his first week off in eleven years.",
+      "kart": {
+        "tur": "zaman-cizgisi",
+        "veri": {
+          "bas": "March 1962",
+          "son": "March 1963",
+          "etiket": "One year on the round"
+        }
+      }
+    },
+    {
+      "id": "S166",
+      "chapter": 11,
+      "anlatim": "Mr Pike gives you the float. And a Saturday boy.",
+      "prompt": "Mr Pike from the reference (tall thin foreman, brown warehouse coat, clipboard) in the depot yard at dawn presenting Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, cap too big) to the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf), who stands beside the float. Main subject centered in the frame.",
+      "referanslar": [
+        "R05",
+        "R06",
+        "R01",
+        "R08"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S167",
+      "chapter": 11,
+      "anlatim": "His name is Dennis. He's thirteen.",
+      "prompt": "Medium shot of Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, cap too big) standing awkwardly in the depot yard, hands in pockets. Main subject centered in the frame.",
+      "referanslar": [
+        "R06",
+        "R08"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S168",
+      "chapter": 11,
+      "anlatim": "He'll get a few shillings for the weekend.",
+      "gorsel": "S167",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.4,
+        "zoom": 1.5
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S169",
+      "chapter": 11,
+      "anlatim": "His cap is one size too big.",
+      "prompt": "Close-up of Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, cap too big)'s face under a peaked cap that slips down over his eyebrows. Main subject centered in the frame.",
+      "referanslar": [
+        "R06"
+      ],
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S170",
+      "chapter": 11,
+      "anlatim": "You hear yourself say: you'll grow into it.",
+      "gorsel": "S169",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.3
+      },
+      "hareket": "zoom-out"
+    },
+    {
+      "id": "S171",
+      "chapter": 11,
+      "anlatim": "You hand him the order book.",
+      "prompt": "Close-up of a gloved hand with a red scarf end visible passing a thick hard-backed order book to a small boy's hand. Main subject centered in the frame.",
+      "referanslar": [
+        "R01",
+        "R06"
+      ]
+    },
+    {
+      "id": "S172",
+      "chapter": 11,
+      "anlatim": "Then you take it straight back.",
+      "gorsel": "S171",
+      "kadraj": {
+        "x": 0.4,
+        "y": 0.5,
+        "zoom": 1.4
+      },
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S173",
+      "chapter": 11,
+      "anlatim": "You don't need the book, you tell him. You need the street.",
+      "prompt": "the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) driving a small three-wheeled electric milk float with an open cab, loaded with wire crates of glass pint bottles with silver foil caps standing up, Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, cap too big) walking beside it with a crate, along a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 in the dark. Main subject centered in the frame.",
+      "referanslar": [
+        "R01",
+        "R06",
+        "R07"
+      ],
+      "klip_prompt": "The float rolls slowly forward and the boy walks beside it with the crate. Camera static. Keep the exact illustration style.",
+      "hareket": "pan-sag",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S174",
+      "chapter": 11,
+      "anlatim": "The float moves at walking pace.",
+      "gorsel": "S173",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.55,
+        "zoom": 1.4
+      },
+      "hareket": "pan-sag",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S175",
+      "chapter": 11,
+      "anlatim": "Dennis drops a bottle on the second street.",
+      "prompt": "Close-up of a smashed milk bottle on a wet pavement at night, milk spreading across the stones, a small boy's boots beside it. Main subject centered in the frame.",
+      "referanslar": [
+        "R06"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S176",
+      "chapter": 11,
+      "anlatim": "He waits for you to shout.",
+      "gorsel": "S167",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.45,
+        "zoom": 1.6
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S177",
+      "chapter": 11,
+      "anlatim": "You hand him the broom from the float instead.",
+      "prompt": "the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) handing a short broom from the float to Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, cap too big) on a dark street, kindly. Main subject centered in the frame.",
+      "referanslar": [
+        "R01",
+        "R06",
+        "R07"
+      ],
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S178",
+      "chapter": 11,
+      "anlatim": "Reg never shouted either.",
+      "gorsel": "S027",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.3
+      },
+      "hareket": "zoom-out",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S179",
+      "chapter": 11,
+      "anlatim": "At the corner, the bakery lights are already on.",
+      "gorsel": "S047",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.3
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul",
+        "buhar"
+      ]
+    },
+    {
+      "id": "S180",
+      "chapter": 11,
+      "anlatim": "You send Dennis in to ask for a long weight.",
+      "prompt": "Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, cap too big) walking seriously into the warm-lit corner bakery, the big baker visible inside behind the counter. Main subject centered in the frame.",
+      "referanslar": [
+        "R06"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S181",
+      "chapter": 11,
+      "anlatim": "Through the window, you watch him stand there.",
+      "prompt": "View through a steamy bakery window: Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, cap too big) standing stiffly by the counter while the baker leans and waits. Main subject centered in the frame.",
+      "referanslar": [
+        "R06"
+      ],
+      "hareket": "sabit",
+      "atmosfer": [
+        "buhar"
+      ]
+    },
+    {
+      "id": "S182",
+      "chapter": 11,
+      "anlatim": "Everybody gets one.",
+      "prompt": "the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) laughing in the cab of a small three-wheeled electric milk float with an open cab, loaded with wire crates of glass pint bottles with silver foil caps outside the bakery before dawn, slapping the side of the float. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S183",
+      "chapter": 12,
+      "anlatim": "By 1995, fewer than half the pints in England and Wales came to the door.",
+      "kart": {
+        "tur": "cubuk",
+        "veri": {
+          "birim": "Household milk delivered to the door, %",
+          "ogeler": [
+            {
+              "ad": "1969",
+              "deger": 90
+            },
+            {
+              "ad": "1980",
+              "deger": 89
+            },
+            {
+              "ad": "1995",
+              "deger": 45,
+              "vurgu": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "S184",
+      "chapter": 12,
+      "anlatim": "Today, your milk waits in a fridge you walk past without looking.",
+      "gorsel": "S001",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.0
+      },
+      "hareket": "pan-sag"
+    },
+    {
+      "id": "S185",
+      "chapter": 12,
+      "anlatim": "Back then, it came with a name. A note. A knock on a Friday.",
+      "gorsel": "S097",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.2
+      },
+      "hareket": "zoom-out",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S186",
+      "chapter": 12,
+      "anlatim": "It came with rules, and counted coins, and a cup of tea over the gate.",
+      "gorsel": "S086",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.2
+      },
+      "hareket": "zoom-out",
+      "atmosfer": [
+        "buhar"
+      ]
+    },
+    {
+      "id": "S187",
+      "chapter": 12,
+      "anlatim": "On Monday, at number fourteen, a note is waiting.",
+      "gorsel": "S003",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.55,
+        "zoom": 1.3
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "buhar"
+      ]
+    },
+    {
+      "id": "S188",
+      "chapter": 12,
+      "anlatim": "Dennis reads it out loud.",
+      "prompt": "Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, cap too big) reading a small note aloud on a doorstep at dawn, the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) beside him holding a crate. Main subject centered in the frame.",
+      "referanslar": [
+        "R06",
+        "R01"
+      ],
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S189",
+      "chapter": 12,
+      "anlatim": "Two pints, please. And one for the new boy.",
+      "prompt": "Extreme close-up of a short handwritten note in old-fashioned looping handwriting, held up in the dawn light. The writing is not legible. Main subject centered in the frame.",
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S190",
+      "chapter": 12,
+      "anlatim": "You set down three.",
+      "prompt": "Close-up of a boy's hand and a gloved hand with a red scarf end visible together setting down three milk bottles on a stone doorstep at dawn, beside a dark green door. Main subject centered in the frame.",
+      "referanslar": [
+        "R01",
+        "R06"
+      ],
+      "klip_prompt": "The two hands set the bottles down and pull back out of frame. Camera completely still. Keep the exact illustration style.",
+      "hareket": "zoom-out"
+    },
+    {
+      "id": "S191",
+      "chapter": 12,
+      "anlatim": "Would you have lasted a week on this round? Tell me in the comments. And if you want to live another forgotten job, subscribe.",
+      "gorsel": "S130",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.0
+      },
+      "hareket": "zoom-out",
+      "atmosfer": [
+        "kar"
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "ad": "long-weight",
+      "etiket": "Your first day on the milk round",
+      "ilk": "S042",
+      "son": "S054"
+    },
+    {
+      "ad": "big-freeze",
+      "etiket": "The winter the milk froze",
+      "ilk": "S120",
+      "son": "S130"
+    }
+  ],
+  "kapaklar": [
+    {
+      "metin": "THE ROUND IS YOURS",
+      "vurgu": "YOURS",
+      "gorsel": "K01",
+      "prompt": "Close-up portrait of the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) standing at the tiller of a small three-wheeled electric milk float with an open cab, loaded with wire crates of glass pint bottles with silver foil caps at dawn on a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962, order book under his arm, confident proud expression with a slight smile and raised eyebrows (this cover may show a mouth and eyebrows). The subject sits in the right half of the frame; the left half is calm, plain dark street and sky with no detail."
+    },
+    {
+      "metin": "THE MILK FROZE SOLID",
+      "vurgu": "FROZE",
+      "gorsel": "K02",
+      "prompt": "Close-up of the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) with snow on his cap, eyes wide in shock (this cover may show an open mouth and raised eyebrows), holding up a frozen glass milk bottle with a column of frozen cream rising out of its neck and the foil cap balanced on top. The subject sits in the right half of the frame; the left half is plain falling snow with no detail."
+    }
+  ],
+  "aciklama": {
+    "giris": "March 1962, Hackney, East London. It's still dark when Reg hands you the order book — then takes it straight back. \"You don't need the book. You need the street.\" How long would you last on a London milk round?",
+    "karakterler": "This time, you're the milkman. You'll learn Reg's rules, read the notes rolled into empty bottles, collect on Friday nights, fight the blue tits for the cream, and push the float through the Big Freeze of 1962–63. Along the way you'll meet Mrs Dunn at number fourteen, who counts every coin twice, and Mrs Campbell, who comes home from her night shift just as you arrive.",
+    "soru": "Did anyone in your family deliver milk, or remember the milkman? Tell me in the comments."
+  },
+  "etiketler": [
+    "milkman",
+    "milk float",
+    "1960s london",
+    "1962",
+    "big freeze 1963",
+    "hackney history",
+    "british social history",
+    "milk round",
+    "what if",
+    "old jobs uk"
+  ]
+}

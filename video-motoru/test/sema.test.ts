@@ -49,3 +49,11 @@ describe("bolumSemasi", () => {
     expect(() => bolumOku(`${ORNEK}/yok`)).toThrow();
   });
 });
+
+describe("atmosfer", () => {
+  it("kar atmosferini kabul eder", () => {
+    const d = JSON.parse(readFileSync(`${ORNEK}/sahneler.json`, "utf8"));
+    d.sahneler[0].atmosfer = ["kar"];
+    expect(bolumSemasi.safeParse(d).success).toBe(true);
+  });
+});

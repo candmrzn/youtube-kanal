@@ -43,3 +43,15 @@ describe("promptPaketi", () => {
     expect(paket).toContain("3 benzersiz görsel, 1 klip, 1 referans");
   });
 });
+
+describe("promptPaketi kapaklar", () => {
+  it("kapak görsellerini kendi bölümünde, stil bloğuyla listeler", () => {
+    const b = bolumOku(ORNEK);
+    b.kapaklar = [{ metin: "THE ROUND IS YOURS", vurgu: "YOURS", gorsel: "K01", prompt: "Close-up of the hero, proud." }];
+    const p = promptPaketi(b, STIL);
+    const kapak = p.split("## Kapaklar")[1];
+    expect(kapak).toMatch(/### K01/);
+    expect(kapak).toContain("Close-up of the hero, proud.");
+    expect(kapak).toContain(STIL);
+  });
+});

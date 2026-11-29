@@ -25,6 +25,11 @@ export function promptPaketi(bolum: Bolum, stilBlogu: string): string {
     const refler = s.referanslar?.length ? `Referans olarak ekle: ${s.referanslar.join(", ")}` : "Referans yok";
     satirlar.push(`### ${s.id}`, refler, kod(`${s.prompt}\n\n${stil}`), "");
   }
+  const kapaklar = (bolum.kapaklar ?? []).filter((k) => k.prompt);
+  if (kapaklar.length) {
+    satirlar.push("## Kapaklar", "", "Kapak görselleri metinsiz üretilir; yazı ve damga kurguda eklenir. Sol yarıyı sade bırak (yazı oraya gelecek).", "");
+    for (const k of kapaklar) satirlar.push(`### ${k.gorsel} — "${k.metin}"`, "Referans olarak ekle: R01", kod(`${k.prompt}\n\n${stil}`), "");
+  }
   satirlar.push("## Klipler", "", "Flow'da görselden-videoya, hızlı model, en kısa süre. Başlangıç karesi olarak belirtilen görseli kullan. Klibi sahne kimliğiyle kaydet (ör. `S014.mp4`) ve `klipler/` klasörüne koy.", "");
   for (const s of klipler) satirlar.push(`### ${s.id}`, `Başlangıç karesi: ${s.gorsel ?? s.id}.png`, kod(s.klip_prompt!), "");
   return satirlar.join("\n");
