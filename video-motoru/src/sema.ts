@@ -1,0 +1,77 @@
+import { z } from "zod";
+import { readFileSync } from "node:fs";
+
+export const hareketler = ["zoom-in", "zoom-out", "pan-sol", "pan-sag", "pan-yukari", "pan-asagi", "sabit"] as const;
+export const atmosferler = ["ampul", "toz", "buhar", "yagmur", "sis", "gren"] as const;
+export const kartTurleri = ["takvim", "zaman-cizgisi", "ucret", "cubuk", "saat", "rota", "liste"] as const;
+
+export const kadrajSemasi = z.object({
+  x: z.number().min(0).max(1),
+  y: z.number().min(0).max(1),
+  zoom: z.number().min(1),
+});
+
+export const kartSemasi = z.object({
+  tur: z.enum(kartTurleri),
+  veri: z.record(z.string(), z.unknown()),
+});
+
+export const sahneSemasi = z.object({
+  id: z.string().regex(/^S\d{3}$/),
+  chapter: z.number().int().min(1).max(12),
+  anlatim: z.string().min(1),
+  gorsel: z.string().regex(/^S\d{3}$/).optional(),
+  prompt: z.string().min(1).optional(),
+  referanslar: z.array(z.string()).optional(),
+  kadraj: kadrajSemasi.optional(),
+  hareket: z.enum(hareketler).optional(),
+  atmosfer: z.array(z.enum(atmosferler)).optional(),
+  klip_prompt: z.string().min(1).optional(),
+  kart: kartSemasi.optional(),
+});
+
+export const bolumSemasi = z
+  .object({
+    bolum: z.string().min(1),
+    baslik: z.string().min(1),
+    damga: z.string().min(1),
+    chapters: z.array(z.object({ no: z.number().int(), baslik: z.string().min(1) })).length(12),
+    referanslar: z.array(z.object({ id: z.string(), ad: z.string(), prompt: z.string() })),
+    sahneler: z.array(sahneSemasi).min(1),
+    shorts: z.array(z.object({ ad: z.string(), etiket: z.string(), ilk: z.string(), son: z.string() })).optional(),
+    kapaklar: z.array(z.object({ metin: z.string(), vurgu: z.string(), gorsel: z.string() })).optional(),
+  })
+  .superRefine((b, ctx) => {
+    const ids = new Set<string>();
+    b.sahneler.forEach((s, i) => {
+      if (ids.has(s.id)) ctx.addIssue({ code: "custom", path: ["sahneler", i, "id"], message: `${s.id}: tekrar eden sahne id'si` });
+      ids.add(s.id);
+      if (!s.kart && !s.prompt && (!s.gorsel || s.gorsel === s.id))
+        ctx.addIssue({ code: "custom", path: ["sahneler", i, "prompt"], message: `${s.id}: yeni görsel tanımlayan sahnede prompt zorunlu` });
+    });
+  });
+
+export type Kadraj = z.infer<typeof kadrajSemasi>;
+export type Kart = z.infer<typeof kartSemasi>;
+export type KartTuru = (typeof kartTurleri)[number];
+export type Hareket = (typeof hareketler)[number];
+export type Atmosfer = (typeof atmosferler)[number];
+export type Sahne = z.infer<typeof sahneSemasi>;
+export type Bolum = z.infer<typeof bolumSemasi>;
+
+export const VARSAYILAN_KADRAJ: Kadraj = { x: 0.5, y: 0.5, zoom: 1 };
+
+export function bolumOku(klasor: string): Bolum {
+  const ham = JSON.parse(readFileSync(`${klasor}/sahneler.json`, "utf8"));
+  const r = bolumSemasi.safeParse(ham);
+  if (!r.success) {
+    const satirlar = r.error.issues.map((i) => {
+      const yol = i.path;
+      const idx = yol[0] === "sahneler" && typeof yol[1] === "number" ? yol[1] : -1;
+      const id = idx >= 0 ? ham.sahneler?.[idx]?.id ?? `#${idx}` : "";
+      return `${id ? id + " " : ""}${yol.join(".")}: ${i.message}`;
+    });
+    throw new Error(`sahneler.json geçersiz:\n${satirlar.join("\n")}`);
+  }
+  return r.data;
+}

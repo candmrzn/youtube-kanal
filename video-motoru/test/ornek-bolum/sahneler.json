@@ -1,0 +1,115 @@
+{
+  "bolum": "ornek",
+  "baslik": "What If You Were a Test in 1962?",
+  "damga": "1962 · LONDON",
+  "chapters": [
+    {
+      "no": 1,
+      "baslik": "Chapter 1"
+    },
+    {
+      "no": 2,
+      "baslik": "Chapter 2"
+    },
+    {
+      "no": 3,
+      "baslik": "Chapter 3"
+    },
+    {
+      "no": 4,
+      "baslik": "Chapter 4"
+    },
+    {
+      "no": 5,
+      "baslik": "Chapter 5"
+    },
+    {
+      "no": 6,
+      "baslik": "Chapter 6"
+    },
+    {
+      "no": 7,
+      "baslik": "Chapter 7"
+    },
+    {
+      "no": 8,
+      "baslik": "Chapter 8"
+    },
+    {
+      "no": 9,
+      "baslik": "Chapter 9"
+    },
+    {
+      "no": 10,
+      "baslik": "Chapter 10"
+    },
+    {
+      "no": 11,
+      "baslik": "Chapter 11"
+    },
+    {
+      "no": 12,
+      "baslik": "Chapter 12"
+    }
+  ],
+  "referanslar": [
+    {
+      "id": "R01",
+      "ad": "Hero sheet",
+      "prompt": "Character sheet of the hero."
+    }
+  ],
+  "sahneler": [
+    {
+      "id": "S001",
+      "chapter": 1,
+      "anlatim": "Today your milk waits in a fridge.",
+      "prompt": "A fridge.",
+      "referanslar": [
+        "R01"
+      ]
+    },
+    {
+      "id": "S002",
+      "chapter": 1,
+      "anlatim": "In 1962 it arrived before you woke up.",
+      "prompt": "A doorstep.",
+      "klip_prompt": "Hand sets bottle down.",
+      "hareket": "pan-sag"
+    },
+    {
+      "id": "S003",
+      "chapter": 2,
+      "anlatim": "March. Hackney.",
+      "gorsel": "S001",
+      "kadraj": {
+        "x": 0.4,
+        "y": 0.5,
+        "zoom": 1.5
+      }
+    },
+    {
+      "id": "S004",
+      "chapter": 2,
+      "anlatim": "Nine pounds ten a week.",
+      "kart": {
+        "tur": "ucret",
+        "veri": {
+          "tutar": "£9 10s",
+          "donem": "per week",
+          "bugun": "≈ £190 today",
+          "aciklama": "Milkman's wage, 1962"
+        }
+      }
+    },
+    {
+      "id": "S005",
+      "chapter": 3,
+      "anlatim": "Nobody is awake yet.",
+      "prompt": "Dark street.",
+      "atmosfer": [
+        "ampul"
+      ]
+    }
+  ]
+}

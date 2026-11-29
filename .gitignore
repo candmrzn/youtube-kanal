@@ -13,3 +13,4 @@ cikti/
 .superpowers/
 video-motoru/public/bolum/
 !video-motoru/test/**/*.png
+.ffmpeg-yolu

@@ -1,0 +1,50 @@
+import { describe, it, expect } from "vitest";
+import { fileURLToPath } from "node:url";
+import { readFileSync } from "node:fs";
+import { bolumSemasi, bolumOku } from "../src/sema";
+
+const ORNEK = fileURLToPath(new URL("./ornek-bolum", import.meta.url));
+const ham = () => JSON.parse(readFileSync(`${ORNEK}/sahneler.json`, "utf8"));
+
+describe("bolumSemasi", () => {
+  it("geçerli örnek bölümü kabul eder", () => {
+    expect(bolumSemasi.safeParse(ham()).success).toBe(true);
+    expect(bolumOku(ORNEK).sahneler).toHaveLength(5);
+  });
+
+  it("prompt'u ve gorsel'i olmayan görsel sahnesini reddeder, mesajda sahne id'si geçer", () => {
+    const d = ham();
+    delete d.sahneler[1].prompt;
+    const r = bolumSemasi.safeParse(d);
+    expect(r.success).toBe(false);
+    expect(JSON.stringify(r.error!.issues)).toContain("S002");
+  });
+
+  it("kart sahnesi prompt gerektirmez", () => {
+    const d = ham();
+    expect(d.sahneler[3].prompt).toBeUndefined();
+    expect(bolumSemasi.safeParse(d).success).toBe(true);
+  });
+
+  it("zoom < 1 reddedilir", () => {
+    const d = ham();
+    d.sahneler[2].kadraj.zoom = 0.9;
+    expect(bolumSemasi.safeParse(d).success).toBe(false);
+  });
+
+  it("12'den farklı chapter sayısı reddedilir", () => {
+    const d = ham();
+    d.chapters.pop();
+    expect(bolumSemasi.safeParse(d).success).toBe(false);
+  });
+
+  it("tekrar eden sahne id'si reddedilir", () => {
+    const d = ham();
+    d.sahneler[4].id = "S001";
+    expect(bolumSemasi.safeParse(d).success).toBe(false);
+  });
+
+  it("bolumOku geçersiz dosyada sahne id'sini içeren hata fırlatır", () => {
+    expect(() => bolumOku(`${ORNEK}/yok`)).toThrow();
+  });
+});
