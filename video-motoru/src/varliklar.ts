@@ -10,6 +10,14 @@ function ilkVar(yollar: string[]): string | undefined {
   return yollar.find((y) => existsSync(y));
 }
 
+/** gorseller/ altında kimliğe ait dosya (büyütülmüş _2x sürümü önce). */
+export function gorselYolu(klasor: string, kimlik: string): string | undefined {
+  return ilkVar([
+    ...GORSEL_UZANTILARI.map((u) => `${klasor}/gorseller/_2x/${kimlik}.${u}`),
+    ...GORSEL_UZANTILARI.map((u) => `${klasor}/gorseller/${kimlik}.${u}`),
+  ]);
+}
+
 export function varlikCoz(bolum: Bolum, klasor: string): Varlik[] {
   return bolum.sahneler.map((s) => {
     if (s.kart) return { sahneId: s.id, tur: "kart" };
@@ -17,11 +25,7 @@ export function varlikCoz(bolum: Bolum, klasor: string): Varlik[] {
       const klip = ilkVar([`${klasor}/klipler/${s.id}.mp4`]);
       if (klip) return { sahneId: s.id, tur: "klip", yol: klip };
     }
-    const g = s.gorsel ?? s.id;
-    const yol = ilkVar([
-      ...GORSEL_UZANTILARI.map((u) => `${klasor}/gorseller/_2x/${g}.${u}`),
-      ...GORSEL_UZANTILARI.map((u) => `${klasor}/gorseller/${g}.${u}`),
-    ]);
+    const yol = gorselYolu(klasor, s.gorsel ?? s.id);
     return yol ? { sahneId: s.id, tur: "gorsel", yol } : { sahneId: s.id, tur: "eksik" };
   });
 }
