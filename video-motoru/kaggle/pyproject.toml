@@ -1,0 +1,12 @@
+[project]
+name = "kaggle-klip"
+version = "0.1.0"
+requires-python = ">=3.12"
+# Yalnız yerel test için: Kaggle'da notebook kendi kurulumunu yapar.
+dependencies = ["torch>=2.4", "diffusers>=0.35", "transformers>=4.45", "accelerate>=1.0", "sentencepiece", "imageio>=2.34", "imageio-ffmpeg>=0.5", "pillow>=10", "numpy>=1.26"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["."]

@@ -9,7 +9,8 @@
     "onizleme": "tsx scripts/render.ts --onizleme",
     "paket": "tsx scripts/paket.ts",
     "shorts": "tsx scripts/shorts.ts",
-    "kapak": "tsx scripts/kapak.ts"
+    "kapak": "tsx scripts/kapak.ts",
+    "kaggle": "tsx scripts/kaggle.ts"
   },
   "dependencies": {
     "@fontsource/courier-prime": "^5.3.0",
