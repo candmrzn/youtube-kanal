@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { readFileSync } from "node:fs";
 
 export const hareketler = ["zoom-in", "zoom-out", "pan-sol", "pan-sag", "pan-yukari", "pan-asagi", "sabit"] as const;
 export const atmosferler = ["ampul", "toz", "buhar", "yagmur", "sis", "gren"] as const;
@@ -60,18 +59,3 @@ export type Sahne = z.infer<typeof sahneSemasi>;
 export type Bolum = z.infer<typeof bolumSemasi>;
 
 export const VARSAYILAN_KADRAJ: Kadraj = { x: 0.5, y: 0.5, zoom: 1 };
-
-export function bolumOku(klasor: string): Bolum {
-  const ham = JSON.parse(readFileSync(`${klasor}/sahneler.json`, "utf8"));
-  const r = bolumSemasi.safeParse(ham);
-  if (!r.success) {
-    const satirlar = r.error.issues.map((i) => {
-      const yol = i.path;
-      const idx = yol[0] === "sahneler" && typeof yol[1] === "number" ? yol[1] : -1;
-      const id = idx >= 0 ? ham.sahneler?.[idx]?.id ?? `#${idx}` : "";
-      return `${id ? id + " " : ""}${yol.join(".")}: ${i.message}`;
-    });
-    throw new Error(`sahneler.json geçersiz:\n${satirlar.join("\n")}`);
-  }
-  return r.data;
-}

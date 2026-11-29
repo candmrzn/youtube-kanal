@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { fileURLToPath } from "node:url";
 import { copyFileSync, rmSync, existsSync } from "node:fs";
-import { bolumOku } from "../src/sema";
+import { bolumOku } from "../src/bolumOku";
 import { varlikCoz, eksikler } from "../src/varliklar";
 
 const ORNEK = fileURLToPath(new URL("./ornek-bolum", import.meta.url));

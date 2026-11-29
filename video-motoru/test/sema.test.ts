@@ -1,7 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { fileURLToPath } from "node:url";
 import { readFileSync } from "node:fs";
-import { bolumSemasi, bolumOku } from "../src/sema";
+import { bolumSemasi } from "../src/sema";
+import { bolumOku } from "../src/bolumOku";
 
 const ORNEK = fileURLToPath(new URL("./ornek-bolum", import.meta.url));
 const ham = () => JSON.parse(readFileSync(`${ORNEK}/sahneler.json`, "utf8"));
