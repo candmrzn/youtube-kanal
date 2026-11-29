@@ -1,0 +1,102 @@
+{
+  "bolum": "NN-slug",
+  "baslik": "What If You Were a ___ in ___?",
+  "damga": "YYYY · CITY",
+  "chapters": [
+    {
+      "no": 1,
+      "baslik": "Chapter 1"
+    },
+    {
+      "no": 2,
+      "baslik": "Chapter 2"
+    },
+    {
+      "no": 3,
+      "baslik": "Chapter 3"
+    },
+    {
+      "no": 4,
+      "baslik": "Chapter 4"
+    },
+    {
+      "no": 5,
+      "baslik": "Chapter 5"
+    },
+    {
+      "no": 6,
+      "baslik": "Chapter 6"
+    },
+    {
+      "no": 7,
+      "baslik": "Chapter 7"
+    },
+    {
+      "no": 8,
+      "baslik": "Chapter 8"
+    },
+    {
+      "no": 9,
+      "baslik": "Chapter 9"
+    },
+    {
+      "no": 10,
+      "baslik": "Chapter 10"
+    },
+    {
+      "no": 11,
+      "baslik": "Chapter 11"
+    },
+    {
+      "no": 12,
+      "baslik": "Chapter 12"
+    }
+  ],
+  "referanslar": [
+    {
+      "id": "R01",
+      "ad": "Hero character sheet",
+      "prompt": "Character sheet of the hero: front, side and back views on a plain background. ..."
+    }
+  ],
+  "sahneler": [
+    {
+      "id": "S001",
+      "chapter": 1,
+      "anlatim": "First sentence, copied exactly from the script.",
+      "prompt": "Scene description, subject centered in frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": []
+    }
+  ],
+  "shorts": [
+    {
+      "ad": "short-1",
+      "etiket": "Short label",
+      "ilk": "S001",
+      "son": "S001"
+    }
+  ],
+  "kapaklar": [
+    {
+      "metin": "TWO TO FOUR WORDS",
+      "vurgu": "WORDS",
+      "gorsel": "K01"
+    },
+    {
+      "metin": "ALTERNATIVE TEXT",
+      "vurgu": "TEXT",
+      "gorsel": "K02"
+    }
+  ],
+  "aciklama": {
+    "giris": "Opening scene in two sentences, ending with a question.",
+    "karakterler": "Who you meet in this episode.",
+    "soru": "Would you have lasted a week? Tell me in the comments."
+  },
+  "etiketler": [],
+  "muzik": ""
+}
