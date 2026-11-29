@@ -1,0 +1,233 @@
+"""Anlatım sesini sahnelere hizalar.
+
+Kullanım: uv run python hizala.py <bolum-klasoru>
+Çıktı: <bolum>/zamanlama.json, <bolum>/altyazi.srt, <bolum>/ses/_birlesik.wav
+"""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+import wave
+from difflib import SequenceMatcher
+from pathlib import Path
+
+SESSIZLIK_SN = 0.4
+ORNEK_HIZI = 48000
+SRT_SATIR = 42
+
+_BIRLER = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+_ONLAR = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def _sayi_kelime(n: int) -> str:
+    if n < 20:
+        return _BIRLER[n]
+    if n == 100:
+        return "one hundred"
+    on, bir = divmod(n, 10)
+    return _ONLAR[on] + ("" if bir == 0 else " " + _BIRLER[bir])
+
+
+def normalize(kelime: str) -> str:
+    """Hizalama için kelimeyi sadeleştirir. Birden fazla kelime dönebilir (boşlukla)."""
+    k = kelime.lower().replace("-", " ").replace(":", " ")
+    parcalar = []
+    for p in k.split():
+        p = re.sub(r"[^\w']", "", p).strip("'")
+        if not p:
+            continue
+        if p.isdigit() and int(p) <= 100:
+            p = _sayi_kelime(int(p))
+        parcalar.append(p)
+    return " ".join(parcalar)
+
+
+def ses_dosyalari(ses_klasoru: Path) -> list[Path]:
+    tek = ses_klasoru / "anlatim.mp3"
+    parcalar = sorted(p for p in ses_klasoru.glob("*.mp3") if re.fullmatch(r"\d+", p.stem))
+    if tek.exists() and parcalar:
+        raise ValueError(f"{ses_klasoru}: hem anlatim.mp3 hem parça dosyaları var; birini kaldır")
+    if tek.exists():
+        return [tek]
+    if parcalar:
+        return parcalar
+    raise FileNotFoundError(f"{ses_klasoru}: anlatim.mp3 ya da 01.mp3, 02.mp3… bulunamadı")
+
+
+def _tokenlar(kelimeler):
+    for k in kelimeler:
+        for t in normalize(k).split():
+            yield t
+
+
+def _lis(degerler: list[tuple[int, float]]) -> set[int]:
+    """(sahne_idx, zaman) listesinde zamanı kesin artan en uzun alt dizinin sahne indeksleri."""
+    n = len(degerler)
+    if n == 0:
+        return set()
+    uzunluk, onceki = [1] * n, [-1] * n
+    for i in range(n):
+        for j in range(i):
+            if degerler[j][1] < degerler[i][1] and uzunluk[j] + 1 > uzunluk[i]:
+                uzunluk[i], onceki[i] = uzunluk[j] + 1, j
+    i = max(range(n), key=lambda x: uzunluk[x])
+    sonuc = set()
+    while i != -1:
+        sonuc.add(degerler[i][0])
+        i = onceki[i]
+    return sonuc
+
+
+def hizala(sahneler: list[tuple[str, str]], kelimeler: list[tuple[str, float, float]], sure: float) -> dict:
+    s_tok: list[tuple[str, int]] = []
+    sayilar = []
+    for i, (_, metin) in enumerate(sahneler):
+        toks = list(_tokenlar(metin.split()))
+        sayilar.append(max(len(toks), 1))
+        s_tok += [(t, i) for t in toks]
+    t_tok: list[tuple[str, float, float]] = []
+    for w, bas, bit in kelimeler:
+        t_tok += [(t, bas, bit) for t in normalize(w).split()]
+
+    sm = SequenceMatcher(None, [t for t, _ in s_tok], [x[0] for x in t_tok], autojunk=False)
+    ilk_eslesme: dict[int, float] = {}
+    sahne_ici_sira: dict[int, int] = {}
+    son_bitis: dict[int, float] = {}
+    for blok in sm.get_matching_blocks():
+        for k in range(blok.size):
+            sidx = s_tok[blok.a + k][1]
+            son_bitis[sidx] = t_tok[blok.b + k][2]
+            if sidx not in ilk_eslesme:
+                ilk_eslesme[sidx] = t_tok[blok.b + k][1]
+                sahne_ici_sira[sidx] = sum(1 for _, j in s_tok[: blok.a + k] if j == sidx)
+
+    # sahne içindeki ilk kelime eşleşmediyse geriye doğru tahmini kaydır
+    adaylar = sorted((i, max(0.0, t - 0.33 * sahne_ici_sira[i])) for i, t in ilk_eslesme.items())
+    guvenilir = _lis(adaylar)
+    baslangic: dict[int, float] = {i: t for i, t in adaylar if i in guvenilir}
+    baslangic[0] = 0.0
+
+    uyarilar = []
+    n = len(sahneler)
+    i = 0
+    while i < n:
+        if i in baslangic:
+            i += 1
+            continue
+        j = i
+        while j < n and j not in baslangic:
+            j += 1
+        onceki = i - 1
+        q = baslangic[j] if j < n else sure
+        if onceki in guvenilir and baslangic[onceki] < son_bitis.get(onceki, -1) < q:
+            # önceki sahnenin son okunan kelimesinden sonra, yalnız eksik sahneler arasında paylaştır
+            p, toplam, birikim = son_bitis[onceki], sum(sayilar[i:j]), 0
+        else:
+            p = baslangic[onceki]
+            toplam, birikim = sum(sayilar[onceki:j]), sayilar[onceki]
+        for m in range(i, j):
+            baslangic[m] = p + (q - p) * birikim / toplam
+            birikim += sayilar[m]
+            uyarilar.append(f"{sahneler[m][0]}: anlatımla eşleşme bulunamadı, zaman tahmin edildi")
+        i = j
+
+    sonuc = []
+    for m, (sid, _) in enumerate(sahneler):
+        bas = round(baslangic[m], 3)
+        bit = round(baslangic[m + 1], 3) if m + 1 < n else round(sure, 3)
+        sonuc.append({"id": sid, "baslangic": bas, "bitis": bit})
+    return {"sure": round(sure, 3), "sahneler": sonuc, "uyarilar": uyarilar}
+
+
+# --- ses ve whisper -------------------------------------------------------
+
+def _ffmpeg() -> str:
+    import imageio_ffmpeg
+
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+def sesleri_birlestir(dosyalar: list[Path], hedef: Path) -> float:
+    ff = _ffmpeg()
+    gecici = []
+    for d in dosyalar:
+        g = hedef.with_name(f"_{d.stem}.tmp.wav")
+        subprocess.run([ff, "-loglevel", "error", "-y", "-i", str(d), "-ac", "1", "-ar", str(ORNEK_HIZI), "-sample_fmt", "s16", str(g)], check=True)
+        gecici.append(g)
+    sessizlik = b"\x00\x00" * int(ORNEK_HIZI * SESSIZLIK_SN)
+    with wave.open(str(hedef), "wb") as cikis:
+        cikis.setnchannels(1)
+        cikis.setsampwidth(2)
+        cikis.setframerate(ORNEK_HIZI)
+        for k, g in enumerate(gecici):
+            with wave.open(str(g), "rb") as w:
+                cikis.writeframes(w.readframes(w.getnframes()))
+            if k < len(gecici) - 1:
+                cikis.writeframes(sessizlik)
+            g.unlink()
+    with wave.open(str(hedef), "rb") as w:
+        return w.getnframes() / w.getframerate()
+
+
+def transkript(wav: Path) -> list[tuple[str, float, float]]:
+    from faster_whisper import WhisperModel
+
+    import numpy as np
+
+    # PyAV sürüm uyumsuzluklarından kaçınmak için sesi ffmpeg ile 16 kHz mono float olarak oku
+    ham = subprocess.run(
+        [_ffmpeg(), "-loglevel", "error", "-i", str(wav), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+        check=True, capture_output=True,
+    ).stdout
+    ses = np.frombuffer(ham, dtype=np.float32)
+    model = WhisperModel("small.en", device="cpu", compute_type="int8")
+    parcalar, _ = model.transcribe(ses, word_timestamps=True, language="en")
+    return [(w.word.strip(), w.start, w.end) for p in parcalar for w in (p.words or [])]
+
+
+def _sure_bicim(t: float) -> str:
+    ms = int(round(t * 1000))
+    s, ms = divmod(ms, 1000)
+    d, s = divmod(s, 60)
+    sa, d = divmod(d, 60)
+    return f"{sa:02}:{d:02}:{s:02},{ms:03}"
+
+
+def _sar(metin: str) -> str:
+    if len(metin) <= SRT_SATIR:
+        return metin
+    orta = len(metin) // 2
+    bosluklar = [i for i, c in enumerate(metin) if c == " "]
+    if not bosluklar:
+        return metin
+    k = min(bosluklar, key=lambda i: abs(i - orta))
+    return metin[:k] + "\n" + metin[k + 1 :]
+
+
+def srt(sahneler: list[tuple[str, str]], zamanlama: dict) -> str:
+    satirlar = []
+    for n, ((_, metin), z) in enumerate(zip(sahneler, zamanlama["sahneler"]), 1):
+        satirlar.append(f"{n}\n{_sure_bicim(z['baslangic'])} --> {_sure_bicim(z['bitis'])}\n{_sar(metin)}\n")
+    return "\n".join(satirlar)
+
+
+def main(klasor: Path) -> None:
+    bolum = json.loads((klasor / "sahneler.json").read_text(encoding="utf-8"))
+    sahneler = [(s["id"], s["anlatim"]) for s in bolum["sahneler"]]
+    wav = klasor / "ses" / "_birlesik.wav"
+    sure = sesleri_birlestir(ses_dosyalari(klasor / "ses"), wav)
+    print(f"Ses birleştirildi: {sure:.1f} sn. Whisper çalışıyor…", flush=True)
+    z = hizala(sahneler, transkript(wav), sure)
+    (klasor / "zamanlama.json").write_text(json.dumps(z, ensure_ascii=False, indent=2), encoding="utf-8")
+    (klasor / "altyazi.srt").write_text(srt(sahneler, z), encoding="utf-8")
+    print(f"{len(z['sahneler'])} sahne zamanlandı, {len(z['uyarilar'])} uyarı.")
+    for u in z["uyarilar"]:
+        print("  uyarı:", u)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit("Kullanım: uv run python hizala.py <bolum-klasoru>")
+    main(Path(sys.argv[1]).resolve())

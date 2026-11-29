@@ -1,0 +1,90 @@
+from pathlib import Path
+import pytest
+from hizala import ses_dosyalari, normalize, hizala
+
+
+def _dosyalar(tmp_path, adlar):
+    for a in adlar:
+        (tmp_path / a).write_bytes(b"")
+    return tmp_path
+
+
+def test_tek_dosya(tmp_path):
+    assert ses_dosyalari(_dosyalar(tmp_path, ["anlatim.mp3"])) == [tmp_path / "anlatim.mp3"]
+
+
+def test_parcali_sirali(tmp_path):
+    assert ses_dosyalari(_dosyalar(tmp_path, ["02.mp3", "01.mp3", "_birlesik.wav"])) == [tmp_path / "01.mp3", tmp_path / "02.mp3"]
+
+
+def test_ikisi_birden_hata(tmp_path):
+    with pytest.raises(ValueError):
+        ses_dosyalari(_dosyalar(tmp_path, ["anlatim.mp3", "01.mp3"]))
+
+
+def test_bos_hata(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        ses_dosyalari(tmp_path)
+
+
+def test_normalize():
+    assert normalize("£4") == "four"
+    assert normalize("Hackney,") == "hackney"
+    assert normalize("4:10") == "four ten"
+    assert normalize("Fourteen.") == "fourteen"
+    assert normalize("twenty-one") == "twenty one"
+    assert normalize("21") == "twenty one"
+    assert normalize("…") == ""
+
+
+def _kelimeler(metin, bas=0.0, adim=0.5):
+    out, t = [], bas
+    for w in metin.split():
+        out.append((w, t, t + adim * 0.8))
+        t += adim
+    return out
+
+
+SAHNELER = [("S001", "Today your milk waits."), ("S002", "In 1962 it arrived early."), ("S003", "March in Hackney now.")]
+
+
+def test_hizala_tam():
+    k = _kelimeler("Today your milk waits. In 1962 it arrived early. March in Hackney now.")
+    r = hizala(SAHNELER, k, 7.0)
+    assert [s["id"] for s in r["sahneler"]] == ["S001", "S002", "S003"]
+    assert r["sahneler"][0]["baslangic"] == 0.0
+    assert r["sahneler"][1]["baslangic"] == pytest.approx(2.0)
+    assert r["sahneler"][2]["baslangic"] == pytest.approx(4.5)  # S001=4, S002=5 kelime
+    for a, b in zip(r["sahneler"], r["sahneler"][1:]):
+        assert a["bitis"] == b["baslangic"]
+    assert r["sahneler"][-1]["bitis"] == 7.0
+    assert r["sure"] == 7.0
+    assert r["uyarilar"] == []
+
+
+def test_hizala_rakam_eslesir():
+    sahneler = [("S001", "It is four ten."), ("S002", "You start the float.")]
+    k = [("It", 0.0, 0.2), ("is", 0.3, 0.5), ("4:10.", 0.6, 1.2), ("You", 2.0, 2.2), ("start", 2.3, 2.6), ("the", 2.7, 2.8), ("float.", 2.9, 3.3)]
+    r = hizala(sahneler, k, 4.0)
+    assert r["sahneler"][1]["baslangic"] == pytest.approx(2.0)
+    assert r["uyarilar"] == []
+
+
+def test_hizala_eksik_sahne_interpolasyon():
+    # S002 hiç okunmamış: S001 (4 kelime) 0-2 sn, S003 4. sn'de başlıyor
+    k = _kelimeler("Today your milk waits.") + _kelimeler("March in Hackney now.", bas=4.0)
+    r = hizala(SAHNELER, k, 6.0)
+    b = r["sahneler"][1]["baslangic"]
+    # önceki sahnenin son kelimesi 1.9 sn'de bitiyor; tahmin ondan sonra ve S003'ten önce olmalı
+    assert 1.9 <= b < 4.0
+    assert r["uyarilar"]
+    assert "S002" in r["uyarilar"][0]
+
+
+def test_monoton():
+    k = _kelimeler("Today your milk waits. In 1962 it arrived early. March in Hackney now.")
+    k[4] = ("In", 9.0, 9.2)  # bozuk zaman
+    r = hizala(SAHNELER, k, 10.0)
+    bas = [s["baslangic"] for s in r["sahneler"]]
+    assert bas == sorted(bas)
+    assert all(s["bitis"] > s["baslangic"] for s in r["sahneler"])
