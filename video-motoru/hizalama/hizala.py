@@ -30,16 +30,58 @@ def _sayi_kelime(n: int) -> str:
     return _ONLAR[on] + ("" if bir == 0 else " " + _BIRLER[bir])
 
 
-def normalize(kelime: str) -> str:
+_TR_BIRLER = ["", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"]
+_TR_ONLAR = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"]
+
+
+def _tr_yuzler(n: int) -> list[str]:
+    y, kalan = divmod(n, 100)
+    o, b = divmod(kalan, 10)
+    out = []
+    if y:
+        out += ([] if y == 1 else [_TR_BIRLER[y]]) + ["yüz"]
+    if o:
+        out.append(_TR_ONLAR[o])
+    if b:
+        out.append(_TR_BIRLER[b])
+    return out
+
+
+def _tr_sayi(n: int) -> str:
+    """0–999999 arası sayıyı Türkçe yazıya çevirir ("bir yüz"/"bir bin" denmez)."""
+    if n == 0:
+        return "sıfır"
+    binler, kalan = divmod(n, 1000)
+    out = []
+    if binler:
+        out += ([] if binler == 1 else _tr_yuzler(binler)) + ["bin"]
+    return " ".join(out + _tr_yuzler(kalan))
+
+
+def _kucult(k: str, dil: str) -> str:
+    if dil == "tr":
+        k = k.replace("İ", "i").replace("I", "ı")
+    return k.lower()
+
+
+def normalize(kelime: str, dil: str = "en") -> str:
     """Hizalama için kelimeyi sadeleştirir. Birden fazla kelime dönebilir (boşlukla)."""
-    k = kelime.lower().replace("-", " ").replace(":", " ")
+    k = _kucult(kelime, dil).replace("-", " ").replace(":", " ").replace("’", "'").replace("‘", "'")
+    if dil == "tr":
+        k = k.replace("'", "")  # Türkçede kesme işareti yazımı tutarsız: iki tarafta da kaldır
     parcalar = []
     for p in k.split():
         p = re.sub(r"[^\w']", "", p).strip("'")
         if not p:
             continue
-        if p.isdigit() and int(p) <= 100:
-            p = _sayi_kelime(int(p))
+        ekli = re.fullmatch(r"(\d+)(\D+)", p)
+        if dil == "tr" and ekli and int(ekli.group(1)) < 1_000_000:
+            p = _tr_sayi(int(ekli.group(1))) + ekli.group(2)  # 60larda → altmışlarda
+        elif p.isdigit():
+            if dil == "tr" and int(p) < 1_000_000:
+                p = _tr_sayi(int(p))
+            elif dil != "tr" and int(p) <= 100:
+                p = _sayi_kelime(int(p))
         parcalar.append(p)
     return " ".join(parcalar)
 
@@ -56,9 +98,9 @@ def ses_dosyalari(ses_klasoru: Path) -> list[Path]:
     raise FileNotFoundError(f"{ses_klasoru}: anlatim.mp3 ya da 01.mp3, 02.mp3… bulunamadı")
 
 
-def _tokenlar(kelimeler):
+def _tokenlar(kelimeler, dil="en"):
     for k in kelimeler:
-        for t in normalize(k).split():
+        for t in normalize(k, dil).split():
             yield t
 
 
@@ -80,16 +122,16 @@ def _lis(degerler: list[tuple[int, float]]) -> set[int]:
     return sonuc
 
 
-def hizala(sahneler: list[tuple[str, str]], kelimeler: list[tuple[str, float, float]], sure: float) -> dict:
+def hizala(sahneler: list[tuple[str, str]], kelimeler: list[tuple[str, float, float]], sure: float, dil: str = "en") -> dict:
     s_tok: list[tuple[str, int]] = []
     sayilar = []
     for i, (_, metin) in enumerate(sahneler):
-        toks = list(_tokenlar(metin.split()))
+        toks = list(_tokenlar(metin.split(), dil))
         sayilar.append(max(len(toks), 1))
         s_tok += [(t, i) for t in toks]
     t_tok: list[tuple[str, float, float]] = []
     for w, bas, bit in kelimeler:
-        t_tok += [(t, bas, bit) for t in normalize(w).split()]
+        t_tok += [(t, bas, bit) for t in normalize(w, dil).split()]
 
     sm = SequenceMatcher(None, [t for t, _ in s_tok], [x[0] for x in t_tok], autojunk=False)
     ilk_eslesme: dict[int, float] = {}
@@ -171,7 +213,7 @@ def sesleri_birlestir(dosyalar: list[Path], hedef: Path) -> float:
         return w.getnframes() / w.getframerate()
 
 
-def transkript(wav: Path) -> list[tuple[str, float, float]]:
+def transkript(wav: Path, dil: str = "en") -> list[tuple[str, float, float]]:
     from faster_whisper import WhisperModel
 
     import numpy as np
@@ -182,8 +224,8 @@ def transkript(wav: Path) -> list[tuple[str, float, float]]:
         check=True, capture_output=True,
     ).stdout
     ses = np.frombuffer(ham, dtype=np.float32)
-    model = WhisperModel("small.en", device="cpu", compute_type="int8")
-    parcalar, _ = model.transcribe(ses, word_timestamps=True, language="en")
+    model = WhisperModel("small.en" if dil == "en" else "small", device="cpu", compute_type="int8")
+    parcalar, _ = model.transcribe(ses, word_timestamps=True, language=dil)
     return [(w.word.strip(), w.start, w.end) for p in parcalar for w in (p.words or [])]
 
 
@@ -218,8 +260,9 @@ def main(klasor: Path) -> None:
     sahneler = [(s["id"], s["anlatim"]) for s in bolum["sahneler"]]
     wav = klasor / "ses" / "_birlesik.wav"
     sure = sesleri_birlestir(ses_dosyalari(klasor / "ses"), wav)
-    print(f"Ses birleştirildi: {sure:.1f} sn. Whisper çalışıyor…", flush=True)
-    z = hizala(sahneler, transkript(wav), sure)
+    print(f"Ses birleştirildi: {sure:.1f} sn. Whisper ({bolum.get('dil', 'en')}) çalışıyor…", flush=True)
+    dil = bolum.get("dil", "en")
+    z = hizala(sahneler, transkript(wav, dil), sure, dil)
     (klasor / "zamanlama.json").write_text(json.dumps(z, ensure_ascii=False, indent=2), encoding="utf-8")
     (klasor / "altyazi.srt").write_text(srt(sahneler, z), encoding="utf-8")
     print(f"{len(z['sahneler'])} sahne zamanlandı, {len(z['uyarilar'])} uyarı.")

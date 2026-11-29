@@ -145,4 +145,5 @@ Bulgu: mevcut üç woff2 dosyasında `ğ Ğ ş Ş İ` glifi yok (latin alt küme
 
 ### Final
 - [ ] Tüm vitest + pytest yeşil; whole-branch review (executing-plans'in son adımı).
+- [ ] Görsel üretimi (kullanıcı kararı, 29 Kasım): Flow'da her görsel promptu için **3 çıktı** (x3) üretilir; Claude plana en uygun olanı (kompozisyon, kırmızı kuralı, karakter tutarlılığı, metinsizlik) seçip indirir.
 - [ ] Kullanıcıya: ses testi, görsel/klip/efekt üretimi için talimat. Varlıklar gelince hizalama → önizleme → 1080p (ayrı oturum turu).

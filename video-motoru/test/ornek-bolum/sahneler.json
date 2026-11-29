@@ -75,7 +75,13 @@
       "anlatim": "In 1962 it arrived before you woke up.",
       "prompt": "A doorstep.",
       "klip_prompt": "Hand sets bottle down.",
-      "hareket": "pan-sag"
+      "hareket": "pan-sag",
+      "sesler": [
+        {
+          "ad": "ruzgar",
+          "sure": 6
+        }
+      ]
     },
     {
       "id": "S003",
@@ -110,6 +116,12 @@
       "atmosfer": [
         "ampul"
       ]
+    }
+  ],
+  "efektler": [
+    {
+      "ad": "ruzgar",
+      "prompt": "Cold winter wind through a narrow street, steady, no voices."
     }
   ]
 }

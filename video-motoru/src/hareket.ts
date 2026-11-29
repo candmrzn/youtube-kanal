@@ -1,8 +1,8 @@
 import { Easing } from "remotion";
 import type { Hareket, Kadraj } from "./sema";
 
-export const HAREKET_ORANI = 0.08; // zoom-in/out ve pan ölçeği
-export const PAN_MESAFESI = 0.06; // görüntü genişliği/yüksekliği oranı
+export const HAREKET_ORANI = 0.05; // zoom-in/out ve pan ölçeği
+export const PAN_MESAFESI = 0.04; // görüntü genişliği/yüksekliği oranı
 export const DUSUK_COZUNURLUK_SINIRI = 2560;
 export const DUSUK_COZUNURLUK_ZOOM = 1.25;
 export const CIKTI_GENISLIK = 1920;

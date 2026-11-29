@@ -1,4 +1,4 @@
-import type { Bolum } from "./sema";
+import { bolumDili, type Bolum } from "./sema";
 import type { Zamanlama } from "./zamanlama";
 
 export const KANAL_ETIKETLERI = ["history", "old jobs", "what if", "daily life history", "animated history", "forgotten jobs"];
@@ -25,12 +25,13 @@ export function youtubePaketi(bolum: Bolum, z: Zamanlama) {
   });
   const chapters = basl.map((c) => `${zamanBicim(c.t)} ${c.baslik}`).join("\n") + "\n";
   const a = bolum.aciklama;
+  const tr = bolumDili(bolum) === "tr";
   const aciklama = [
     a?.giris ?? "",
     a?.karakterler ?? "",
-    "In this episode:\n" + bolum.chapters.map((c) => `• ${c.baslik}`).join("\n"),
+    (tr ? "Bu bölümde:\n" : "In this episode:\n") + bolum.chapters.map((c) => `• ${c.baslik}`).join("\n"),
     a?.soru ?? "",
-    "Chapters:\n" + chapters,
+    (tr ? "Bölümler:\n" : "Chapters:\n") + chapters,
   ].filter(Boolean).join("\n\n");
   const etiketler = Array.from(new Set([...(bolum.etiketler ?? []), ...KANAL_ETIKETLERI]));
   return { baslik: bolum.baslik, aciklama, etiketler, chapters, uyarilar };

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { fileURLToPath } from "node:url";
-import { existsSync, lstatSync, mkdtempSync, mkdirSync, symlinkSync, writeFileSync, copyFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdtempSync, mkdirSync, symlinkSync, writeFileSync, copyFileSync, cpSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { hazirla, baglantiKur } from "../src/hazirla";
 
@@ -44,6 +44,11 @@ describe("hazirla", async () => {
     expect(props.chapterBaslari).toEqual([120, 240]);
   });
 
+  it("dosyası olmayan ses efektini raporlar", () => {
+    expect(rapor.join("\n")).toContain("Eksik ses efektleri (1): ruzgar");
+    expect(props.efektler ?? []).toEqual([]);
+  });
+
   it("public/bolum altındaki diğer bölüm bağlantılarını temizler", () => {
     expect(() => lstatSync(`${PUBLIC}/bolum/eski`)).toThrow();
   });
@@ -70,3 +75,20 @@ describe("hazirla klip süresi", () => {
   });
 });
 
+
+describe("hazirla ses efektleri", () => {
+  it("efekt dosyası varsa olayı üretir ve süresini okur", async () => {
+    const kok = mkdtempSync(`${tmpdir()}/efekt-`);
+    cpSync(ORNEK, `${kok}/ornek`, { recursive: true });
+    mkdirSync(`${kok}/ornek/ses/efekt`, { recursive: true });
+    copyFileSync(`${ORNEK}/ses/_birlesik.wav`, `${kok}/ornek/ses/efekt/ruzgar.wav`);
+    const pub = mkdtempSync(`${tmpdir()}/efekt-public-`);
+    const { props, rapor } = await hazirla(`${kok}/ornek`, pub);
+    expect(rapor.join("\n")).toContain("Eksik ses efektleri (0): yok");
+    expect(props.efektler).toHaveLength(1);
+    const o = props.efektler![0];
+    expect(o.src).toBe("bolum/ornek/ses/efekt/ruzgar.wav");
+    expect(o.sure).toBe(180); // sure: 6 sn
+    expect(o.dongu).toBe(false); // dosya 10 sn
+  }, 30_000);
+});

@@ -1,0 +1,779 @@
+{
+  "bolum": "02-istanbul-bozaci-1960lar",
+  "baslik": "60'larda İstanbul'da Bozacı Olsaydın?",
+  "damga": "1960'LAR · İSTANBUL",
+  "dil": "tr",
+  "chapters": [
+    {
+      "no": 1,
+      "baslik": "Akşam Karanlığı Düşünce"
+    },
+    {
+      "no": 2,
+      "baslik": "Boozaaa!"
+    },
+    {
+      "no": 3,
+      "baslik": "Ekşi mi, Tatlı mı?"
+    },
+    {
+      "no": 4,
+      "baslik": "Bu Sokak Senin"
+    }
+  ],
+  "kahraman": {
+    "tanim": "the young apprentice",
+    "esya": "knitted beanie",
+    "referans": "R01"
+  },
+  "referanslar": [
+    {
+      "id": "R01",
+      "ad": "Hero character sheet",
+      "prompt": "Character sheet of a 14-year-old Istanbul boy, a boza seller's apprentice in the 1960s: thin, dark wool coat a size too big, grey trousers, worn leather shoes, signal red knitted beanie. Front view, side view and back view side by side on a plain light background, full body."
+    },
+    {
+      "id": "R02",
+      "ad": "Kâzım Usta character sheet",
+      "prompt": "Character sheet of Kâzım Usta, a broad-shouldered Istanbul street boza seller in his fifties in the 1960s: thick grey moustache, heavy dark wool coat, flat cap, a leather belt holder with a row of small glasses at his waist, carrying two tall lidded metal güğüm jugs. Front view, side view and back view side by side on a plain light background, full body."
+    },
+    {
+      "id": "R03",
+      "ad": "Street reference",
+      "prompt": "Empty wide establishing view of a narrow sloping cobbled street of old wooden Istanbul houses with projecting bay windows, dim yellow street lamps, a minaret silhouette far at the end, winter night, 1960s. No people."
+    },
+    {
+      "id": "R04",
+      "ad": "Rıza Bey character sheet",
+      "prompt": "Character sheet of Rıza Bey, a thin old Istanbul man in his seventies in the 1960s: white hair, round glasses, brown cardigan over a striped pyjama shirt, house slippers. Front view, side view and back view side by side on a plain light background, full body."
+    }
+  ],
+  "efektler": [
+    {
+      "ad": "ruzgar",
+      "prompt": "Cold winter wind blowing softly through a narrow old stone street at night, steady, no voices, no music.",
+      "sure": 20
+    },
+    {
+      "ad": "adim-kar",
+      "prompt": "Slow footsteps of two people walking on fresh snow over cobblestones, steady pace, quiet night.",
+      "sure": 8
+    },
+    {
+      "ad": "nida-usta",
+      "prompt": "A deep adult male street vendor calling out one long word, 'Boozaaa', at night, echoing between old stone and wooden houses.",
+      "sure": 4
+    },
+    {
+      "ad": "nida-cirak-catlak",
+      "prompt": "A 14-year-old boy calling out one long word, 'Boozaaa', his voice cracking awkwardly halfway, outdoors at night.",
+      "sure": 3
+    },
+    {
+      "ad": "nida-cirak",
+      "prompt": "A teenage boy calling out one long word, 'Boozaaa', clear and strong, echoing down a narrow snowy street at night.",
+      "sure": 4
+    },
+    {
+      "ad": "kapi",
+      "prompt": "An old wooden front door creaking slowly open, quiet street at night.",
+      "sure": 3
+    },
+    {
+      "ad": "pencere",
+      "prompt": "An old wooden window being opened, latch clicking, at night.",
+      "sure": 2
+    },
+    {
+      "ad": "dolum",
+      "prompt": "Thick liquid being poured slowly from a metal jug into a small glass, close up, quiet.",
+      "sure": 4
+    },
+    {
+      "ad": "kikirdama",
+      "prompt": "A small child giggling softly behind a window, muffled.",
+      "sure": 2
+    },
+    {
+      "ad": "uzak-kopek",
+      "prompt": "A single dog barking twice far away on a quiet snowy night, then silence.",
+      "sure": 3
+    }
+  ],
+  "sahneler": [
+    {
+      "id": "S001",
+      "chapter": 1,
+      "anlatim": "Bugün boza, marketin rafında bir şişede bekliyor.",
+      "prompt": "A modern supermarket shelf under cold white light, a row of plastic bottles of thick beige boza, nobody there. Close-up. Main subject centered in the frame.",
+      "hareket": "pan-sag"
+    },
+    {
+      "id": "S002",
+      "chapter": 1,
+      "anlatim": "Kimse getirmiyor. Kimse seslenmiyor.",
+      "gorsel": "S001",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.3
+      },
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S003",
+      "chapter": 1,
+      "anlatim": "Eskiden boza, kış gecelerinde bir sesle gelirdi.",
+      "prompt": "Wide view of a narrow sloping cobbled street of old wooden Istanbul houses with projecting bay windows, dim yellow street lamps, a minaret silhouette far at the end, winter night, 1960s, completely empty, one lit window, the faint glow of a lantern far down the street. Main subject centered in the frame.",
+      "referanslar": [
+        "R03"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "sis"
+      ],
+      "sesler": [
+        {
+          "ad": "ruzgar",
+          "sure": 16
+        }
+      ]
+    },
+    {
+      "id": "S004",
+      "chapter": 1,
+      "anlatim": "Uzaktan, sokak sokak. Boozaaa!",
+      "gorsel": "S003",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.45,
+        "zoom": 1.35
+      },
+      "hareket": "zoom-in",
+      "sesler": [
+        {
+          "ad": "nida-usta",
+          "gecikme": 0.8
+        }
+      ]
+    },
+    {
+      "id": "S005",
+      "chapter": 1,
+      "anlatim": "Bu kış o sesi taşıyan sensin.",
+      "prompt": "Close-up of the young apprentice from the reference (14, thin, dark wool coat a size too big, grey trousers, worn shoes, signal red knitted beanie) looking down the dark street, breath steaming, a little nervous. Main subject centered in the frame.",
+      "referanslar": [
+        "R01",
+        "R03"
+      ],
+      "atmosfer": [
+        "buhar"
+      ]
+    },
+    {
+      "id": "S006",
+      "chapter": 1,
+      "anlatim": "İstanbul. Altmışlar. Bir kış akşamı. On dört yaşındasın.",
+      "prompt": "the young apprentice from the reference (14, thin, dark wool coat a size too big, grey trousers, worn shoes, signal red knitted beanie) standing at the top of a narrow sloping cobbled street of old wooden Istanbul houses with projecting bay windows, dim yellow street lamps, a minaret silhouette far at the end, winter night, 1960s, small figure, early evening blue light. Main subject centered in the frame.",
+      "referanslar": [
+        "R01",
+        "R03"
+      ],
+      "hareket": "pan-sol"
+    },
+    {
+      "id": "S007",
+      "chapter": 1,
+      "anlatim": "Annen sana kırmızı bir bere örmüş. Karanlıkta kaybolma diye.",
+      "prompt": "Close-up of the young apprentice from the reference (14, thin, dark wool coat a size too big, grey trousers, worn shoes, signal red knitted beanie) pulling the signal red knitted beanie down over his ears, a warm lit doorway behind him. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S008",
+      "chapter": 1,
+      "anlatim": "Kâzım Usta'nın kapısının önündesin.",
+      "prompt": "Kâzım Usta from the reference (a broad-shouldered boza seller in his fifties, thick grey moustache, heavy dark wool coat, flat cap, a leather belt holder with a row of small glasses at his waist) standing in the doorway of an old wooden house, warm lamplight behind him, the young apprentice from the reference (14, thin, dark wool coat a size too big, grey trousers, worn shoes, signal red knitted beanie) waiting on the step. Main subject centered in the frame.",
+      "referanslar": [
+        "R02",
+        "R01"
+      ],
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S009",
+      "chapter": 1,
+      "anlatim": "Usta iki güğümü ağzına kadar dolduruyor.",
+      "prompt": "Inside a dim kitchen, Kâzım Usta from the reference (a broad-shouldered boza seller in his fifties, thick grey moustache, heavy dark wool coat, flat cap, a leather belt holder with a row of small glasses at his waist) ladling thick beige boza from a large earthenware vat into two tall lidded metal güğüm jugs, steam in the lamplight. Main subject centered in the frame.",
+      "referanslar": [
+        "R02"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul",
+        "buhar"
+      ]
+    },
+    {
+      "id": "S010",
+      "chapter": 1,
+      "anlatim": "Beline bardaklığı bağlıyor. Cebine tarçın kutusunu koyuyor.",
+      "prompt": "Close-up of a man's hands buckling a leather belt holder with a row of small glasses around his waist, a small round tin of cinnamon on the table beside him. Main subject centered in the frame.",
+      "referanslar": [
+        "R02"
+      ],
+      "hareket": "pan-sag"
+    },
+    {
+      "id": "S011",
+      "chapter": 1,
+      "anlatim": "Sonra feneri yakıp sana uzatıyor. Fener senden.",
+      "prompt": "Kâzım Usta from the reference (a broad-shouldered boza seller in his fifties, thick grey moustache, heavy dark wool coat, flat cap, a leather belt holder with a row of small glasses at his waist) handing a lit old oil lantern to the young apprentice from the reference (14, thin, dark wool coat a size too big, grey trousers, worn shoes, signal red knitted beanie), the lantern light on both faces. Main subject centered in the frame.",
+      "referanslar": [
+        "R02",
+        "R01"
+      ],
+      "klip_prompt": "The lantern flame flickers and the old man slowly hands it to the boy, who takes it with both hands. Camera completely still. Keep the exact illustration style.",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S012",
+      "chapter": 1,
+      "anlatim": "İki güğüm, belde bardaklık, tarçın kutusu ve fener. Bozacının bütün yükü bu.",
+      "kart": {
+        "tur": "liste",
+        "veri": {
+          "baslik": "Bozacının yükü",
+          "ogeler": [
+            "İki güğüm boza",
+            "Belde bardaklık",
+            "Tarçın kutusu",
+            "Fener"
+          ]
+        }
+      }
+    },
+    {
+      "id": "S013",
+      "chapter": 1,
+      "anlatim": "Akşam karanlığı düşünce yola çıkıyorsunuz.",
+      "prompt": "From behind: Kâzım Usta from the reference (a broad-shouldered boza seller in his fifties, thick grey moustache, heavy dark wool coat, flat cap, a leather belt holder with a row of small glasses at his waist) carrying two tall lidded metal güğüm jugs and the young apprentice from the reference (14, thin, dark wool coat a size too big, grey trousers, worn shoes, signal red knitted beanie) holding the lantern, walking down a narrow sloping cobbled street of old wooden Istanbul houses with projecting bay windows, dim yellow street lamps, a minaret silhouette far at the end, winter night, 1960s. Main subject centered in the frame.",
+      "referanslar": [
+        "R02",
+        "R01",
+        "R03"
+      ],
+      "hareket": "zoom-in",
+      "sesler": [
+        {
+          "ad": "adim-kar",
+          "sure": 6
+        },
+        {
+          "ad": "ruzgar",
+          "sure": 10,
+          "seviye": 0.25
+        }
+      ]
+    },
+    {
+      "id": "S014",
+      "chapter": 2,
+      "anlatim": "İlk sokakta usta duruyor. Derin bir nefes alıyor.",
+      "prompt": "Kâzım Usta from the reference (a broad-shouldered boza seller in his fifties, thick grey moustache, heavy dark wool coat, flat cap, a leather belt holder with a row of small glasses at his waist) stopping at a corner of a narrow sloping cobbled street of old wooden Istanbul houses with projecting bay windows, dim yellow street lamps, a minaret silhouette far at the end, winter night, 1960s, setting down two tall lidded metal güğüm jugs, chest rising as he breathes in. Main subject centered in the frame.",
+      "referanslar": [
+        "R02",
+        "R03"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "buhar"
+      ]
+    },
+    {
+      "id": "S015",
+      "chapter": 2,
+      "anlatim": "Boozaaa!",
+      "prompt": "Close-up of Kâzım Usta from the reference (a broad-shouldered boza seller in his fifties, thick grey moustache, heavy dark wool coat, flat cap, a leather belt holder with a row of small glasses at his waist) calling out with his head tilted back, breath vapour rising into the cold night air, lamplight on his face. Main subject centered in the frame.",
+      "referanslar": [
+        "R02"
+      ],
+      "klip_prompt": "The man calls out, his chest swelling and a long plume of breath vapour rising into the cold air. Camera completely still. Keep the exact illustration style.",
+      "atmosfer": [
+        "buhar"
+      ],
+      "sesler": [
+        {
+          "ad": "nida-usta"
+        }
+      ]
+    },
+    {
+      "id": "S016",
+      "chapter": 2,
+      "anlatim": "Ses duvarlara çarpıp sokağın sonuna kadar gidiyor.",
+      "gorsel": "S003",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.15
+      },
+      "hareket": "pan-yukari"
+    },
+    {
+      "id": "S017",
+      "chapter": 2,
+      "anlatim": "Sıra sende, diyor usta.",
+      "prompt": "Kâzım Usta from the reference (a broad-shouldered boza seller in his fifties, thick grey moustache, heavy dark wool coat, flat cap, a leather belt holder with a row of small glasses at his waist) looking down at the young apprentice from the reference (14, thin, dark wool coat a size too big, grey trousers, worn shoes, signal red knitted beanie), nodding towards the street, lantern between them. Main subject centered in the frame.",
+      "referanslar": [
+        "R02",
+        "R01"
+      ],
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S018",
+      "chapter": 2,
+      "anlatim": "Ağzını açıyorsun. Boo… Sesin ortasında çatallanıyor.",
+      "prompt": "Close-up of the young apprentice from the reference (14, thin, dark wool coat a size too big, grey trousers, worn shoes, signal red knitted beanie) calling out, eyes squeezed shut, embarrassed, breath vapour in the cold. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "atmosfer": [
+        "buhar"
+      ],
+      "sesler": [
+        {
+          "ad": "nida-cirak-catlak"
+        }
+      ]
+    },
+    {
+      "id": "S019",
+      "chapter": 2,
+      "anlatim": "Bir pencereden kıkırdama geliyor.",
+      "prompt": "A lit bay window of an old wooden Istanbul house at night, the small silhouette of a child behind the lace curtain, hand over mouth. Main subject centered in the frame.",
+      "referanslar": [
+        "R03"
+      ],
+      "hareket": "zoom-in",
+      "sesler": [
+        {
+          "ad": "kikirdama",
+          "gecikme": 0.3
+        }
+      ]
+    },
+    {
+      "id": "S020",
+      "chapter": 2,
+      "anlatim": "Karnından bağır, diyor usta. Boğazından değil.",
+      "prompt": "Kâzım Usta from the reference (a broad-shouldered boza seller in his fifties, thick grey moustache, heavy dark wool coat, flat cap, a leather belt holder with a row of small glasses at his waist) tapping his own belly with a big hand, explaining to the young apprentice from the reference (14, thin, dark wool coat a size too big, grey trousers, worn shoes, signal red knitted beanie), both seen from the side under a street lamp. Main subject centered in the frame.",
+      "referanslar": [
+        "R02",
+        "R01"
+      ],
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S021",
+      "chapter": 2,
+      "anlatim": "Bir daha deniyorsun. Bu sefer ses biraz daha uzağa gidiyor.",
+      "gorsel": "S018",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.25
+      },
+      "hareket": "zoom-out",
+      "sesler": [
+        {
+          "ad": "nida-cirak",
+          "seviye": 0.25
+        }
+      ]
+    },
+    {
+      "id": "S022",
+      "chapter": 2,
+      "anlatim": "Bir kapı aralanıyor.",
+      "prompt": "An old wooden front door of an Istanbul house opening a crack at night, warm yellow light spilling onto the snowy step. Main subject centered in the frame.",
+      "referanslar": [
+        "R03"
+      ],
+      "hareket": "zoom-in",
+      "sesler": [
+        {
+          "ad": "kapi"
+        }
+      ]
+    },
+    {
+      "id": "S023",
+      "chapter": 2,
+      "anlatim": "Bir kadın başını uzatıyor. İki bardak, diyor.",
+      "prompt": "A middle-aged woman in a knitted shawl leaning out of the half-open door, holding up two fingers, warm light behind her. Main subject centered in the frame.",
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "ampul"
+      ]
+    },
+    {
+      "id": "S024",
+      "chapter": 2,
+      "anlatim": "Usta güğümü eğiyor. Koyu, kalın boza bardağa yavaşça akıyor.",
+      "prompt": "Close-up of a metal güğüm jug tilted over a small glass, thick beige boza pouring slowly into it, lantern light. Main subject centered in the frame.",
+      "klip_prompt": "The thick boza pours slowly from the jug and fills the glass. Camera completely still. Keep the exact illustration style.",
+      "sesler": [
+        {
+          "ad": "dolum"
+        }
+      ]
+    },
+    {
+      "id": "S025",
+      "chapter": 2,
+      "anlatim": "Tarçın serpme işi senin.",
+      "prompt": "Close-up of the hands of the young apprentice from the reference (14, thin, dark wool coat a size too big, grey trousers, worn shoes, signal red knitted beanie) sprinkling cinnamon from a small round tin onto two glasses of boza. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S026",
+      "chapter": 2,
+      "anlatim": "Fazla koyuyorsun. Kadın gülümsüyor. Bol olsun, diyor.",
+      "gorsel": "S025",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.3
+      },
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S027",
+      "chapter": 2,
+      "anlatim": "Usta bir avuç leblebi ekliyor. Bozanın yanında leblebi olmazsa olmaz.",
+      "prompt": "Close-up of two glasses of thick boza dusted with cinnamon, a small handful of roasted yellow chickpeas (leblebi) on top, on a saucer, lantern light. Main subject centered in the frame.",
+      "hareket": "pan-sag"
+    },
+    {
+      "id": "S028",
+      "chapter": 3,
+      "anlatim": "Rıza Bey'in kapısı her akşam aynı saatte açılıyor.",
+      "prompt": "Rıza Bey from the reference (a thin old man in his seventies, white hair, round glasses, brown cardigan over a striped pyjama shirt) standing in his open doorway, waiting, a glass in his hand. Main subject centered in the frame.",
+      "referanslar": [
+        "R04"
+      ],
+      "hareket": "zoom-in",
+      "sesler": [
+        {
+          "ad": "kapi",
+          "seviye": 0.25
+        }
+      ]
+    },
+    {
+      "id": "S029",
+      "chapter": 3,
+      "anlatim": "Yaşlı adam bardağını iki eliyle tutuyor.",
+      "prompt": "Close-up of Rıza Bey from the reference (a thin old man in his seventies, white hair, round glasses, brown cardigan over a striped pyjama shirt) holding a glass of boza with both hands, steam from his breath. Main subject centered in the frame.",
+      "referanslar": [
+        "R04"
+      ],
+      "atmosfer": [
+        "buhar"
+      ]
+    },
+    {
+      "id": "S030",
+      "chapter": 3,
+      "anlatim": "Ekşi mi, tatlı mı, bilemiyorsun.",
+      "prompt": "Close-up of the young apprentice from the reference (14, thin, dark wool coat a size too big, grey trousers, worn shoes, signal red knitted beanie) taking a small sip from a glass of boza, puzzled face. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S031",
+      "chapter": 3,
+      "anlatim": "İkisi birden, diyor Rıza Bey. Boza öyledir.",
+      "gorsel": "S028",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.45,
+        "zoom": 1.25
+      },
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S032",
+      "chapter": 3,
+      "anlatim": "Vefa'daki bozacı dükkânı bin sekiz yüz yetmiş altıda açılmış. Hâlâ açık.",
+      "kart": {
+        "tur": "zaman-cizgisi",
+        "veri": {
+          "bas": "1876",
+          "son": "Bugün",
+          "etiket": "Vefa'daki bozacı dükkânı"
+        }
+      }
+    },
+    {
+      "id": "S033",
+      "chapter": 3,
+      "anlatim": "Atatürk'ün içtiği bardak orada. Camın arkasında duruyor.",
+      "prompt": "A small old glass displayed inside a wall showcase in an old boza shop with marble counters and dark wooden walls, soft light. Main subject centered in the frame.",
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "toz"
+      ]
+    },
+    {
+      "id": "S034",
+      "chapter": 3,
+      "anlatim": "Rıza Bey anlatmayı sever. Evliya Çelebi'nin zamanında İstanbul'da üç yüz boza dükkânı varmış.",
+      "prompt": "A bustling 17th-century Ottoman Istanbul street lined with small boza shops, men in kaftans and turbans drinking from bowls, warm painted daylight. Main subject centered in the frame.",
+      "hareket": "pan-sag"
+    },
+    {
+      "id": "S035",
+      "chapter": 3,
+      "anlatim": "Usta seni dürtüyor. Hikâye bedava, boza değil.",
+      "prompt": "Kâzım Usta from the reference (a broad-shouldered boza seller in his fifties, thick grey moustache, heavy dark wool coat, flat cap, a leather belt holder with a row of small glasses at his waist) nudging the young apprentice from the reference (14, thin, dark wool coat a size too big, grey trousers, worn shoes, signal red knitted beanie) with an elbow, a half smile under his moustache, Rıza Bey from the reference (a thin old man in his seventies, white hair, round glasses, brown cardigan over a striped pyjama shirt) in the doorway behind them. Main subject centered in the frame.",
+      "referanslar": [
+        "R02",
+        "R01",
+        "R04"
+      ]
+    },
+    {
+      "id": "S036",
+      "chapter": 3,
+      "anlatim": "Bardağı geri alıyorsun. Dibinde bir leblebi kalmış.",
+      "prompt": "Close-up of an empty small glass with a thin beige film and one roasted chickpea at the bottom, held in a boy's hand. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "hareket": "zoom-in"
+    },
+    {
+      "id": "S037",
+      "chapter": 4,
+      "anlatim": "Gece ilerledikçe kar başlıyor.",
+      "prompt": "Wide view of a narrow sloping cobbled street of old wooden Istanbul houses with projecting bay windows, dim yellow street lamps, a minaret silhouette far at the end, winter night, 1960s, snow beginning to fall, the usta and the young apprentice as two small figures with a lantern far away. Main subject centered in the frame.",
+      "referanslar": [
+        "R03",
+        "R01"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "kar"
+      ],
+      "sesler": [
+        {
+          "ad": "ruzgar",
+          "sure": 30
+        }
+      ]
+    },
+    {
+      "id": "S038",
+      "chapter": 4,
+      "anlatim": "Güğümler hafifliyor. Ayakların ağırlaşıyor.",
+      "prompt": "Close-up of the worn shoes of the young apprentice from the reference (14, thin, dark wool coat a size too big, grey trousers, worn shoes, signal red knitted beanie) and the boots of the usta stepping through fresh snow on cobblestones, the bottom of a güğüm swinging. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "hareket": "pan-sag",
+      "atmosfer": [
+        "kar"
+      ],
+      "sesler": [
+        {
+          "ad": "adim-kar"
+        }
+      ]
+    },
+    {
+      "id": "S039",
+      "chapter": 4,
+      "anlatim": "Bir köpek uzaktan havlıyor, sonra vazgeçiyor.",
+      "prompt": "A stray dog sitting under a street lamp at the end of a snowy cobbled street, looking up, snow falling. Main subject centered in the frame.",
+      "referanslar": [
+        "R03"
+      ],
+      "atmosfer": [
+        "kar"
+      ],
+      "sesler": [
+        {
+          "ad": "uzak-kopek",
+          "seviye": 0.2
+        }
+      ]
+    },
+    {
+      "id": "S040",
+      "chapter": 4,
+      "anlatim": "Son sokağın başında usta duruyor. Bu sokak senin, diyor.",
+      "prompt": "Kâzım Usta from the reference (a broad-shouldered boza seller in his fifties, thick grey moustache, heavy dark wool coat, flat cap, a leather belt holder with a row of small glasses at his waist) stopping at the top of a dark snowy street and pointing down it, the young apprentice from the reference (14, thin, dark wool coat a size too big, grey trousers, worn shoes, signal red knitted beanie) beside him holding the lantern. Main subject centered in the frame.",
+      "referanslar": [
+        "R02",
+        "R01",
+        "R03"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S041",
+      "chapter": 4,
+      "anlatim": "Fener elinde. Kar yüzüne değiyor.",
+      "prompt": "Close-up of the young apprentice from the reference (14, thin, dark wool coat a size too big, grey trousers, worn shoes, signal red knitted beanie) holding the lantern up, snowflakes on his red beanie and cheeks. Main subject centered in the frame.",
+      "referanslar": [
+        "R01"
+      ],
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S042",
+      "chapter": 4,
+      "anlatim": "Derin bir nefes alıyorsun. Karnından.",
+      "gorsel": "S041",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.45,
+        "zoom": 1.3
+      },
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S043",
+      "chapter": 4,
+      "anlatim": "Boozaaa! Bu sefer ses çatallanmıyor.",
+      "prompt": "the young apprentice from the reference (14, thin, dark wool coat a size too big, grey trousers, worn shoes, signal red knitted beanie) calling out down the snowy street with his head back, lantern raised, breath vapour rising, snow falling. Main subject centered in the frame.",
+      "referanslar": [
+        "R01",
+        "R03"
+      ],
+      "klip_prompt": "The boy calls out, breath vapour rising, snow falling steadily around him and the lantern swaying slightly. Camera completely still. Keep the exact illustration style.",
+      "atmosfer": [
+        "kar"
+      ],
+      "sesler": [
+        {
+          "ad": "nida-cirak"
+        }
+      ]
+    },
+    {
+      "id": "S044",
+      "chapter": 4,
+      "anlatim": "Pencereler birer birer yanıyor.",
+      "prompt": "A row of old wooden Istanbul houses with bay windows at night in falling snow, windows lighting up one after another. Main subject centered in the frame.",
+      "referanslar": [
+        "R03"
+      ],
+      "hareket": "pan-sol",
+      "atmosfer": [
+        "kar"
+      ],
+      "sesler": [
+        {
+          "ad": "pencere",
+          "gecikme": 1.0,
+          "seviye": 0.25
+        }
+      ]
+    },
+    {
+      "id": "S045",
+      "chapter": 4,
+      "anlatim": "Bir pencerede küçük bir çocuk. Senin sesini taklit ediyor. Boo…",
+      "gorsel": "S019",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.3
+      },
+      "hareket": "zoom-in",
+      "sesler": [
+        {
+          "ad": "kikirdama",
+          "gecikme": 1.2
+        }
+      ]
+    },
+    {
+      "id": "S046",
+      "chapter": 4,
+      "anlatim": "Usta bir şey demiyor. Sadece bıyığının altından gülüyor.",
+      "prompt": "Close-up of Kâzım Usta from the reference (a broad-shouldered boza seller in his fifties, thick grey moustache, heavy dark wool coat, flat cap, a leather belt holder with a row of small glasses at his waist) in falling snow, a faint smile under his thick moustache, looking at the boy off-frame. Main subject centered in the frame.",
+      "referanslar": [
+        "R02"
+      ],
+      "hareket": "zoom-in",
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S047",
+      "chapter": 4,
+      "anlatim": "Bugün boza bir şişede bekliyor. O kış bir sesle gelirdi. Senin sesinle.",
+      "gorsel": "S043",
+      "kadraj": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1.2
+      },
+      "hareket": "zoom-out",
+      "atmosfer": [
+        "kar"
+      ]
+    },
+    {
+      "id": "S048",
+      "chapter": 4,
+      "anlatim": "Sen olsan bu sokakları kaç gece yürürdün? Yorumlarda yaz. Başka bir unutulmuş mesleği yaşamak istersen, abone ol.",
+      "gorsel": "S037",
+      "hareket": "zoom-out",
+      "atmosfer": [
+        "kar"
+      ]
+    }
+  ],
+  "aciklama": {
+    "giris": "1960'lar, İstanbul, bir kış gecesi. Kâzım Usta feneri sana uzatıyor. İki güğüm, belde bardaklık, tarçın kutusu. Sıra sende: Boozaaa!",
+    "karakterler": "Bu sefer bozacı çırağı sensin. Sesin çatallanacak, tarçını fazla koyacaksın, Rıza Bey'in hikâyelerini dinleyeceksin ve karlı bir gecede son sokağı tek başına yürüyeceksin.",
+    "soru": "Sizin mahallenize bozacı gelir miydi? Yorumlarda anlatın."
+  },
+  "etiketler": [
+    "bozacı",
+    "boza",
+    "eski istanbul",
+    "60'lar",
+    "eski meslekler",
+    "kış geceleri",
+    "sokak satıcıları"
+  ]
+}
