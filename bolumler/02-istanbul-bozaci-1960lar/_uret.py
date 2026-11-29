@@ -12,6 +12,7 @@ RIZA = "Rıza Bey from the reference (a thin old man in his seventies, white hai
 SOKAK = "a narrow sloping cobbled street of old wooden Istanbul houses with projecting bay windows, dim yellow street lamps, a minaret silhouette far at the end, winter night, 1960s"
 GUGUM = "two tall lidded metal güğüm jugs"
 M = " Main subject centered in the frame."
+PARCA_SINIRI = 300  # seslendirme aracının tek seferde kabul ettiği karakter
 
 REFS = [
     ("R01", "Hero character sheet", "Character sheet of a 14-year-old Istanbul boy, a boza seller's apprentice in the 1960s: thin, dark wool coat a size too big, grey trousers, worn leather shoes, signal red knitted beanie. Front view, side view and back view side by side on a plain light background, full body."),
@@ -131,6 +132,24 @@ def uret(klasor: Path) -> None:
     satir += ["## Okunacak metin (ElevenLabs'e yapıştırılır)", "",
               f"Tek parça ({len(tam)} karakter). Chapter sınırlarında `[long pause]` var. Kaydı `ses/anlatim.mp3` olarak koy.", "",
               "```", tam, "```", ""]
+    # sahne sınırlarından, chapter'ı aşmadan ≤ PARCA_SINIRI karakterlik parçalar
+    parcalar = []
+    for ch in range(1, len(CHAPTERS) + 1):
+        cur = ""
+        for x in (x for x in S if x["chapter"] == ch):
+            aday = (cur + " " + x["anlatim"]).strip()
+            if cur and len(aday) > PARCA_SINIRI:
+                parcalar.append((ch, cur))
+                cur = x["anlatim"]
+            else:
+                cur = aday
+        parcalar.append((ch, cur))
+    assert all(len(t) <= PARCA_SINIRI for _, t in parcalar), "tek sahne parça sınırını aşıyor"
+    satir += [f"## {PARCA_SINIRI} karakterlik parçalar", "",
+              f"Her parçayı ayrı seslendir ve `ses/01.mp3`, `ses/02.mp3` … diye sırayla kaydet (o zaman `anlatim.mp3` koyma). Motor parçaları sırayla birleştirip aralarına kısa sessizlik ekler. Chapter sonu olan parçadan sonra bir nefes daha bekle.", ""]
+    for n, (ch, t) in enumerate(parcalar, 1):
+        son = n == len(parcalar) or parcalar[n][0] != ch
+        satir += [f"### {n:02} → `ses/{n:02}.mp3` · {len(t)} karakter · chapter {ch}{' (chapter sonu)' if son else ''}", "", "```", t, "```", ""]
     (klasor / "senaryo.md").write_text("\n".join(satir), encoding="utf-8")
     print(f"sahne {len(S)} · benzersiz görsel {sum(1 for x in S if 'prompt' in x)} · klip {sum(1 for x in S if 'klip_prompt' in x)} · kart {sum(1 for x in S if 'kart' in x)} · efekt {len(EFEKTLER)} · kelime {kelime} · {len(tam)} karakter")
 

@@ -71,3 +71,73 @@ Tek parça (2381 karakter). Chapter sınırlarında `[long pause]` var. Kaydı `
 ```
 Bugün boza, marketin rafında bir şişede bekliyor. Kimse getirmiyor. Kimse seslenmiyor. Eskiden boza, kış gecelerinde bir sesle gelirdi. Uzaktan, sokak sokak. Boozaaa! Bu kış o sesi taşıyan sensin. İstanbul. Altmışlar. Bir kış akşamı. On dört yaşındasın. Annen sana kırmızı bir bere örmüş. Karanlıkta kaybolma diye. Kâzım Usta'nın kapısının önündesin. Usta iki güğümü ağzına kadar dolduruyor. Beline bardaklığı bağlıyor. Cebine tarçın kutusunu koyuyor. Sonra feneri yakıp sana uzatıyor. Fener senden. İki güğüm, belde bardaklık, tarçın kutusu ve fener. Bozacının bütün yükü bu. Akşam karanlığı düşünce yola çıkıyorsunuz. [long pause] İlk sokakta usta duruyor. Derin bir nefes alıyor. Boozaaa! Ses duvarlara çarpıp sokağın sonuna kadar gidiyor. Sıra sende, diyor usta. Ağzını açıyorsun. Boo… Sesin ortasında çatallanıyor. Bir pencereden kıkırdama geliyor. Karnından bağır, diyor usta. Boğazından değil. Bir daha deniyorsun. Bu sefer ses biraz daha uzağa gidiyor. Bir kapı aralanıyor. Bir kadın başını uzatıyor. İki bardak, diyor. Usta güğümü eğiyor. Koyu, kalın boza bardağa yavaşça akıyor. Tarçın serpme işi senin. Fazla koyuyorsun. Kadın gülümsüyor. Bol olsun, diyor. Usta bir avuç leblebi ekliyor. Bozanın yanında leblebi olmazsa olmaz. [long pause] Rıza Bey'in kapısı her akşam aynı saatte açılıyor. Yaşlı adam bardağını iki eliyle tutuyor. Ekşi mi, tatlı mı, bilemiyorsun. İkisi birden, diyor Rıza Bey. Boza öyledir. Vefa'daki bozacı dükkânı bin sekiz yüz yetmiş altıda açılmış. Hâlâ açık. Atatürk'ün içtiği bardak orada. Camın arkasında duruyor. Rıza Bey anlatmayı sever. Evliya Çelebi'nin zamanında İstanbul'da üç yüz boza dükkânı varmış. Usta seni dürtüyor. Hikâye bedava, boza değil. Bardağı geri alıyorsun. Dibinde bir leblebi kalmış. [long pause] Gece ilerledikçe kar başlıyor. Güğümler hafifliyor. Ayakların ağırlaşıyor. Bir köpek uzaktan havlıyor, sonra vazgeçiyor. Son sokağın başında usta duruyor. Bu sokak senin, diyor. Fener elinde. Kar yüzüne değiyor. Derin bir nefes alıyorsun. Karnından. Boozaaa! Bu sefer ses çatallanmıyor. Pencereler birer birer yanıyor. Bir pencerede küçük bir çocuk. Senin sesini taklit ediyor. Boo… Usta bir şey demiyor. Sadece bıyığının altından gülüyor. Bugün boza bir şişede bekliyor. O kış bir sesle gelirdi. Senin sesinle. Sen olsan bu sokakları kaç gece yürürdün? Yorumlarda yaz. Başka bir unutulmuş mesleği yaşamak istersen, abone ol.
 ```
+
+## 300 karakterlik parçalar
+
+Her parçayı ayrı seslendir ve `ses/01.mp3`, `ses/02.mp3` … diye sırayla kaydet (o zaman `anlatim.mp3` koyma). Motor parçaları sırayla birleştirip aralarına kısa sessizlik ekler. Chapter sonu olan parçadan sonra bir nefes daha bekle.
+
+### 01 → `ses/01.mp3` · 253 karakter · chapter 1
+
+```
+Bugün boza, marketin rafında bir şişede bekliyor. Kimse getirmiyor. Kimse seslenmiyor. Eskiden boza, kış gecelerinde bir sesle gelirdi. Uzaktan, sokak sokak. Boozaaa! Bu kış o sesi taşıyan sensin. İstanbul. Altmışlar. Bir kış akşamı. On dört yaşındasın.
+```
+
+### 02 → `ses/02.mp3` · 245 karakter · chapter 1
+
+```
+Annen sana kırmızı bir bere örmüş. Karanlıkta kaybolma diye. Kâzım Usta'nın kapısının önündesin. Usta iki güğümü ağzına kadar dolduruyor. Beline bardaklığı bağlıyor. Cebine tarçın kutusunu koyuyor. Sonra feneri yakıp sana uzatıyor. Fener senden.
+```
+
+### 03 → `ses/03.mp3` · 119 karakter · chapter 1 (chapter sonu)
+
+```
+İki güğüm, belde bardaklık, tarçın kutusu ve fener. Bozacının bütün yükü bu. Akşam karanlığı düşünce yola çıkıyorsunuz.
+```
+
+### 04 → `ses/04.mp3` · 267 karakter · chapter 2
+
+```
+İlk sokakta usta duruyor. Derin bir nefes alıyor. Boozaaa! Ses duvarlara çarpıp sokağın sonuna kadar gidiyor. Sıra sende, diyor usta. Ağzını açıyorsun. Boo… Sesin ortasında çatallanıyor. Bir pencereden kıkırdama geliyor. Karnından bağır, diyor usta. Boğazından değil.
+```
+
+### 05 → `ses/05.mp3` · 266 karakter · chapter 2
+
+```
+Bir daha deniyorsun. Bu sefer ses biraz daha uzağa gidiyor. Bir kapı aralanıyor. Bir kadın başını uzatıyor. İki bardak, diyor. Usta güğümü eğiyor. Koyu, kalın boza bardağa yavaşça akıyor. Tarçın serpme işi senin. Fazla koyuyorsun. Kadın gülümsüyor. Bol olsun, diyor.
+```
+
+### 06 → `ses/06.mp3` · 69 karakter · chapter 2 (chapter sonu)
+
+```
+Usta bir avuç leblebi ekliyor. Bozanın yanında leblebi olmazsa olmaz.
+```
+
+### 07 → `ses/07.mp3` · 298 karakter · chapter 3
+
+```
+Rıza Bey'in kapısı her akşam aynı saatte açılıyor. Yaşlı adam bardağını iki eliyle tutuyor. Ekşi mi, tatlı mı, bilemiyorsun. İkisi birden, diyor Rıza Bey. Boza öyledir. Vefa'daki bozacı dükkânı bin sekiz yüz yetmiş altıda açılmış. Hâlâ açık. Atatürk'ün içtiği bardak orada. Camın arkasında duruyor.
+```
+
+### 08 → `ses/08.mp3` · 192 karakter · chapter 3 (chapter sonu)
+
+```
+Rıza Bey anlatmayı sever. Evliya Çelebi'nin zamanında İstanbul'da üç yüz boza dükkânı varmış. Usta seni dürtüyor. Hikâye bedava, boza değil. Bardağı geri alıyorsun. Dibinde bir leblebi kalmış.
+```
+
+### 09 → `ses/09.mp3` · 286 karakter · chapter 4
+
+```
+Gece ilerledikçe kar başlıyor. Güğümler hafifliyor. Ayakların ağırlaşıyor. Bir köpek uzaktan havlıyor, sonra vazgeçiyor. Son sokağın başında usta duruyor. Bu sokak senin, diyor. Fener elinde. Kar yüzüne değiyor. Derin bir nefes alıyorsun. Karnından. Boozaaa! Bu sefer ses çatallanmıyor.
+```
+
+### 10 → `ses/10.mp3` · 224 karakter · chapter 4
+
+```
+Pencereler birer birer yanıyor. Bir pencerede küçük bir çocuk. Senin sesini taklit ediyor. Boo… Usta bir şey demiyor. Sadece bıyığının altından gülüyor. Bugün boza bir şişede bekliyor. O kış bir sesle gelirdi. Senin sesinle.
+```
+
+### 11 → `ses/11.mp3` · 113 karakter · chapter 4 (chapter sonu)
+
+```
+Sen olsan bu sokakları kaç gece yürürdün? Yorumlarda yaz. Başka bir unutulmuş mesleği yaşamak istersen, abone ol.
+```
