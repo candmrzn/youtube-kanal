@@ -351,14 +351,14 @@ def uret(cikti: Path):
     toplam = " ".join(s["anlatim"] for s in sahneler)
     kelime = len(toplam.split())
     satir += [f"**Kelime sayısı:** {kelime} (~{kelime/150:.1f} dk @150 kelime/dk)", ""]
-    satir += ["## Okunacak metin (Minimax'a yapıştırılır)", "",
-              "Chapter sınırlarında `<#1.0#>` duraklama var. Minimax tek seferde hepsini kabul etmezse aşağıdaki **parçaları** sırayla seslendir ve `ses/01.mp3`, `ses/02.mp3`, `ses/03.mp3` olarak kaydet.", ""]
+    satir += ["## Okunacak metin (ElevenLabs'e yapıştırılır)", "",
+              "Chapter sınırlarında `[long pause]` duraklama var. ElevenLabs tek seferde hepsini kabul etmezse aşağıdaki **parçaları** sırayla seslendir ve `ses/01.mp3`, `ses/02.mp3`, `ses/03.mp3` olarak kaydet.", ""]
     bloklar = [" ".join(s["anlatim"] for s in sahneler if s["chapter"] == ch) for ch in range(1, 13)]
-    tam = " <#1.0#> ".join(bloklar)
+    tam = " [long pause] ".join(bloklar)
     satir += ["### Tam metin", "", "```", tam, "```", ""]
     parcalar = [bloklar[0:4], bloklar[4:8], bloklar[8:12]]
     for i, p in enumerate(parcalar, 1):
-        m = " <#1.0#> ".join(p)
+        m = " [long pause] ".join(p)
         satir += [f"### Parça {i:02} ({len(m)} karakter) → `ses/{i:02}.mp3`", "", "```", m, "```", ""]
     (cikti / "senaryo.md").write_text("\n".join(satir), encoding="utf-8")
 

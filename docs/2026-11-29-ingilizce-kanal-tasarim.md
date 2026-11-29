@@ -19,7 +19,7 @@ Bu fark; konu seçimini, kancaları, bilgi yoğunluğunu ve yorum çağrıların
 - Tek bir bölümün bütün üretim hattının çalıştığı bir pilot: senaryo → görseller → ses → animasyonlu kurgu → yayına hazır paket.
 - Sonraki bölümlerin aynı kalitede ve tutarlılıkta, şablonla üretilebilmesi.
 - Dünün Birinde'den **ayırt edilebilir** bir görsel kimlik: ilk bakışta "kopya kanal" denmemeli.
-- Kullanıcının bölüm başına iş yükü: görselleri Flow'da üretmek + sesi Minimax'ta üretmek. Gerisi otomatik.
+- Kullanıcının bölüm başına iş yükü: görselleri Flow'da üretmek + sesi ElevenLabs'te üretmek. Gerisi otomatik.
 
 **Hedef olmayanlar (bu aşamada)**
 - YouTube'a otomatik yükleme, kanal kurulumu, banner/logo tasarımı.
@@ -38,7 +38,7 @@ Bu fark; konu seçimini, kancaları, bilgi yoğunluğunu ve yorum çağrıların
 | Kısıt | Etkisi |
 |---|---|
 | Görseller **Google Flow** ile, kullanıcı tarafından üretilir | Tüm görseller hazır prompt olarak verilir. Karakter tutarlılığı Flow'un referans görsel ("ingredients") özelliğiyle sağlanır. Görsellerde yazı istenmez; yazılar kurguda eklenir. |
-| Ses **Minimax Audio** ile, kullanıcı tarafından üretilir | Senaryo okumaya hazır düz metin olarak verilir. Duraklamalar Minimax'ın duraklama işaretiyle (`<#0.6#>` biçimi; kullanılan arayüzde desteklendiği pilotta doğrulanacak) ya da paragraf boşluklarıyla belirtilir. |
+| Ses **ElevenLabs** (`eleven_v4`) ile, kullanıcı tarafından üretilir *(ses testinden sonra Minimax'tan geçildi)* | Senaryo okumaya hazır düz metin olarak verilir. Duraklamalar noktalamayla, chapter sınırları `[long pause]` etiketiyle belirtilir. |
 | Animasyon ve kurgu yereldeki makinede yapılır (Apple M1, 8 GB RAM) | Remotion ile kodla kurgu. Render yavaş olabilir; uzun video bölüm bölüm render edilip birleştirilebilir. |
 | Gerçek karakter hareketi yerelde üretilemez | Kilit sahneler için Flow'un görselden-videoya özelliğine prompt verilir. Kullanıcı kısa klipleri üretir, kurguya bunlar eklenir. |
 | Dil İngilizce, hedef kitle ABD + Avrupa | Ölçü birimleri ve para birimleri o ülkenin dönemine göre verilir, yanına bugünkü karşılığı eklenir (bkz. §5.4). |
@@ -228,7 +228,7 @@ Kart türleri: **takvim/tarih**, **zaman çizgisi** (iki tarih arası ilerleme),
 - Kullanıcı klipleri `S014.mp4` gibi sahne kimliğiyle adlandırır. Kurgu, klip varsa görseli otomatik olarak klip ile değiştirir.
 
 ### 8.4 Ses
-- **Kanal genelinde tek anlatıcı sesi** (kullanıcının kararı). Minimax'ta sakin, sıcak, orta-pes, yetişkin bir ses. Aksan tarafsız: hafif İngiliz ya da orta Atlantik, hem Amerikan hem Avrupa bölümlerine uyacak şekilde. Hız ~150 kelime/dk. Ses ve ayarları (hız, ton, duraklama değerleri) Aşama 0'da seçilip `kanal/ses-ayarlari.md` dosyasına kilitlenir.
+- **Kanal genelinde tek anlatıcı sesi** (kullanıcının kararı). Sakin, sıcak, orta-pes, yetişkin bir ses. **Seçilen: ElevenLabs "North - Cinematic Warm Narrator"** (Amerikan aksanlı sıcak bariton; kullanıcı ses testinde İngiliz adaylara tercih etti, İngiliz bölümlerinde de aynı ses kullanılır). Hız ~150 kelime/dk. Ses ve ayarları (hız, ton, duraklama değerleri) Aşama 0'da seçilip `kanal/ses-ayarlari.md` dosyasına kilitlenir.
 - Bölüm içindeki diyaloglar da aynı sesle okunur. Farklı karakter sesi kullanılmaz; kimin konuştuğu metinden anlaşılır.
 - Fon müziği: telifsiz kütüphaneden (ör. YouTube Audio Library), sade piyano/yaylı, anlatının ~-20 dB altında. Kullanıcı seçer veya ben öneririm.
 - Ortam sesleri (isteğe bağlı): telifsiz ses efektleri, düşük seviyede.
@@ -237,7 +237,7 @@ Kart türleri: **takvim/tarih**, **zaman çizgisi** (iki tarih arası ilerleme),
 
 ### Aşama 0 — Kanal kurulumu (bir kez)
 1. **Stil testi:** 3 stil varyantı promptu (ana öneri + 2 alternatif), her biri aynı 3 sahne için. Kullanıcı Flow'da üretir, birini seçer. Stil bloğu kilitlenir.
-2. **Ses testi:** 30 saniyelik örnek metin (bir Amerikan, bir İngiliz sahnesi). Kullanıcı Minimax'ta 2–3 ses dener ve kanalın tek sesini seçer.
+2. **Ses testi:** 30 saniyelik örnek metin (bir Amerikan, bir İngiliz sahnesi). Kullanıcı 2–3 ses dener ve kanalın tek sesini seçer.
 3. **Flow ölçümü:** Kullanıcı stil testindeki görsellerin indirilen çözünürlüğünü ve bir görsel ile bir klibin kaç kredi harcadığını bildirir. §8.1 ve §8.3'teki sayılar buna göre kesinleşir.
 4. **Kanal adı:** öneri listesinden kullanıcı seçer (bkz. §11).
 
@@ -259,7 +259,7 @@ Kart türleri: **takvim/tarih**, **zaman çizgisi** (iki tarih arası ilerleme),
 "Ben" ile işaretli adımları Claude, kullanıcıyla bir Claude Code oturumunda yapar. Kendi başına çalışan, API anahtarı gerektiren bir otomasyon **kurulmaz**. Builder şunları hazırlar: tekrar kullanılabilir şablonlar (senaryo, sahne listesi, araştırma dosyası), bir bölüm üretim kontrol listesi, ve yerelde tek komutla çalışan betikler (ses hizalama, render, Shorts, paket). Araştırma oturumdaki web erişimiyle yapılır ve her rakamın kaynağı `arastirma.md`'ye yazılır. *(Builder notu: konuşmada zaten bu şekilde kararlaştırıldı.)*
 
 ### Ses dosyası birden fazla parça olabilir
-Minimax tek seferde tüm metni seslendiremezse kullanıcı sesi parçalar halinde verir: `ses/01.mp3`, `ses/02.mp3` … Parçalar senaryo bölümleriyle (chapter) eşleşir. Hizalama adımı parçaları sırayla birleştirir ve aralarına kısa bir sessizlik ekler. *(Benim kararım.)*
+Seslendirme aracı tek seferde tüm metni seslendiremezse kullanıcı sesi parçalar halinde verir: `ses/01.mp3`, `ses/02.mp3` … Parçalar senaryo bölümleriyle (chapter) eşleşir. Hizalama adımı parçaları sırayla birleştirir ve aralarına kısa bir sessizlik ekler. *(Benim kararım.)*
 
 ### Klasör yapısı
 ```

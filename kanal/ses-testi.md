@@ -1,5 +1,7 @@
 # Aşama 0 — Ses testi (Minimax Audio)
 
+> **Sonuç (2026-11-29):** Test ElevenLabs'te yapıldı ve **North - Cinematic Warm Narrator** seçildi. Ayarlar: `ses-ayarlari.md`. Aşağıdaki Minimax talimatları arşiv içindir.
+
 Amaç: kanalın tek anlatıcı sesini seçmek. Ses hem İngiliz hem Amerikan bölümlerine uymalı.
 
 ## Aranan ses

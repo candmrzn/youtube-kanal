@@ -36,5 +36,5 @@
 - [ ] CTA hikâyeden sonra, tek cümle
 - [ ] Her rakamın kaynağı arastirma.md'de
 
-## Okunacak metin (Minimax'a yapıştırılır)
-(başlıksız düz metin; chapter sınırlarında `<#1.0#>`, paragraf içi duraklamalar `<#0.6#>`; karakter sınırı aşılıyorsa chapter sınırlarında 01, 02… parçalarına bölünür)
+## Okunacak metin (ElevenLabs'e yapıştırılır)
+(başlıksız düz metin; chapter sınırlarında `[long pause]`, diğer duraklamalar noktalamayla — bkz. `kanal/ses-ayarlari.md`; karakter sınırı aşılıyorsa chapter sınırlarında 01, 02… parçalarına bölünür)
