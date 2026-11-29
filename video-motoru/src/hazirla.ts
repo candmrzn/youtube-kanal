@@ -1,5 +1,6 @@
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, symlinkSync, unlinkSync } from "node:fs";
 import { relative, resolve } from "node:path";
+import { spawnSync } from "node:child_process";
 import { bolumOku } from "./bolumOku";
 import { varlikCoz } from "./varliklar";
 import { sahneKareleri } from "./kareler";
@@ -8,6 +9,7 @@ import { gorselBoyutu } from "./gorselBoyutu";
 import { VARSAYILAN_KADRAJ, bolumDili, type Bolum } from "./sema";
 import type { Zamanlama } from "./zamanlama";
 import { FPS, type BolumProps, type BolumSahnesi } from "./bolumTipleri";
+import { efektOlaylari, type EfektDosyasi } from "./efektler";
 
 export function zamanlamaOku(klasor: string, bolum: Bolum): Zamanlama {
   const yol = `${klasor}/zamanlama.json`;
@@ -39,6 +41,22 @@ export function bolumBaglantilariniTemizle(publicKlasor: string, tut: string) {
   const kok = `${publicKlasor}/bolum`;
   if (!existsSync(kok)) return;
   for (const ad of readdirSync(kok)) if (ad !== tut && bagMi(`${kok}/${ad}`)) unlinkSync(`${kok}/${ad}`);
+}
+
+/** Ses dosyası süresi (sn): Remotion'un paketlediği ffprobe ile; okunamazsa undefined. */
+function sesSuresi(yol: string): number | undefined {
+  const r = spawnSync("npx", ["remotion", "ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", yol], { encoding: "utf8" });
+  const sn = parseFloat((r.stdout ?? "").trim().split("\n").pop() ?? "");
+  return r.status === 0 && Number.isFinite(sn) && sn > 0 ? sn : undefined;
+}
+
+async function efektDosyalari(klasor: string, kok: string, bolum: Bolum): Promise<Map<string, EfektDosyasi>> {
+  const m = new Map<string, EfektDosyasi>();
+  for (const e of bolum.efektler ?? []) {
+    const yol = ["mp3", "wav"].map((u) => `${klasor}/ses/efekt/${e.ad}.${u}`).find((y) => existsSync(y));
+    if (yol) m.set(e.ad, { src: `${kok}/${relative(klasor, yol)}`, saniye: sesSuresi(yol) });
+  }
+  return m;
 }
 
 async function klipSuresi(yol: string): Promise<number | undefined> {
@@ -115,14 +133,24 @@ export async function hazirla(klasor: string, publicKlasor: string): Promise<{ b
     } else rapor.push(`UYARI: müzik bulunamadı: kanal/muzik/${bolum.muzik}`);
   }
 
+  const toplamKare = Math.round(z.sure * FPS);
+  const efekt = efektOlaylari(
+    sahneler.map((s) => ({ id: s.sahne.id, ilk: s.ilk, sure: s.sure, sesler: s.sahne.sesler })),
+    FPS,
+    toplamKare,
+    await efektDosyalari(klasor, kok, bolum),
+  );
+  if (bolum.efektler?.length) rapor.push(`Eksik ses efektleri (${efekt.eksik.length}): ${efekt.eksik.join(", ") || "yok"}`);
+
   const props: BolumProps = {
     fps: FPS,
-    toplamKare: Math.round(z.sure * FPS),
+    toplamKare,
     sahneler,
     chapterBaslari,
     ses: existsSync(sesYolu) ? `${kok}/ses/_birlesik.wav` : undefined,
     muzik,
     dil: bolumDili(bolum),
+    efektler: efekt.olaylar,
   };
   return { bolum, props, rapor };
 }

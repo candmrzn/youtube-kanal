@@ -3,6 +3,7 @@ import { MUZIK_SEVIYESI, type BolumProps, type BolumSahnesi } from "./bolumTiple
 import { SahneGorseli } from "./bilesenler/SahneGorseli";
 import { Kart } from "./kartlar";
 import { DilBaglami } from "./dil";
+import { Efektler } from "./bilesenler/Efektler";
 
 const KARARMA_YARIM = 4; // chapter geçişinde 8 karelik kararma
 
@@ -32,13 +33,14 @@ export const BolumSahneleri: React.FC<{ sahneler: BolumSahnesi[] }> = ({ sahnele
   </>
 );
 
-export const Bolum: React.FC<BolumProps> = ({ sahneler, chapterBaslari, ses, muzik, dil = "en" }) => (
+export const Bolum: React.FC<BolumProps> = ({ sahneler, chapterBaslari, ses, muzik, dil = "en", efektler }) => (
   <DilBaglami.Provider value={dil}>
   <AbsoluteFill style={{ background: "#000" }}>
     <BolumSahneleri sahneler={sahneler} />
     <Kararma baslar={chapterBaslari} />
     {ses && <Audio src={staticFile(ses)} />}
     {muzik && <Audio src={staticFile(muzik)} loop volume={MUZIK_SEVIYESI} />}
+    {efektler && <Efektler olaylar={efektler} />}
   </AbsoluteFill>
   </DilBaglami.Provider>
 );

@@ -59,6 +59,15 @@ describe("bolumSemasi", () => {
     expect(bolumSemasi.safeParse({ ...ham(), dil: "de" }).success).toBe(false);
   });
 
+  it("tanımsız ses efekti adı reddedilir, mesajda sahne ve ad geçer", () => {
+    const d = ham();
+    d.sahneler[0].sesler = [{ ad: "kapi" }];
+    const r = bolumSemasi.safeParse(d);
+    expect(r.success).toBe(false);
+    expect(JSON.stringify(r.error!.issues)).toContain("S001");
+    expect(JSON.stringify(r.error!.issues)).toContain("kapi");
+  });
+
   it("tekrar eden sahne id'si reddedilir", () => {
     const d = ham();
     d.sahneler[4].id = "S001";

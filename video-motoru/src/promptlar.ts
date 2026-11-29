@@ -56,5 +56,11 @@ export function promptPaketi(bolum: Bolum, stilBlogu: string): string {
   }
   satirlar.push("## Klipler", "", "Flow'da görselden-videoya, hızlı model, en kısa süre. Başlangıç karesi olarak belirtilen görseli kullan. Klibi sahne kimliğiyle kaydet (ör. `S014.mp4`) ve `klipler/` klasörüne koy.", "");
   for (const s of klipler) satirlar.push(`### ${s.id}`, `Başlangıç karesi: ${s.gorsel ?? s.id}.png`, kod(s.klip_prompt!), "");
+  const efektler = bolum.efektler ?? [];
+  if (efektler.length) {
+    satirlar.push("## Ses efektleri", "", "ElevenLabs Sound Effects ile üret. Dosyayı başlıktaki adla `ses/efekt/` klasörüne kaydet (ör. `ses/efekt/ruzgar.mp3`).", "");
+    for (const e of efektler)
+      satirlar.push(`### ${e.ad}`, `Dosya: \`ses/efekt/${e.ad}.mp3\`${e.sure ? ` · süre: ${e.sure} sn` : ""}`, kod(e.prompt), "");
+  }
   return satirlar.join("\n");
 }

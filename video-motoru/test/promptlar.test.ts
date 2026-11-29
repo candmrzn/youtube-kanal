@@ -115,3 +115,13 @@ describe("klipHedefi", () => {
     expect(promptPaketi(b, STIL)).not.toContain("UYARI: klip");
   });
 });
+
+describe("promptPaketi ses efektleri", () => {
+  it("efektleri ad, prompt ve dosya yoluyla, stil bloğu olmadan listeler", () => {
+    const efekt = promptPaketi(bolumOku(ORNEK), STIL).split("## Ses efektleri")[1];
+    expect(efekt).toMatch(/### ruzgar/);
+    expect(efekt).toContain("Cold winter wind through a narrow street");
+    expect(efekt).toContain("ses/efekt/ruzgar.mp3");
+    expect(efekt).not.toContain(STIL);
+  });
+});

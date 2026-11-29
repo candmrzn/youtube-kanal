@@ -18,6 +18,14 @@ export const kartSemasi = z.object({
   veri: z.record(z.string(), z.unknown()),
 });
 
+export const sahneSesiSemasi = z.object({
+  ad: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
+  gecikme: z.number().min(0).optional(), // sn, sahne başından
+  sure: z.number().positive().optional(), // sn; sahne sınırını aşabilir
+  seviye: z.number().min(0).max(1).optional(),
+});
+export type SahneSesi = z.infer<typeof sahneSesiSemasi>;
+
 export const sahneSemasi = z.object({
   id: z.string().regex(/^S\d{3}$/),
   chapter: z.number().int().min(1).max(12),
@@ -30,6 +38,7 @@ export const sahneSemasi = z.object({
   atmosfer: z.array(z.enum(atmosferler)).optional(),
   klip_prompt: z.string().min(1).optional(),
   kart: kartSemasi.optional(),
+  sesler: z.array(sahneSesiSemasi).optional(),
 });
 
 export const bolumSemasi = z
@@ -47,12 +56,18 @@ export const bolumSemasi = z
     etiketler: z.array(z.string()).optional(),
     muzik: z.string().optional(), // kanal/muzik/ altındaki dosya adı
     // kırmızı iplik: stil bloğundaki {RENK_KURALI} buna göre doldurulur
+    efektler: z.array(z.object({ ad: z.string().regex(/^[a-z0-9][a-z0-9-]*$/), prompt: z.string().min(1), sure: z.number().positive().optional() })).optional(),
     kahraman: z.object({ tanim: z.string().min(1), esya: z.string().min(1), referans: z.string().default("R01") }).optional(),
   })
   .superRefine((b, ctx) => {
     const ids = new Set<string>();
     const chapterNolari = new Set(b.chapters.map((c) => c.no));
+    const efektAdlari = new Set((b.efektler ?? []).map((e) => e.ad));
     b.sahneler.forEach((s, i) => {
+      (s.sesler ?? []).forEach((ses, j) => {
+        if (!efektAdlari.has(ses.ad))
+          ctx.addIssue({ code: "custom", path: ["sahneler", i, "sesler", j, "ad"], message: `${s.id}: "${ses.ad}" efektler listesinde tanımlı değil` });
+      });
       if (!chapterNolari.has(s.chapter))
         ctx.addIssue({ code: "custom", path: ["sahneler", i, "chapter"], message: `${s.id}: chapter ${s.chapter} chapters listesinde yok` });
       if (ids.has(s.id)) ctx.addIssue({ code: "custom", path: ["sahneler", i, "id"], message: `${s.id}: tekrar eden sahne id'si` });
