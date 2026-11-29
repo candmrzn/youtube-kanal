@@ -13,8 +13,6 @@
     "kaggle": "tsx scripts/kaggle.ts"
   },
   "dependencies": {
-    "@fontsource/courier-prime": "^5.3.0",
-    "@fontsource/zilla-slab": "^5.3.0",
     "@remotion/cli": "^4.0.547",
     "@remotion/fonts": "^4.0.547",
     "@remotion/media-utils": "^4.0.547",
@@ -25,6 +23,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@fontsource/courier-prime": "^5.3.0",
+    "@fontsource/zilla-slab": "^5.3.0",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "tsx": "^4.23.15",
