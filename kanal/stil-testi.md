@@ -108,4 +108,10 @@ The gloved hand slowly sets the second milk bottle down on the doorstep and with
 
 Aylık toplam kredin: ______
 
-**Karar:** Seçilen varyant: ___ (istersen karışım: ör. "A, ama gren daha az")
+**Karar (29 Kasım 2026):** Seçilen varyant: **C — guaj boya dokusu**. Stil bloğu `kanal/stil-blogu.txt` dosyasına kilitlendi.
+
+**Ölçüm sonuçları:**
+- Görsel üretimi kredi harcamıyor.
+- Klip (hızlı model, görselden videoya): **18 kredi**, çıktı **720p**. Stil korundu.
+- Bölüm başına 11 klip ≈ 198 kredi.
+- Görsel çözünürlüğü: ölçülecek.
