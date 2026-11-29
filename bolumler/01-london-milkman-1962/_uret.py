@@ -14,7 +14,7 @@ REG = "Reg from the reference (stocky milkman in his fifties, grey moustache, da
 DUNN = "Mrs Dunn from the reference (tiny 81-year-old woman, white hair in a bun, grey cardigan)"
 CAMP = "Mrs Campbell from the reference (Jamaican-born nurse in her thirties, navy cape over a white uniform)"
 PIKE = "Mr Pike from the reference (tall thin foreman, brown warehouse coat, clipboard)"
-DEN = "Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, cap too big)"
+DEN = "Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, no scarf, cap too big)"
 MUM = "the young man's mother (forties, floral apron, hair in curlers)"
 STREET = "a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962"
 FLOAT = "a small three-wheeled electric milk float with an open cab, loaded with wire crates of glass pint bottles with silver foil caps"
@@ -270,13 +270,13 @@ CTA = "Would you have lasted a week on this round? Tell me in the comments. And 
 
 REFS = [
     ("R01", "Hero character sheet", "Character sheet of a 19-year-old London milkman in 1962: slim, dark overcoat, peaked cap, signal red knitted scarf, dark trousers, gloves. Front view, side view and back view side by side on a plain light background, full body."),
-    ("R02", "Reg character sheet", "Character sheet of Reg, a stocky London milkman in his fifties in 1962: grey moustache, dark jacket, peaked cap, dark trousers, worn boots. Front, side and back views side by side on a plain light background, full body."),
-    ("R03", "Mrs Dunn character sheet", "Character sheet of Mrs Dunn, a tiny 81-year-old East London woman in 1962: white hair in a bun, grey cardigan over a dark dress, slippers. Front, side and back views on a plain light background, full body."),
-    ("R04", "Mrs Campbell character sheet", "Character sheet of Mrs Campbell, a Jamaican-born nurse in her thirties in 1962 London: navy nurse's cape over a white uniform, sensible shoes, handbag. Front, side and back views on a plain light background, full body."),
-    ("R05", "Mr Pike character sheet", "Character sheet of Mr Pike, a tall thin dairy depot foreman in 1962: brown warehouse coat, pencil behind his ear, clipboard. Front, side and back views on a plain light background, full body."),
-    ("R06", "Dennis character sheet", "Character sheet of Dennis, a skinny 13-year-old boy in 1963 London: oversized grey jumper, short trousers, cap too big for him. Front, side and back views on a plain light background, full body."),
+    ("R02", "Reg character sheet", "Character sheet of Reg, a stocky London milkman in his fifties in 1962: grey moustache, dark jacket, peaked cap, dark trousers, worn boots, empty hands, no red anywhere. Front, side and back views side by side on a plain light background, full body."),
+    ("R03", "Mrs Dunn character sheet", "Character sheet of Mrs Dunn, a tiny 81-year-old East London woman in 1962: white hair in a bun, grey cardigan over a dark dress, dark grey slippers, no red anywhere. Front, side and back views on a plain light background, full body."),
+    ("R04", "Mrs Campbell character sheet", "Character sheet of Mrs Campbell, a Jamaican-born nurse in her thirties in 1962 London: navy nurse's cape with a navy lining over a white uniform, black shoes, black handbag, no red anywhere. Front, side and back views on a plain light background, full body."),
+    ("R05", "Mr Pike character sheet", "Character sheet of Mr Pike, a tall thin dairy depot foreman in 1962: brown warehouse coat, pencil behind his ear, a plain brown wooden clipboard, no red anywhere. Front, side and back views on a plain light background, full body."),
+    ("R06", "Dennis character sheet", "Character sheet of Dennis, a skinny 13-year-old boy in 1963 London: oversized grey jumper, short trousers, cap too big for him, NO scarf, nothing red. Front, side and back views on a plain light background, full body."),
     ("R07", "Street reference", f"Empty wide establishing view of {STREET}: identical brick terraces with stone doorsteps, dark painted front doors, chimney pots, cobbles, a cast-iron street lamp. Early morning light."),
-    ("R08", "Depot reference", "Empty wide establishing view of a 1962 London dairy depot yard: brick sheds, a row of electric milk floats parked and charging, stacks of wire milk crates, bare bulbs."),
+    ("R08", "Depot reference", "Empty wide establishing view of a 1962 London dairy depot yard: brick sheds, a row of small open-sided three-wheeled electric milk floats (a tiny open cab at the front and an open flatbed of milk crates behind, NOT vans) parked and charging, stacks of wire milk crates, bare bulbs. No bicycles. No red anywhere."),
 ]
 
 

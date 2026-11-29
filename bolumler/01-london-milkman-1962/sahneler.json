@@ -61,27 +61,27 @@
     {
       "id": "R02",
       "ad": "Reg character sheet",
-      "prompt": "Character sheet of Reg, a stocky London milkman in his fifties in 1962: grey moustache, dark jacket, peaked cap, dark trousers, worn boots. Front, side and back views side by side on a plain light background, full body."
+      "prompt": "Character sheet of Reg, a stocky London milkman in his fifties in 1962: grey moustache, dark jacket, peaked cap, dark trousers, worn boots, empty hands, no red anywhere. Front, side and back views side by side on a plain light background, full body."
     },
     {
       "id": "R03",
       "ad": "Mrs Dunn character sheet",
-      "prompt": "Character sheet of Mrs Dunn, a tiny 81-year-old East London woman in 1962: white hair in a bun, grey cardigan over a dark dress, slippers. Front, side and back views on a plain light background, full body."
+      "prompt": "Character sheet of Mrs Dunn, a tiny 81-year-old East London woman in 1962: white hair in a bun, grey cardigan over a dark dress, dark grey slippers, no red anywhere. Front, side and back views on a plain light background, full body."
     },
     {
       "id": "R04",
       "ad": "Mrs Campbell character sheet",
-      "prompt": "Character sheet of Mrs Campbell, a Jamaican-born nurse in her thirties in 1962 London: navy nurse's cape over a white uniform, sensible shoes, handbag. Front, side and back views on a plain light background, full body."
+      "prompt": "Character sheet of Mrs Campbell, a Jamaican-born nurse in her thirties in 1962 London: navy nurse's cape with a navy lining over a white uniform, black shoes, black handbag, no red anywhere. Front, side and back views on a plain light background, full body."
     },
     {
       "id": "R05",
       "ad": "Mr Pike character sheet",
-      "prompt": "Character sheet of Mr Pike, a tall thin dairy depot foreman in 1962: brown warehouse coat, pencil behind his ear, clipboard. Front, side and back views on a plain light background, full body."
+      "prompt": "Character sheet of Mr Pike, a tall thin dairy depot foreman in 1962: brown warehouse coat, pencil behind his ear, a plain brown wooden clipboard, no red anywhere. Front, side and back views on a plain light background, full body."
     },
     {
       "id": "R06",
       "ad": "Dennis character sheet",
-      "prompt": "Character sheet of Dennis, a skinny 13-year-old boy in 1963 London: oversized grey jumper, short trousers, cap too big for him. Front, side and back views on a plain light background, full body."
+      "prompt": "Character sheet of Dennis, a skinny 13-year-old boy in 1963 London: oversized grey jumper, short trousers, cap too big for him, NO scarf, nothing red. Front, side and back views on a plain light background, full body."
     },
     {
       "id": "R07",
@@ -91,7 +91,7 @@
     {
       "id": "R08",
       "ad": "Depot reference",
-      "prompt": "Empty wide establishing view of a 1962 London dairy depot yard: brick sheds, a row of electric milk floats parked and charging, stacks of wire milk crates, bare bulbs."
+      "prompt": "Empty wide establishing view of a 1962 London dairy depot yard: brick sheds, a row of small open-sided three-wheeled electric milk floats (a tiny open cab at the front and an open flatbed of milk crates behind, NOT vans) parked and charging, stacks of wire milk crates, bare bulbs. No bicycles. No red anywhere."
     }
   ],
   "sahneler": [
@@ -2205,7 +2205,7 @@
       "id": "S166",
       "chapter": 11,
       "anlatim": "Mr Pike gives you the float. And a Saturday boy.",
-      "prompt": "Mr Pike from the reference (tall thin foreman, brown warehouse coat, clipboard) in the depot yard at dawn presenting Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, cap too big) to the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf), who stands beside the float. Main subject centered in the frame.",
+      "prompt": "Mr Pike from the reference (tall thin foreman, brown warehouse coat, clipboard) in the depot yard at dawn presenting Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, no scarf, cap too big) to the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf), who stands beside the float. Main subject centered in the frame.",
       "referanslar": [
         "R05",
         "R06",
@@ -2221,7 +2221,7 @@
       "id": "S167",
       "chapter": 11,
       "anlatim": "His name is Dennis. He's thirteen.",
-      "prompt": "Medium shot of Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, cap too big) standing awkwardly in the depot yard, hands in pockets. Main subject centered in the frame.",
+      "prompt": "Medium shot of Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, no scarf, cap too big) standing awkwardly in the depot yard, hands in pockets. Main subject centered in the frame.",
       "referanslar": [
         "R06",
         "R08"
@@ -2250,7 +2250,7 @@
       "id": "S169",
       "chapter": 11,
       "anlatim": "His cap is one size too big.",
-      "prompt": "Close-up of Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, cap too big)'s face under a peaked cap that slips down over his eyebrows. Main subject centered in the frame.",
+      "prompt": "Close-up of Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, no scarf, cap too big)'s face under a peaked cap that slips down over his eyebrows. Main subject centered in the frame.",
       "referanslar": [
         "R06"
       ],
@@ -2294,7 +2294,7 @@
       "id": "S173",
       "chapter": 11,
       "anlatim": "You don't need the book, you tell him. You need the street.",
-      "prompt": "the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) driving a small three-wheeled electric milk float with an open cab, loaded with wire crates of glass pint bottles with silver foil caps standing up, Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, cap too big) walking beside it with a crate, along a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 in the dark. Main subject centered in the frame.",
+      "prompt": "the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) driving a small three-wheeled electric milk float with an open cab, loaded with wire crates of glass pint bottles with silver foil caps standing up, Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, no scarf, cap too big) walking beside it with a crate, along a narrow street of identical two-storey brick terraced houses in Hackney, East London, 1962 in the dark. Main subject centered in the frame.",
       "referanslar": [
         "R01",
         "R06",
@@ -2353,7 +2353,7 @@
       "id": "S177",
       "chapter": 11,
       "anlatim": "You hand him the broom from the float instead.",
-      "prompt": "the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) handing a short broom from the float to Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, cap too big) on a dark street, kindly. Main subject centered in the frame.",
+      "prompt": "the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) handing a short broom from the float to Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, no scarf, cap too big) on a dark street, kindly. Main subject centered in the frame.",
       "referanslar": [
         "R01",
         "R06",
@@ -2398,7 +2398,7 @@
       "id": "S180",
       "chapter": 11,
       "anlatim": "You send Dennis in to ask for a long weight.",
-      "prompt": "Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, cap too big) walking seriously into the warm-lit corner bakery, the big baker visible inside behind the counter. Main subject centered in the frame.",
+      "prompt": "Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, no scarf, cap too big) walking seriously into the warm-lit corner bakery, the big baker visible inside behind the counter. Main subject centered in the frame.",
       "referanslar": [
         "R06"
       ],
@@ -2411,7 +2411,7 @@
       "id": "S181",
       "chapter": 11,
       "anlatim": "Through the window, you watch him stand there.",
-      "prompt": "View through a steamy bakery window: Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, cap too big) standing stiffly by the counter while the baker leans and waits. Main subject centered in the frame.",
+      "prompt": "View through a steamy bakery window: Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, no scarf, cap too big) standing stiffly by the counter while the baker leans and waits. Main subject centered in the frame.",
       "referanslar": [
         "R06"
       ],
@@ -2520,7 +2520,7 @@
       "id": "S188",
       "chapter": 12,
       "anlatim": "Dennis reads it out loud.",
-      "prompt": "Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, cap too big) reading a small note aloud on a doorstep at dawn, the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) beside him holding a crate. Main subject centered in the frame.",
+      "prompt": "Dennis from the reference (skinny 13-year-old boy, oversized grey jumper, no scarf, cap too big) reading a small note aloud on a doorstep at dawn, the young milkman from the reference (19, slim, dark overcoat, peaked cap, signal red knitted scarf) beside him holding a crate. Main subject centered in the frame.",
       "referanslar": [
         "R06",
         "R01"
