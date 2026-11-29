@@ -5,7 +5,7 @@ import { varlikCoz } from "./varliklar";
 import { sahneKareleri } from "./kareler";
 import { guvenliKadraj } from "./hareket";
 import { gorselBoyutu } from "./gorselBoyutu";
-import { VARSAYILAN_KADRAJ, type Bolum } from "./sema";
+import { VARSAYILAN_KADRAJ, bolumDili, type Bolum } from "./sema";
 import type { Zamanlama } from "./zamanlama";
 import { FPS, type BolumProps, type BolumSahnesi } from "./bolumTipleri";
 
@@ -122,6 +122,7 @@ export async function hazirla(klasor: string, publicKlasor: string): Promise<{ b
     chapterBaslari,
     ses: existsSync(sesYolu) ? `${kok}/ses/_birlesik.wav` : undefined,
     muzik,
+    dil: bolumDili(bolum),
   };
   return { bolum, props, rapor };
 }

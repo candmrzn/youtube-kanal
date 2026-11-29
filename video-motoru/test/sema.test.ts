@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { fileURLToPath } from "node:url";
 import { readFileSync } from "node:fs";
-import { bolumSemasi } from "../src/sema";
+import { bolumDili, bolumSemasi } from "../src/sema";
 import { bolumOku } from "../src/bolumOku";
 
 const ORNEK = fileURLToPath(new URL("./ornek-bolum", import.meta.url));
@@ -33,10 +33,30 @@ describe("bolumSemasi", () => {
     expect(bolumSemasi.safeParse(d).success).toBe(false);
   });
 
-  it("12'den farklı chapter sayısı reddedilir", () => {
+  it("1–12 arası chapter kabul edilir, 0 ve 13 reddedilir", () => {
     const d = ham();
-    d.chapters.pop();
-    expect(bolumSemasi.safeParse(d).success).toBe(false);
+    d.chapters = d.chapters.slice(0, 4);
+    d.sahneler.forEach((s: { chapter: number }) => (s.chapter = Math.min(s.chapter, 4)));
+    expect(bolumSemasi.safeParse(d).success).toBe(true);
+    expect(bolumSemasi.safeParse({ ...d, chapters: [] }).success).toBe(false);
+    const on3 = ham();
+    on3.chapters.push({ no: 13, baslik: "x" });
+    expect(bolumSemasi.safeParse(on3).success).toBe(false);
+  });
+
+  it("sahnenin chapter'ı chapters listesinde yoksa reddedilir", () => {
+    const d = ham();
+    d.chapters = d.chapters.slice(0, 1);
+    d.sahneler[1].chapter = 2;
+    const r = bolumSemasi.safeParse(d);
+    expect(r.success).toBe(false);
+    expect(JSON.stringify(r.error!.issues)).toContain("S002");
+  });
+
+  it("dil verilmezse en, tr kabul edilir, başka dil reddedilir", () => {
+    expect(bolumDili(bolumSemasi.parse(ham()))).toBe("en");
+    expect(bolumSemasi.parse({ ...ham(), dil: "tr" }).dil).toBe("tr");
+    expect(bolumSemasi.safeParse({ ...ham(), dil: "de" }).success).toBe(false);
   });
 
   it("tekrar eden sahne id'si reddedilir", () => {

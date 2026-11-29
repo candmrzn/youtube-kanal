@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { fileURLToPath } from "node:url";
 import { bolumOku } from "../src/bolumOku";
-import { promptPaketi } from "../src/promptlar";
+import { klipHedefi, promptPaketi } from "../src/promptlar";
 
 const ORNEK = fileURLToPath(new URL("./ornek-bolum", import.meta.url));
 const STIL = "Style: TEST STYLE BLOCK.";
@@ -98,5 +98,20 @@ describe("promptPaketi renk kuralı (kahramana göre iki varyant)", () => {
 
   it("yer tutucu var ama bölümde kahraman tanımı yoksa hata verir", () => {
     expect(() => promptPaketi(bolumOku(ORNEK), STIL_YER)).toThrow(/kahraman/);
+  });
+});
+
+describe("klipHedefi", () => {
+  it("12 chapter için 8–12, 4 chapter için 2–4", () => {
+    expect(klipHedefi(12)).toEqual({ alt: 8, ust: 12 });
+    expect(klipHedefi(4)).toEqual({ alt: 2, ust: 4 });
+  });
+
+  it("4 chapter'lı bölümde 3 klip için uyarı yok", () => {
+    const b = bolumOku(ORNEK);
+    b.chapters = b.chapters.slice(0, 4);
+    b.sahneler.forEach((s) => (s.chapter = Math.min(s.chapter, 4)));
+    ["S001", "S005"].forEach((id) => (b.sahneler.find((s) => s.id === id)!.klip_prompt = "Slow drift."));
+    expect(promptPaketi(b, STIL)).not.toContain("UYARI: klip");
   });
 });

@@ -3,6 +3,11 @@ import type { Bolum } from "./sema";
 export const KLIP_ALT = 8;
 export const KLIP_UST = 12;
 
+/** Klip hedefi 12 chapter'lık bölüm için 8–12; daha kısa bölümlerde chapter sayısıyla ölçeklenir. */
+export function klipHedefi(chapterSayisi: number): { alt: number; ust: number } {
+  return { alt: Math.max(1, Math.floor((KLIP_ALT * chapterSayisi) / 12)), ust: Math.ceil((KLIP_UST * chapterSayisi) / 12) };
+}
+
 const kod = (metin: string) => "```\n" + metin.trim() + "\n```";
 
 export const RENK_YER_TUTUCU = "{RENK_KURALI}";
@@ -28,8 +33,9 @@ export function promptPaketi(bolum: Bolum, stilBlogu: string): string {
   const gorseller = bolum.sahneler.filter((s) => !s.kart && s.prompt && (!s.gorsel || s.gorsel === s.id));
   const klipler = bolum.sahneler.filter((s) => s.klip_prompt && !s.kart);
   const satirlar: string[] = [`# Prompt paketi — ${bolum.baslik}`, ""];
-  if (klipler.length < KLIP_ALT || klipler.length > KLIP_UST)
-    satirlar.push(`> UYARI: klip sayısı ${klipler.length} (hedef ${KLIP_ALT}–${KLIP_UST}).`, "");
+  const hedef = klipHedefi(bolum.chapters.length);
+  if (klipler.length < hedef.alt || klipler.length > hedef.ust)
+    satirlar.push(`> UYARI: klip sayısı ${klipler.length} (hedef ${hedef.alt}–${hedef.ust}).`, "");
   satirlar.push(`Sayılar: ${gorseller.length} benzersiz görsel, ${klipler.length} klip, ${bolum.referanslar.length} referans`, "");
   satirlar.push(
     "Flow ayarları: 16:9, en yüksek çözünürlük. Dosyayı başlıktaki kimlikle kaydet (ör. `S014.png`) ve `gorseller/` klasörüne koy. Referans görselleri `gorseller/` içine `R01.png` gibi kaydet.",

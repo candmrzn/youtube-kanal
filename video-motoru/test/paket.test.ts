@@ -49,3 +49,19 @@ describe("youtubePaketi", () => {
     expect(youtubePaketi(bolum, zamanlama).uyarilar).toEqual([]);
   });
 });
+
+describe("youtubePaketi Türkçe", () => {
+  it("dil tr iken etiketler Türkçe", () => {
+    const p = youtubePaketi({ ...bolum, dil: "tr" }, zamanlama);
+    expect(p.aciklama).toContain("Bu bölümde:");
+    expect(p.aciklama).toContain("Bölümler:");
+    expect(p.aciklama).not.toContain("In this episode:");
+    expect(p.aciklama).not.toContain("Chapters:");
+  });
+
+  it("dil yokken İngilizce çıktı aynen", () => {
+    const p = youtubePaketi(bolum, zamanlama);
+    expect(p.aciklama).toContain("In this episode:");
+    expect(p.aciklama).toContain("Chapters:");
+  });
+});

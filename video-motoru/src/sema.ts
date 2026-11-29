@@ -3,6 +3,8 @@ import { kartVeriSemalari } from "./kartlar/semalar";
 
 export const hareketler = ["zoom-in", "zoom-out", "pan-sol", "pan-sag", "pan-yukari", "pan-asagi", "sabit"] as const;
 export const atmosferler = ["ampul", "toz", "buhar", "yagmur", "kar", "sis", "gren"] as const;
+export const diller = ["en", "tr"] as const;
+export type Dil = (typeof diller)[number];
 export const kartTurleri = ["takvim", "zaman-cizgisi", "ucret", "cubuk", "saat", "rota", "liste"] as const;
 
 export const kadrajSemasi = z.object({
@@ -35,7 +37,8 @@ export const bolumSemasi = z
     bolum: z.string().regex(/^[a-z0-9][a-z0-9-]*$/, "bolum yalnız küçük harf, rakam ve tire içermeli"),
     baslik: z.string().min(1),
     damga: z.string().min(1),
-    chapters: z.array(z.object({ no: z.number().int(), baslik: z.string().min(1) })).length(12),
+    chapters: z.array(z.object({ no: z.number().int().min(1).max(12), baslik: z.string().min(1) })).min(1).max(12),
+    dil: z.enum(diller).optional(), // yoksa "en"
     referanslar: z.array(z.object({ id: z.string(), ad: z.string(), prompt: z.string() })),
     sahneler: z.array(sahneSemasi).min(1),
     shorts: z.array(z.object({ ad: z.string(), etiket: z.string(), ilk: z.string(), son: z.string() })).optional(),
@@ -48,7 +51,10 @@ export const bolumSemasi = z
   })
   .superRefine((b, ctx) => {
     const ids = new Set<string>();
+    const chapterNolari = new Set(b.chapters.map((c) => c.no));
     b.sahneler.forEach((s, i) => {
+      if (!chapterNolari.has(s.chapter))
+        ctx.addIssue({ code: "custom", path: ["sahneler", i, "chapter"], message: `${s.id}: chapter ${s.chapter} chapters listesinde yok` });
       if (ids.has(s.id)) ctx.addIssue({ code: "custom", path: ["sahneler", i, "id"], message: `${s.id}: tekrar eden sahne id'si` });
       ids.add(s.id);
       if (s.kart) {
@@ -70,3 +76,5 @@ export type Sahne = z.infer<typeof sahneSemasi>;
 export type Bolum = z.infer<typeof bolumSemasi>;
 
 export const VARSAYILAN_KADRAJ: Kadraj = { x: 0.5, y: 0.5, zoom: 1 };
+
+export const bolumDili = (b: { dil?: Dil }): Dil => b.dil ?? "en";
