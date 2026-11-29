@@ -1,4 +1,6 @@
 import { Composition, staticFile } from "remotion";
+import { Kart } from "./kartlar";
+import type { Kart as KartTipi } from "./sema";
 import { SahneGorseli, type SahneGorseliProps } from "./bilesenler/SahneGorseli";
 
 const onizlemeProps: SahneGorseliProps = {
@@ -11,5 +13,6 @@ const onizlemeProps: SahneGorseliProps = {
 export const Root: React.FC = () => (
   <>
     <Composition id="SahneOnizleme" component={SahneGorseli} durationInFrames={90} fps={30} width={1920} height={1080} defaultProps={onizlemeProps} />
+    <Composition id="KartOnizleme" component={Kart} durationInFrames={120} fps={30} width={1920} height={1080} defaultProps={{ kart: { tur: "ucret", veri: { tutar: "£9 10s", donem: "per week", bugun: "≈ £190 today", aciklama: "Milkman's wage, 1962" } } as KartTipi }} />
   </>
 );
