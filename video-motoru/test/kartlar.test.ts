@@ -31,3 +31,19 @@ describe("kart veri şemaları", () => {
     expect(() => kartDogrula({ tur: "saat", veri: { bas: "04:00" } })).toThrow(/saat/);
   });
 });
+
+import { listeHizi } from "../src/kartlar/zamanlama";
+import { HARF_PER_KARE } from "../src/kartlar/sabitler";
+
+describe("listeHizi", () => {
+  it("uzun sahnede varsayılan daktilo hızını kullanır", () => {
+    expect(listeHizi("Title", ["a", "b"], 300)).toBe(HARF_PER_KARE);
+  });
+  it("kısa sahnede tüm metni sahnenin %70'inde bitirecek kadar hızlanır", () => {
+    const ogeler = ["Never wake a house", "Behind the gate, not on it", "Read every note twice", "Friday: collect. Never chase."];
+    const hiz = listeHizi("Reg's rules", ogeler, 110);
+    const harf = "Reg's rules".length + ogeler.reduce((t, o) => t + o.length + 2, 0);
+    expect(harf / hiz).toBeLessThanOrEqual(110 * 0.7);
+    expect(hiz).toBeGreaterThan(HARF_PER_KARE);
+  });
+});

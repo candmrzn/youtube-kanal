@@ -8,7 +8,7 @@ import { Rota } from "./Rota";
 import { Liste } from "./Liste";
 import { kartDogrula } from "./semalar";
 
-export const Kart: React.FC<{ kart: KartTipi; sureKare?: number }> = ({ kart }) => {
+export const Kart: React.FC<{ kart: KartTipi; sureKare?: number }> = ({ kart, sureKare }) => {
   const k = kartDogrula(kart);
   const v = k.veri as never;
   switch (k.tur) {
@@ -18,6 +18,6 @@ export const Kart: React.FC<{ kart: KartTipi; sureKare?: number }> = ({ kart }) 
     case "cubuk": return <Cubuk veri={v} />;
     case "saat": return <Saat veri={v} />;
     case "rota": return <Rota veri={v} />;
-    case "liste": return <Liste veri={v} />;
+    case "liste": return <Liste veri={v} sureKare={sureKare} />;
   }
 };

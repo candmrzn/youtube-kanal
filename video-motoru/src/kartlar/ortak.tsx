@@ -4,7 +4,8 @@ import { BASLIK_FONT, DAKTILO_FONT, fontlariYukle } from "../fontlar";
 
 fontlariYukle();
 
-export const HARF_PER_KARE = 20 / 30; // saniyede ~20 harf @30fps
+import { HARF_PER_KARE } from "./sabitler";
+export { HARF_PER_KARE };
 
 export const Zemin: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const f = useCurrentFrame();
@@ -36,9 +37,9 @@ export const Zemin: React.FC<{ children: React.ReactNode }> = ({ children }) => 
   );
 };
 
-export const Daktilo: React.FC<{ metin: string; bas?: number; boyut?: number; kalin?: boolean; renk?: string }> = ({ metin, bas = 8, boyut = 44, kalin, renk }) => {
+export const Daktilo: React.FC<{ metin: string; bas?: number; boyut?: number; kalin?: boolean; renk?: string; hiz?: number }> = ({ metin, bas = 8, boyut = 44, kalin, renk, hiz = HARF_PER_KARE }) => {
   const f = useCurrentFrame();
-  const n = Math.max(0, Math.floor((f - bas) * HARF_PER_KARE));
+  const n = Math.max(0, Math.floor((f - bas) * hiz));
   return (
     <div style={{ fontFamily: DAKTILO_FONT, fontSize: boyut, fontWeight: kalin ? 700 : 400, color: renk ?? tema.kontur, whiteSpace: "pre-wrap", minHeight: boyut * 1.3 }}>
       {metin.slice(0, n)}
@@ -57,4 +58,4 @@ export const Damga: React.FC<{ bas: number; children: React.ReactNode; renk?: st
   );
 };
 
-export const harfSuresi = (metin: string) => Math.ceil(metin.length / HARF_PER_KARE);
+export const harfSuresi = (metin: string, hiz = HARF_PER_KARE) => Math.ceil(metin.length / hiz);
