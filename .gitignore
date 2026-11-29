@@ -12,3 +12,4 @@ cikti/
 .DS_Store
 .superpowers/
 video-motoru/public/bolum/
+!video-motoru/test/**/*.png
