@@ -92,3 +92,32 @@ def test_monoton():
 
 def test_parcalar_sayisal_sirali(tmp_path):
     assert [p.name for p in ses_dosyalari(_dosyalar(tmp_path, ["1.mp3", "10.mp3", "2.mp3"]))] == ["1.mp3", "2.mp3", "10.mp3"]
+
+
+def test_normalize_turkce_harfler():
+    assert normalize("İSTANBUL'da", "tr") == "istanbul'da"
+    assert normalize("ILIK", "tr") == "ılık"
+    assert normalize("Boozaaa!", "tr") == "boozaaa"
+    assert normalize("Şişe,", "tr") == "şişe"
+
+
+def test_normalize_turkce_sayilar():
+    assert normalize("1965", "tr") == "bin dokuz yüz altmış beş"
+    assert normalize("40", "tr") == "kırk"
+    assert normalize("100", "tr") == "yüz"
+    assert normalize("1000", "tr") == "bin"
+    assert normalize("2.500", "tr") == "iki bin beş yüz"
+    assert normalize("0", "tr") == "sıfır"
+
+
+def test_normalize_ingilizce_degismedi():
+    assert normalize("Hello", "en") == "hello"
+    assert normalize("Ilk") == "ilk"
+
+
+def test_hizala_turkce():
+    sahneler = [("S001", "Yıl bin dokuz yüz altmış beş."), ("S002", "İstanbul'da kış gecesi. Boozaaa!")]
+    kelimeler = _kelimeler("Yıl 1965. İstanbul'da kış gecesi. Boozaaa!")
+    z = hizala(sahneler, kelimeler, 10.0, "tr")
+    assert z["uyarilar"] == []
+    assert z["sahneler"][1]["baslangic"] == pytest.approx(1.0)
