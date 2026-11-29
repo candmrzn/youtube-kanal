@@ -9,6 +9,7 @@ import { gorselBoyutu } from "./gorselBoyutu";
 import { VARSAYILAN_KADRAJ, bolumDili, type Bolum } from "./sema";
 import type { Zamanlama } from "./zamanlama";
 import { FPS, type BolumProps, type BolumSahnesi } from "./bolumTipleri";
+import { gecisleriIsaretle, hareketGruplari } from "./gruplar";
 import { efektOlaylari, type EfektDosyasi } from "./efektler";
 
 export function zamanlamaOku(klasor: string, bolum: Bolum): Zamanlama {
@@ -145,7 +146,7 @@ export async function hazirla(klasor: string, publicKlasor: string): Promise<{ b
   const props: BolumProps = {
     fps: FPS,
     toplamKare,
-    sahneler,
+    sahneler: gecisleriIsaretle(hareketGruplari(sahneler), chapterBaslari),
     chapterBaslari,
     ses: existsSync(sesYolu) ? `${kok}/ses/_birlesik.wav` : undefined,
     muzik,

@@ -15,9 +15,11 @@ export type SahneGorseliProps = {
   sureKare: number;
   cerceve?: { en: number; boy: number }; // kapsayıcı kutu video boyutundan farklıysa (Shorts)
   klipSureKare?: number;
+  grupOfset?: number; // hareket grubunda bu sahneden önceki kare sayısı
+  grupSure?: number; // hareket grubunun toplam süresi
 };
 
-export const SahneGorseli: React.FC<SahneGorseliProps> = ({ sahne, tur, src, derinlikSrc, sureKare, klipSureKare, cerceve }) => {
+export const SahneGorseli: React.FC<SahneGorseliProps> = ({ sahne, tur, src, derinlikSrc, sureKare, klipSureKare, cerceve, grupOfset = 0, grupSure }) => {
   const f = useCurrentFrame();
   if (tur === "eksik" || !src) {
     return (
@@ -37,7 +39,8 @@ export const SahneGorseli: React.FC<SahneGorseliProps> = ({ sahne, tur, src, der
     );
   }
   const hareket = sahne.hareket ?? "zoom-in";
-  const ilerleme = sureKare <= 1 ? 1 : f / (sureKare - 1);
+  const toplam = grupSure ?? sureKare;
+  const ilerleme = toplam <= 1 ? 1 : Math.min(1, (f + grupOfset) / (toplam - 1));
   const d = donusum(hareket, ilerleme, sahne.kadraj ?? VARSAYILAN_KADRAJ);
   if (derinlikSrc) {
     return (

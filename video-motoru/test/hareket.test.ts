@@ -4,25 +4,25 @@ import { donusum, guvenliKadraj } from "../src/hareket";
 const MERKEZ = { x: 0.5, y: 0.5, zoom: 1 };
 
 describe("donusum", () => {
-  it("zoom-in 1.00'dan 1.08'e büyür", () => {
+  it("zoom-in 1.00'dan 1.05'e büyür", () => {
     expect(donusum("zoom-in", 0, MERKEZ).olcek).toBeCloseTo(1, 5);
-    expect(donusum("zoom-in", 1, MERKEZ).olcek).toBeCloseTo(1.08, 5);
+    expect(donusum("zoom-in", 1, MERKEZ).olcek).toBeCloseTo(1.05, 5);
   });
 
-  it("zoom-out 1.08'den 1.00'a küçülür", () => {
-    expect(donusum("zoom-out", 0, MERKEZ).olcek).toBeCloseTo(1.08, 5);
+  it("zoom-out 1.05'den 1.00'a küçülür", () => {
+    expect(donusum("zoom-out", 0, MERKEZ).olcek).toBeCloseTo(1.05, 5);
     expect(donusum("zoom-out", 1, MERKEZ).olcek).toBeCloseTo(1, 5);
   });
 
   it("kadraj zoom'u çarpan olarak uygulanır", () => {
-    expect(donusum("zoom-in", 1, { x: 0.5, y: 0.5, zoom: 1.5 }).olcek).toBeCloseTo(1.62, 5);
+    expect(donusum("zoom-in", 1, { x: 0.5, y: 0.5, zoom: 1.5 }).olcek).toBeCloseTo(1.575, 5);
   });
 
   it("pan-sag boyunca x artar ve ölçek kenar göstermeyecek kadar büyük kalır", () => {
     const xs = [0, 0.25, 0.5, 0.75, 1].map((p) => donusum("pan-sag", p, MERKEZ));
     for (let i = 1; i < xs.length; i++) expect(xs[i].x).toBeGreaterThan(xs[i - 1].x);
-    xs.forEach((d) => expect(d.olcek).toBeGreaterThanOrEqual(1.08 - 1e-9));
-    expect(xs[4].x - xs[0].x).toBeCloseTo(0.06, 5);
+    xs.forEach((d) => expect(d.olcek).toBeGreaterThanOrEqual(1.05 - 1e-9));
+    expect(xs[4].x - xs[0].x).toBeCloseTo(0.04, 5);
   });
 
   it("pan-yukari boyunca y azalır", () => {
@@ -38,7 +38,7 @@ describe("donusum", () => {
   });
 
   it("ilerleme 0–1 dışında sınırlanır", () => {
-    expect(donusum("zoom-in", 2, MERKEZ).olcek).toBeCloseTo(1.08, 5);
+    expect(donusum("zoom-in", 2, MERKEZ).olcek).toBeCloseTo(1.05, 5);
     expect(donusum("zoom-in", -1, MERKEZ).olcek).toBeCloseTo(1, 5);
   });
 });

@@ -1,5 +1,5 @@
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, type CalculateMetadataFunction } from "remotion";
-import { MUZIK_SEVIYESI, type BolumProps, type BolumSahnesi } from "./bolumTipleri";
+import { GECIS_KARE, MUZIK_SEVIYESI, type BolumProps, type BolumSahnesi } from "./bolumTipleri";
 import { SahneGorseli } from "./bilesenler/SahneGorseli";
 import { Kart } from "./kartlar";
 import { DilBaglami } from "./dil";
@@ -19,17 +19,29 @@ const Kararma: React.FC<{ baslar: number[] }> = ({ baslar }) => {
   return o > 0 ? <AbsoluteFill style={{ background: "#000", opacity: o }} /> : null;
 };
 
+const GecisliGiris: React.FC<{ aktif: boolean; children: React.ReactNode }> = ({ aktif, children }) => {
+  const f = useCurrentFrame();
+  const o = aktif ? interpolate(f, [0, GECIS_KARE], [0, 1], { extrapolateRight: "clamp" }) : 1;
+  return <AbsoluteFill style={{ opacity: o }}>{children}</AbsoluteFill>;
+};
+
 export const BolumSahneleri: React.FC<{ sahneler: BolumSahnesi[] }> = ({ sahneler }) => (
   <>
-    {sahneler.map((s) => (
-      <Sequence key={s.sahne.id} from={s.ilk} durationInFrames={s.sure} name={s.sahne.id}>
-        {s.tur === "kart" && s.sahne.kart ? (
-          <Kart kart={s.sahne.kart} sureKare={s.sure} />
-        ) : (
-          <SahneGorseli sahne={s.sahne} tur={s.tur === "kart" ? "eksik" : s.tur} src={s.src ? staticFile(s.src) : undefined} derinlikSrc={s.derinlikSrc ? staticFile(s.derinlikSrc) : undefined} sureKare={s.sure} klipSureKare={s.klipSureKare} />
-        )}
-      </Sequence>
-    ))}
+    {sahneler.map((s, i) => {
+      // sonraki sahne çapraz geçişle giriyorsa bu sahne altında GECIS_KARE kadar görünür kalır
+      const uzatma = sahneler[i + 1]?.gecisli ? GECIS_KARE : 0;
+      return (
+        <Sequence key={s.sahne.id} from={s.ilk} durationInFrames={s.sure + uzatma} name={s.sahne.id}>
+          <GecisliGiris aktif={!!s.gecisli}>
+            {s.tur === "kart" && s.sahne.kart ? (
+              <Kart kart={s.sahne.kart} sureKare={s.sure} />
+            ) : (
+              <SahneGorseli sahne={s.sahne} tur={s.tur === "kart" ? "eksik" : s.tur} src={s.src ? staticFile(s.src) : undefined} derinlikSrc={s.derinlikSrc ? staticFile(s.derinlikSrc) : undefined} sureKare={s.sure} klipSureKare={s.klipSureKare} grupOfset={s.grupOfset} grupSure={s.grupSure} />
+            )}
+          </GecisliGiris>
+        </Sequence>
+      );
+    })}
   </>
 );
 
