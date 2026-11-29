@@ -46,7 +46,7 @@ def normalize(kelime: str) -> str:
 
 def ses_dosyalari(ses_klasoru: Path) -> list[Path]:
     tek = ses_klasoru / "anlatim.mp3"
-    parcalar = sorted(p for p in ses_klasoru.glob("*.mp3") if re.fullmatch(r"\d+", p.stem))
+    parcalar = sorted((p for p in ses_klasoru.glob("*.mp3") if re.fullmatch(r"\d+", p.stem)), key=lambda p: int(p.stem))
     if tek.exists() and parcalar:
         raise ValueError(f"{ses_klasoru}: hem anlatim.mp3 hem parça dosyaları var; birini kaldır")
     if tek.exists():

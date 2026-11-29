@@ -1,10 +1,14 @@
 import { describe, it, expect } from "vitest";
 import { fileURLToPath } from "node:url";
-import { existsSync, lstatSync } from "node:fs";
-import { hazirla } from "../src/hazirla";
+import { existsSync, lstatSync, mkdtempSync, mkdirSync, symlinkSync, writeFileSync, copyFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { hazirla, baglantiKur } from "../src/hazirla";
 
 const ORNEK = fileURLToPath(new URL("./ornek-bolum", import.meta.url));
-const PUBLIC = fileURLToPath(new URL("../public", import.meta.url));
+const PUBLIC = mkdtempSync(`${tmpdir()}/motor-public-`);
+// eski bölümden kalmış kırık bağlantı (Remotion bundle'ı bunda çöker)
+mkdirSync(`${PUBLIC}/bolum`, { recursive: true });
+symlinkSync(`${PUBLIC}/yok-boyle-bir-yer`, `${PUBLIC}/bolum/eski`, "dir");
 
 describe("hazirla", async () => {
   const { props, rapor } = await hazirla(ORNEK, PUBLIC);
@@ -39,4 +43,30 @@ describe("hazirla", async () => {
   it("chapter başlangıç karelerini verir (ilk hariç)", () => {
     expect(props.chapterBaslari).toEqual([120, 240]);
   });
+
+  it("public/bolum altındaki diğer bölüm bağlantılarını temizler", () => {
+    expect(() => lstatSync(`${PUBLIC}/bolum/eski`)).toThrow();
+  });
 });
+
+describe("baglantiKur", () => {
+  it("hedefte gerçek bir klasör varsa silmez, hata verir", () => {
+    const kok = mkdtempSync(`${tmpdir()}/bag-`);
+    mkdirSync(`${kok}/gercek`);
+    writeFileSync(`${kok}/gercek/onemli.txt`, "x");
+    expect(() => baglantiKur(ORNEK, `${kok}/gercek`)).toThrow(/gerçek/);
+    expect(existsSync(`${kok}/gercek/onemli.txt`)).toBe(true);
+  });
+});
+
+describe("hazirla klip süresi", () => {
+  it("klip süresi okunamazsa rapora yazar", async () => {
+    const kok = mkdtempSync(`${tmpdir()}/klip-`);
+    const { cpSync } = await import("node:fs");
+    cpSync(ORNEK, `${kok}/b`, { recursive: true });
+    copyFileSync(`${ORNEK}/gorseller/S002.png`, `${kok}/b/klipler/S002.mp4`); // geçersiz video
+    const { rapor } = await hazirla(`${kok}/b`, mkdtempSync(`${tmpdir()}/pub-`));
+    expect(rapor.join("\n")).toMatch(/S002.*klip süresi okunamadı/);
+  });
+});
+

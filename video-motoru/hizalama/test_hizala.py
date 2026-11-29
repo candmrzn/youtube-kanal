@@ -88,3 +88,7 @@ def test_monoton():
     bas = [s["baslangic"] for s in r["sahneler"]]
     assert bas == sorted(bas)
     assert all(s["bitis"] > s["baslangic"] for s in r["sahneler"])
+
+
+def test_parcalar_sayisal_sirali(tmp_path):
+    assert [p.name for p in ses_dosyalari(_dosyalar(tmp_path, ["1.mp3", "10.mp3", "2.mp3"]))] == ["1.mp3", "2.mp3", "10.mp3"]

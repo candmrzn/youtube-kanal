@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { kartVeriSemalari } from "./kartlar/semalar";
 
 export const hareketler = ["zoom-in", "zoom-out", "pan-sol", "pan-sag", "pan-yukari", "pan-asagi", "sabit"] as const;
 export const atmosferler = ["ampul", "toz", "buhar", "yagmur", "kar", "sis", "gren"] as const;
@@ -31,7 +32,7 @@ export const sahneSemasi = z.object({
 
 export const bolumSemasi = z
   .object({
-    bolum: z.string().min(1),
+    bolum: z.string().regex(/^[a-z0-9][a-z0-9-]*$/, "bolum yalnız küçük harf, rakam ve tire içermeli"),
     baslik: z.string().min(1),
     damga: z.string().min(1),
     chapters: z.array(z.object({ no: z.number().int(), baslik: z.string().min(1) })).length(12),
@@ -48,6 +49,11 @@ export const bolumSemasi = z
     b.sahneler.forEach((s, i) => {
       if (ids.has(s.id)) ctx.addIssue({ code: "custom", path: ["sahneler", i, "id"], message: `${s.id}: tekrar eden sahne id'si` });
       ids.add(s.id);
+      if (s.kart) {
+        const r = kartVeriSemalari[s.kart.tur].safeParse(s.kart.veri);
+        if (!r.success)
+          ctx.addIssue({ code: "custom", path: ["sahneler", i, "kart", "veri"], message: `${s.id}: ${s.kart.tur} kartı geçersiz — ${r.error.issues.map((x) => `${x.path.join(".")} ${x.message}`).join("; ")}` });
+      }
       if (!s.kart && !s.prompt && (!s.gorsel || s.gorsel === s.id))
         ctx.addIssue({ code: "custom", path: ["sahneler", i, "prompt"], message: `${s.id}: yeni görsel tanımlayan sahnede prompt zorunlu` });
     });

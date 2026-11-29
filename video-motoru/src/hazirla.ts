@@ -1,4 +1,4 @@
-import { existsSync, lstatSync, mkdirSync, readFileSync, rmSync, symlinkSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, symlinkSync, unlinkSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import { bolumOku } from "./bolumOku";
 import { varlikCoz } from "./varliklar";
@@ -18,11 +18,27 @@ export function zamanlamaOku(klasor: string, bolum: Bolum): Zamanlama {
   return z;
 }
 
-/** public/<hedef> → kaynak sembolik bağlantısı (varsa yenilenir). */
+function bagMi(yol: string): boolean {
+  try {
+    return lstatSync(yol).isSymbolicLink();
+  } catch {
+    return false;
+  }
+}
+
+/** hedef → kaynak sembolik bağlantısı. Yalnız eski bir bağlantıyı değiştirir; gerçek dosya/klasörü asla silmez. */
 export function baglantiKur(kaynak: string, hedef: string) {
   mkdirSync(resolve(hedef, ".."), { recursive: true });
-  if (existsSync(hedef) || (() => { try { return lstatSync(hedef).isSymbolicLink(); } catch { return false; } })()) rmSync(hedef, { recursive: true, force: true });
+  if (bagMi(hedef)) unlinkSync(hedef);
+  else if (existsSync(hedef)) throw new Error(`${hedef}: burada gerçek bir dosya/klasör var, bağlantı kurulmadı (silinmedi)`);
   symlinkSync(resolve(kaynak), hedef, "dir");
+}
+
+/** public/bolum altında, mevcut bölüm dışındaki bütün bağlantıları kaldırır (kırık bağlantı Remotion paketlemesini çökertir). */
+export function bolumBaglantilariniTemizle(publicKlasor: string, tut: string) {
+  const kok = `${publicKlasor}/bolum`;
+  if (!existsSync(kok)) return;
+  for (const ad of readdirSync(kok)) if (ad !== tut && bagMi(`${kok}/${ad}`)) unlinkSync(`${kok}/${ad}`);
 }
 
 async function klipSuresi(yol: string): Promise<number | undefined> {
@@ -40,12 +56,14 @@ export async function hazirla(klasor: string, publicKlasor: string): Promise<{ b
   const bolum = bolumOku(klasor);
   const z = zamanlamaOku(klasor, bolum);
   const kok = `bolum/${bolum.bolum}`;
+  bolumBaglantilariniTemizle(publicKlasor, bolum.bolum);
   baglantiKur(klasor, `${publicKlasor}/${kok}`);
 
   const rapor: string[] = [];
   const varliklar = new Map(varlikCoz(bolum, klasor).map((v) => [v.sahneId, v]));
   const kareler = new Map(sahneKareleri(z, FPS).map((k) => [k.id, k]));
   const kirpmaUyarilari: string[] = [];
+  const klipUyarilari: string[] = [];
 
   const sahneler: BolumSahnesi[] = [];
   for (const sahne of bolum.sahneler) {
@@ -66,6 +84,7 @@ export async function hazirla(klasor: string, publicKlasor: string): Promise<{ b
     if (v.tur === "klip" && v.yol) {
       const sn = await klipSuresi(v.yol);
       if (sn) bs.klipSureKare = Math.max(1, Math.floor(sn * FPS));
+      else klipUyarilari.push(`${sahne.id}: klip süresi okunamadı (${relative(klasor, v.yol)}) — klip sonunda donmayabilir`);
     }
     sahneler.push(bs);
   }
@@ -78,6 +97,7 @@ export async function hazirla(klasor: string, publicKlasor: string): Promise<{ b
   const eksik = sahneler.filter((s) => s.tur === "eksik").map((s) => s.sahne.id);
   rapor.push(`Eksik görseller (${eksik.length}): ${eksik.join(", ") || "yok"}`);
   rapor.push(`Kırpma uyarıları (${kirpmaUyarilari.length}):`, ...kirpmaUyarilari.map((u) => "  " + u));
+  if (klipUyarilari.length) rapor.push(`Klip uyarıları (${klipUyarilari.length}):`, ...klipUyarilari.map((u) => "  " + u));
   rapor.push(`Zamanlama uyarıları (${z.uyarilar.length}):`, ...z.uyarilar.map((u) => "  " + u));
 
   const sesYolu = `${klasor}/ses/_birlesik.wav`;

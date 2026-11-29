@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { bolumOku } from "../src/bolumOku";
-import { baglantiKur } from "../src/hazirla";
+import { baglantiKur, bolumBaglantilariniTemizle } from "../src/hazirla";
 import { gorselYolu } from "../src/varliklar";
 import type { KapakProps } from "../src/Kapak";
 import { relative } from "node:path";
@@ -10,6 +10,7 @@ import { MOTOR, PUBLIC, bolumKlasoru } from "./ortak";
 const klasor = bolumKlasoru(process.argv[2]);
 const bolum = bolumOku(klasor);
 if (!bolum.kapaklar?.length) throw new Error("sahneler.json içinde kapaklar tanımı yok");
+bolumBaglantilariniTemizle(PUBLIC, bolum.bolum);
 baglantiKur(klasor, `${PUBLIC}/bolum/${bolum.bolum}`);
 mkdirSync(`${klasor}/cikti`, { recursive: true });
 mkdirSync(`${MOTOR}/.props`, { recursive: true });

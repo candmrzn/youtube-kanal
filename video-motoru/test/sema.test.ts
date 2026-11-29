@@ -57,3 +57,19 @@ describe("atmosfer", () => {
     expect(bolumSemasi.safeParse(d).success).toBe(true);
   });
 });
+
+describe("doğrulama sıkılaştırmaları", () => {
+  it("bolum adı slug olmalı", () => {
+    const d = JSON.parse(readFileSync(`${ORNEK}/sahneler.json`, "utf8"));
+    d.bolum = "../fonts";
+    expect(bolumSemasi.safeParse(d).success).toBe(false);
+  });
+
+  it("kart verisi şemada doğrulanır ve hata sahne id'sini içerir", () => {
+    const d = JSON.parse(readFileSync(`${ORNEK}/sahneler.json`, "utf8"));
+    delete d.sahneler[3].kart.veri.bugun;
+    const r = bolumSemasi.safeParse(d);
+    expect(r.success).toBe(false);
+    expect(JSON.stringify(r.error!.issues)).toContain("S004");
+  });
+});
