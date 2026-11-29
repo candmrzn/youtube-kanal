@@ -319,6 +319,7 @@ def uret(cikti: Path):
         "baslik": "What If You Were a Milkman in 1960s London?",
         "damga": "1962 · LONDON",
         "chapters": [{"no": i + 1, "baslik": c} for i, c in enumerate(CHAPTERS)],
+        "kahraman": {"tanim": "the young milkman", "esya": "knitted scarf", "referans": "R01"},
         "referanslar": [{"id": i, "ad": a, "prompt": p} for i, a, p in REFS],
         "sahneler": sahneler,
         "shorts": [

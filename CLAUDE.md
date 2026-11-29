@@ -5,7 +5,7 @@
 - Tasarım (bağlayıcı): `docs/2026-11-29-ingilizce-kanal-tasarim.md`
 - Referans kanal analizi: `dununbirinde-analiz/RAPOR.md`
 - Bölüm akışı: `kanal/bolum-kontrol-listesi.md` — her bölümde baştan sona uygula
-- Kanal sabitleri: `kanal/stil-blogu.txt` (her görsel promptunun sonuna aynen), `kanal/ses-ayarlari.md`, `kanal/konu-listesi.md`
+- Kanal sabitleri: `kanal/stil-blogu.txt` (her görsel promptunun sonuna; içindeki `{RENK_KURALI}` `npm run promptlar` ile doldurulur: kahraman sahnedeyse kırmızı yalnız imza eşyasında, yoksa hiç kırmızı yok — bölümün `sahneler.json` → `kahraman` alanı), `kanal/ses-ayarlari.md`, `kanal/konu-listesi.md`
 
 ## Yapı
 - `bolumler/NN-slug/` — bir bölüm: `arastirma.md`, `senaryo.md`, `sahneler.json`, `promptlar.md`, `gorseller/`, `klipler/`, `ses/`, `cikti/`

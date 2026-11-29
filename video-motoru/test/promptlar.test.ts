@@ -55,3 +55,48 @@ describe("promptPaketi kapaklar", () => {
     expect(kapak).toContain(STIL);
   });
 });
+
+describe("promptPaketi renk kuralı (kahramana göre iki varyant)", () => {
+  const STIL_YER = "Style: gouache. {RENK_KURALI} No text.";
+  const bolum = () => {
+    const b = bolumOku(ORNEK);
+    b.kahraman = { tanim: "the young milkman", esya: "knitted scarf", referans: "R01" };
+    b.referanslar.push({ id: "R02", ad: "Reg sheet", prompt: "Character sheet of Reg." });
+    return b;
+  };
+  const blok = (p: string, baslik: string) => p.split(`### ${baslik}`)[1].match(/```\n([\s\S]*?)\n```/)![1];
+
+  it("kahraman referansı olan sahnede kırmızı yalnız imza eşyasında", () => {
+    const b = blok(promptPaketi(bolum(), STIL_YER), "S001");
+    expect(b).toContain("signal red appears ONLY on the young milkman's knitted scarf");
+    expect(b).not.toContain("{RENK_KURALI}");
+  });
+
+  it("kahramanın olmadığı sahnede hiç kırmızı yok ve kahraman yok denir", () => {
+    const b = blok(promptPaketi(bolum(), STIL_YER), "S002");
+    expect(b).toContain("there is NO red anywhere in this image");
+    expect(b).toContain("The young milkman is NOT in this image.");
+  });
+
+  it("prompt metninde kahraman geçiyorsa referans olmasa da kahraman varyantı", () => {
+    const x = bolum();
+    x.sahneler.find((s) => s.id === "S005")!.prompt = "The young milkman on a dark street.";
+    expect(blok(promptPaketi(x, STIL_YER), "S005")).toContain("ONLY on the young milkman's knitted scarf");
+  });
+
+  it("yan karakter referansında kırmızı yok, kahraman referansında var", () => {
+    const p = promptPaketi(bolum(), STIL_YER);
+    expect(blok(p, "R01")).toContain("ONLY on the young milkman's knitted scarf");
+    expect(blok(p, "R02")).toContain("there is NO red anywhere in this image");
+  });
+
+  it("kapak kahramanla üretildiği için kahraman varyantını alır", () => {
+    const x = bolum();
+    x.kapaklar = [{ metin: "T", vurgu: "T", gorsel: "K01", prompt: "Close-up, proud." }];
+    expect(blok(promptPaketi(x, STIL_YER), "K01")).toContain("ONLY on the young milkman's knitted scarf");
+  });
+
+  it("yer tutucu var ama bölümde kahraman tanımı yoksa hata verir", () => {
+    expect(() => promptPaketi(bolumOku(ORNEK), STIL_YER)).toThrow(/kahraman/);
+  });
+});

@@ -43,6 +43,8 @@ export const bolumSemasi = z
     aciklama: z.object({ giris: z.string(), karakterler: z.string(), soru: z.string() }).optional(),
     etiketler: z.array(z.string()).optional(),
     muzik: z.string().optional(), // kanal/muzik/ altındaki dosya adı
+    // kırmızı iplik: stil bloğundaki {RENK_KURALI} buna göre doldurulur
+    kahraman: z.object({ tanim: z.string().min(1), esya: z.string().min(1), referans: z.string().default("R01") }).optional(),
   })
   .superRefine((b, ctx) => {
     const ids = new Set<string>();

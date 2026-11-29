@@ -52,6 +52,11 @@
       "baslik": "One for the New Boy"
     }
   ],
+  "kahraman": {
+    "tanim": "the young milkman",
+    "esya": "knitted scarf",
+    "referans": "R01"
+  },
   "referanslar": [
     {
       "id": "R01",

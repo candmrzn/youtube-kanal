@@ -2,6 +2,11 @@
   "bolum": "NN-slug",
   "baslik": "What If You Were a ___ in ___?",
   "damga": "YYYY · CITY",
+  "kahraman": {
+    "tanim": "the young ___",
+    "esya": "___ (kırmızı iplik eşyası)",
+    "referans": "R01"
+  },
   "chapters": [
     {
       "no": 1,
