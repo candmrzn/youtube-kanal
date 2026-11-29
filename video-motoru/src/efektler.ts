@@ -1,5 +1,13 @@
 import type { SahneSesi } from "./sema";
-import { EFEKT_SEVIYESI, type EfektOlayi } from "./bolumTipleri";
+import { interpolate } from "remotion";
+import { EFEKT_SEVIYESI, EFEKT_SOLMA_KARE, type EfektOlayi } from "./bolumTipleri";
+
+/** Efektin f. karedeki ses düzeyi: girişte yükselir, çıkışta alçalır; çok kısa efektte solma yok. */
+export function efektSeviyesi(f: number, sure: number, seviye: number): number {
+  const k = Math.min(EFEKT_SOLMA_KARE, Math.floor((sure - 1) / 2));
+  if (k < 1) return seviye;
+  return seviye * interpolate(f, [0, k, sure - k, sure], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+}
 
 export type EfektDosyasi = { src: string; saniye?: number };
 type EfektliSahne = { id: string; ilk: number; sure: number; sesler?: SahneSesi[] };

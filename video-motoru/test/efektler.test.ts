@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { efektOlaylari } from "../src/efektler";
+import { efektOlaylari, efektSeviyesi } from "../src/efektler";
 import { EFEKT_SEVIYESI } from "../src/bolumTipleri";
 
 const FPS = 30;
@@ -42,5 +42,16 @@ describe("efektOlaylari", () => {
   it("seviye yoksa varsayılan, varsa verilen", () => {
     expect(efektOlaylari(sahne([{ ad: "nida" }]), FPS, 10_000, dosyalar).olaylar[0].seviye).toBe(EFEKT_SEVIYESI);
     expect(efektOlaylari(sahne([{ ad: "nida", seviye: 0.6 }]), FPS, 10_000, dosyalar).olaylar[0].seviye).toBe(0.6);
+  });
+});
+
+describe("efektSeviyesi", () => {
+  it("çok kısa ve çift süreli efektlerde hata vermez", () => {
+    for (const sure of [1, 2, 3, 17, 18]) for (let f = 0; f < sure; f++) expect(() => efektSeviyesi(f, sure, 0.35)).not.toThrow();
+  });
+  it("girişte 0'dan yükselir, ortada tam düzey, sonda alçalır", () => {
+    expect(efektSeviyesi(0, 120, 0.4)).toBe(0);
+    expect(efektSeviyesi(60, 120, 0.4)).toBe(0.4);
+    expect(efektSeviyesi(120, 120, 0.4)).toBe(0);
   });
 });

@@ -66,13 +66,18 @@ def _kucult(k: str, dil: str) -> str:
 
 def normalize(kelime: str, dil: str = "en") -> str:
     """Hizalama için kelimeyi sadeleştirir. Birden fazla kelime dönebilir (boşlukla)."""
-    k = _kucult(kelime, dil).replace("-", " ").replace(":", " ")
+    k = _kucult(kelime, dil).replace("-", " ").replace(":", " ").replace("’", "'").replace("‘", "'")
+    if dil == "tr":
+        k = k.replace("'", "")  # Türkçede kesme işareti yazımı tutarsız: iki tarafta da kaldır
     parcalar = []
     for p in k.split():
         p = re.sub(r"[^\w']", "", p).strip("'")
         if not p:
             continue
-        if p.isdigit():
+        ekli = re.fullmatch(r"(\d+)(\D+)", p)
+        if dil == "tr" and ekli and int(ekli.group(1)) < 1_000_000:
+            p = _tr_sayi(int(ekli.group(1))) + ekli.group(2)  # 60larda → altmışlarda
+        elif p.isdigit():
             if dil == "tr" and int(p) < 1_000_000:
                 p = _tr_sayi(int(p))
             elif dil != "tr" and int(p) <= 100:
