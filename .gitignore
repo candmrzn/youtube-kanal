@@ -1,0 +1,14 @@
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.mp3
+*.mp4
+*.wav
+*.aiff
+node_modules/
+.venv/
+cikti/
+.DS_Store
+.superpowers/
+video-motoru/public/bolum/
