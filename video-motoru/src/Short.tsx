@@ -29,7 +29,7 @@ export const Short: React.FC<ShortProps> = ({ sahneler, ses, sesBaslangicKare, e
           </AbsoluteFill>
         ) : (
           <AbsoluteFill style={{ width: GENIS, height: 1920, left: (1080 - GENIS) / 2 }}>
-            <SahneGorseli sahne={s.sahne} tur={s.tur === "kart" ? "eksik" : s.tur} src={s.src ? staticFile(s.src) : undefined} sureKare={s.sure} klipSureKare={s.klipSureKare} />
+            <SahneGorseli sahne={s.sahne} tur={s.tur === "kart" ? "eksik" : s.tur} src={s.src ? staticFile(s.src) : undefined} derinlikSrc={s.derinlikSrc ? staticFile(s.derinlikSrc) : undefined} sureKare={s.sure} klipSureKare={s.klipSureKare} cerceve={{ en: GENIS, boy: 1920 }} />
           </AbsoluteFill>
         )}
       </Sequence>

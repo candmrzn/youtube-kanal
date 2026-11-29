@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { fileURLToPath } from "node:url";
-import { copyFileSync, rmSync, existsSync } from "node:fs";
+import { copyFileSync, rmSync, existsSync, mkdirSync } from "node:fs";
 import { bolumOku } from "../src/bolumOku";
 import { varlikCoz, eksikler } from "../src/varliklar";
 
@@ -46,6 +46,19 @@ describe("varlikCoz", () => {
       expect(varlikCoz(bolum, ORNEK).find((x) => x.sahneId === "S005")!).toMatchObject({ tur: "gorsel", yol: `${ORNEK}/gorseller/S005.jpg` });
     } finally {
       rmSync(`${ORNEK}/gorseller/S005.jpg`);
+    }
+  });
+
+  it("derinlik haritası varsa görsel sahneye eklenir; yeniden kullanılan görsel de alır", () => {
+    mkdirSync(`${ORNEK}/gorseller/derinlik`, { recursive: true });
+    copyFileSync(`${ORNEK}/gorseller/S001.png`, `${ORNEK}/gorseller/derinlik/S001.png`);
+    try {
+      const v = varlikCoz(bolum, ORNEK);
+      expect(v.find((x) => x.sahneId === "S001")!.derinlik).toBe(`${ORNEK}/gorseller/derinlik/S001.png`);
+      expect(v.find((x) => x.sahneId === "S003")!.derinlik).toBe(`${ORNEK}/gorseller/derinlik/S001.png`);
+      expect(v.find((x) => x.sahneId === "S002")!.derinlik).toBeUndefined();
+    } finally {
+      rmSync(`${ORNEK}/gorseller/derinlik`, { recursive: true });
     }
   });
 });

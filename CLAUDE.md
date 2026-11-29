@@ -11,6 +11,7 @@
 - `bolumler/NN-slug/` — bir bölüm: `arastirma.md`, `senaryo.md`, `sahneler.json`, `promptlar.md`, `gorseller/`, `klipler/`, `ses/`, `cikti/`
 - `video-motoru/` — Remotion (TypeScript). Testler: `npx vitest run`. Komutlar: `npm run promptlar|onizleme|render|shorts|kapak|paket -- <bolum>`
 - `video-motoru/hizalama/` — Whisper hizalama (uv). Testler: `uv run pytest`. Komut: `uv run python hizala.py <bolum-klasoru>`
+- `video-motoru/derinlik/` — derinlik haritası (Depth Anything V2 Small, uv). Testler: `uv run pytest`. Komut: `uv run python derinlik.py <bolum-klasoru> [S005 ...]` → `gorseller/derinlik/<id>.png`; haritası olan görsel sahne kurguda otomatik derinlikli parallax ile oynar
 
 ## Kurallar
 - **Uydurma tarihsel bilgi yok.** Karakterler kurgu; ücret, fiyat, kural, araç, olay gerçek ve `arastirma.md`'de kaynaklı.

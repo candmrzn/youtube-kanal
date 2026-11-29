@@ -1,5 +1,7 @@
 import { AbsoluteFill, Freeze, Img, OffthreadVideo, useCurrentFrame } from "remotion";
 import { donusum } from "../hareket";
+import { parallax } from "../derinlik";
+import { DerinlikliGorsel } from "./DerinlikliGorsel";
 import { VARSAYILAN_KADRAJ, type Sahne } from "../sema";
 import type { VarlikTuru } from "../varliklar";
 import { AtmosferKatmanlari } from "./Atmosfer";
@@ -9,11 +11,13 @@ export type SahneGorseliProps = {
   sahne: Sahne;
   tur: Exclude<VarlikTuru, "kart">;
   src?: string; // staticFile ile çözülmüş adres
+  derinlikSrc?: string; // varsa görsel derinlikli parallax ile oynar
   sureKare: number;
+  cerceve?: { en: number; boy: number }; // kapsayıcı kutu video boyutundan farklıysa (Shorts)
   klipSureKare?: number;
 };
 
-export const SahneGorseli: React.FC<SahneGorseliProps> = ({ sahne, tur, src, sureKare, klipSureKare }) => {
+export const SahneGorseli: React.FC<SahneGorseliProps> = ({ sahne, tur, src, derinlikSrc, sureKare, klipSureKare, cerceve }) => {
   const f = useCurrentFrame();
   if (tur === "eksik" || !src) {
     return (
@@ -32,7 +36,17 @@ export const SahneGorseli: React.FC<SahneGorseliProps> = ({ sahne, tur, src, sur
       </AbsoluteFill>
     );
   }
-  const d = donusum(sahne.hareket ?? "zoom-in", sureKare <= 1 ? 1 : f / (sureKare - 1), sahne.kadraj ?? VARSAYILAN_KADRAJ);
+  const hareket = sahne.hareket ?? "zoom-in";
+  const ilerleme = sureKare <= 1 ? 1 : f / (sureKare - 1);
+  const d = donusum(hareket, ilerleme, sahne.kadraj ?? VARSAYILAN_KADRAJ);
+  if (derinlikSrc) {
+    return (
+      <AbsoluteFill style={{ overflow: "hidden", background: "#000" }}>
+        <DerinlikliGorsel src={src} derinlikSrc={derinlikSrc} donusum={d} parallax={parallax(hareket, ilerleme)} cerceve={cerceve} />
+        <AtmosferKatmanlari katmanlar={sahne.atmosfer} />
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: "#000" }}>
       <Img

@@ -24,7 +24,7 @@ export const BolumSahneleri: React.FC<{ sahneler: BolumSahnesi[] }> = ({ sahnele
         {s.tur === "kart" && s.sahne.kart ? (
           <Kart kart={s.sahne.kart} sureKare={s.sure} />
         ) : (
-          <SahneGorseli sahne={s.sahne} tur={s.tur === "kart" ? "eksik" : s.tur} src={s.src ? staticFile(s.src) : undefined} sureKare={s.sure} klipSureKare={s.klipSureKare} />
+          <SahneGorseli sahne={s.sahne} tur={s.tur === "kart" ? "eksik" : s.tur} src={s.src ? staticFile(s.src) : undefined} derinlikSrc={s.derinlikSrc ? staticFile(s.derinlikSrc) : undefined} sureKare={s.sure} klipSureKare={s.klipSureKare} />
         )}
       </Sequence>
     ))}

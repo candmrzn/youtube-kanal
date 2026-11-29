@@ -71,6 +71,7 @@ export async function hazirla(klasor: string, publicKlasor: string): Promise<{ b
     const k = kareler.get(sahne.id)!;
     const bs: BolumSahnesi = { sahne: { ...sahne }, ilk: k.ilk, sure: k.sure, tur: v.tur };
     if (v.yol) bs.src = `${kok}/${relative(klasor, v.yol)}`;
+    if (v.derinlik) bs.derinlikSrc = `${kok}/${relative(klasor, v.derinlik)}`;
     if (v.tur === "gorsel" && v.yol) {
       const boyut = gorselBoyutu(v.yol);
       if (boyut) {
@@ -96,6 +97,8 @@ export async function hazirla(klasor: string, publicKlasor: string): Promise<{ b
 
   const eksik = sahneler.filter((s) => s.tur === "eksik").map((s) => s.sahne.id);
   rapor.push(`Eksik görseller (${eksik.length}): ${eksik.join(", ") || "yok"}`);
+  const derinlikli = sahneler.filter((s) => s.derinlikSrc).map((s) => s.sahne.id);
+  rapor.push(`Derinlikli parallax (${derinlikli.length}): ${derinlikli.join(", ") || "yok"}`);
   rapor.push(`Kırpma uyarıları (${kirpmaUyarilari.length}):`, ...kirpmaUyarilari.map((u) => "  " + u));
   if (klipUyarilari.length) rapor.push(`Klip uyarıları (${klipUyarilari.length}):`, ...klipUyarilari.map((u) => "  " + u));
   rapor.push(`Zamanlama uyarıları (${z.uyarilar.length}):`, ...z.uyarilar.map((u) => "  " + u));
