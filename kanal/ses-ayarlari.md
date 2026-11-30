@@ -25,7 +25,11 @@
 
 ---
 
-# Türkçe kanal — Chatterbox Multilingual (Kaggle, ücretsiz)
+# Türkçe kanal — ElevenLabs (bozacı denemesinde kullanılan)
+
+*30 Kasım 2026: bozacı deneme bölümü ElevenLabs `eleven_v4` ile **Fatih – Warm Turkish Audiobook** sesiyle, `senaryo.md`'deki duygu etiketli metinden tek parça (`ses/anlatim.mp3`) üretildi. Dosya adındaki ayarlar: stabilite 50, benzerlik 75.*
+
+# Türkçe kanal — Chatterbox Multilingual (Kaggle, ücretsiz yedek yol)
 
 *29–30 Kasım 2026: Türkçe deneme bölümü kullanıcının kendi sesinden klonlanarak Kaggle'ın ücretsiz GPU'sunda üretilir. Yerelde (M1, 8 GB) çalıştırma denendi; bir cümleyi 51 dakikada bitiremedi, bilgisayarı kilitledi. ElevenLabs ayarları İngilizce pilot için arşivdir.*
 
