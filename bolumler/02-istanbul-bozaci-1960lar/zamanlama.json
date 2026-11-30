@@ -9,11 +9,11 @@
     {
       "id": "S002",
       "baslangic": 3.24,
-      "bitis": 5.92
+      "bitis": 5.94
     },
     {
       "id": "S003",
-      "baslangic": 5.92,
+      "baslangic": 5.94,
       "bitis": 9.14
     },
     {
@@ -49,11 +49,11 @@
     {
       "id": "S010",
       "baslangic": 27.32,
-      "bitis": 30.78
+      "bitis": 30.76
     },
     {
       "id": "S011",
-      "baslangic": 30.78,
+      "baslangic": 30.76,
       "bitis": 34.04
     },
     {
@@ -64,46 +64,46 @@
     {
       "id": "S013",
       "baslangic": 39.4,
-      "bitis": 43.3
+      "bitis": 43.28
     },
     {
       "id": "S014",
-      "baslangic": 43.3,
-      "bitis": 46.44
+      "baslangic": 43.28,
+      "bitis": 46.9
     },
     {
       "id": "S015",
-      "baslangic": 46.44,
+      "baslangic": 46.9,
       "bitis": 48.14
     },
     {
       "id": "S016",
       "baslangic": 48.14,
-      "bitis": 51.44
+      "bitis": 51.46
     },
     {
       "id": "S017",
-      "baslangic": 51.44,
+      "baslangic": 51.46,
       "bitis": 53.2
     },
     {
       "id": "S018",
       "baslangic": 53.2,
-      "bitis": 56.86
+      "bitis": 56.84
     },
     {
       "id": "S019",
-      "baslangic": 56.86,
+      "baslangic": 56.84,
       "bitis": 59.16
     },
     {
       "id": "S020",
       "baslangic": 59.16,
-      "bitis": 62.16
+      "bitis": 62.14
     },
     {
       "id": "S021",
-      "baslangic": 62.16,
+      "baslangic": 62.14,
       "bitis": 65.72
     },
     {
@@ -124,11 +124,11 @@
     {
       "id": "S025",
       "baslangic": 74.44,
-      "bitis": 76.56
+      "bitis": 76.18
     },
     {
       "id": "S026",
-      "baslangic": 76.56,
+      "baslangic": 76.18,
       "bitis": 80.36
     },
     {
@@ -139,16 +139,16 @@
     {
       "id": "S028",
       "baslangic": 85.7,
-      "bitis": 89.32
+      "bitis": 89.3
     },
     {
       "id": "S029",
-      "baslangic": 89.32,
-      "bitis": 91.84
+      "baslangic": 89.3,
+      "bitis": 91.62
     },
     {
       "id": "S030",
-      "baslangic": 91.84,
+      "baslangic": 91.62,
       "bitis": 94.02
     },
     {
@@ -164,16 +164,16 @@
     {
       "id": "S033",
       "baslangic": 102.01,
-      "bitis": 105.12
+      "bitis": 105.14
     },
     {
       "id": "S034",
-      "baslangic": 105.12,
-      "bitis": 111.0
+      "baslangic": 105.14,
+      "bitis": 110.98
     },
     {
       "id": "S035",
-      "baslangic": 111.0,
+      "baslangic": 110.98,
       "bitis": 113.78
     },
     {
@@ -234,11 +234,11 @@
     {
       "id": "S047",
       "baslangic": 149.32,
-      "bitis": 154.94
+      "bitis": 154.86
     },
     {
       "id": "S048",
-      "baslangic": 154.94,
+      "baslangic": 154.86,
       "bitis": 161.881
     }
   ],
