@@ -8,8 +8,8 @@
 
 ## Kanal görselleri (30 Kasım 2026)
 - **Profil fotoğrafı:** A — aralık kapı ve eşikte ekmek → `kanal/marka/cikti/profil-kapi.png` (kaynak: `kanal/marka/profil-kapi.jpg`, Flow)
-- **Kanal kapağı:** `kanal/marka/cikti/banner.png` (eski meslekler sokağı + kraft not "Ekmek Kapısı / Eski meslekleri bir günlüğüne yaşa")
-- Yeniden üretmek: `cd video-motoru && npm run marka` (promptlar: `kanal/marka/promptlar.md`)
+- **Kanal kapağı:** `kanal/marka/cikti/banner.png` — eski meslekler sokağı + asılı ahşap dükkân tabelası "Ekmek Kapısı / Eski meslekleri bir günlüğüne yaşa" (stil `tabela`)
+- Yeniden üretmek: `cd video-motoru && npm run marka -- --banner=tabela` (promptlar: `kanal/marka/promptlar.md`)
 
 ## Değerlendirilen diğer öneriler
 | Öneri | Not |

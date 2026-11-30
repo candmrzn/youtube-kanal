@@ -84,7 +84,7 @@ const Not: React.FC = () => (
 
 const STILLER: Record<BannerStili, React.FC> = { not: Not, duvar: Duvar, tabela: Tabela, sade: Sade };
 
-export const KanalBanner: React.FC<BannerProps> = ({ src, stil = "not" }) => {
+export const KanalBanner: React.FC<BannerProps> = ({ src, stil = "tabela" }) => {
   const Yazi = STILLER[stil];
   return (
     <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 50%, #2B3946, ${tema.zemin} 75%)` }}>
