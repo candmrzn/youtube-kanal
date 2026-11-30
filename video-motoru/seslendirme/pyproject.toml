@@ -1,0 +1,14 @@
+[project]
+name = "seslendirme"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+# Üretim Kaggle'da çalışır (ses-uret.ipynb). Yerel testler modelsiz koşar; torch gerekmez.
+dependencies = ["numpy>=1.24", "imageio-ffmpeg>=0.5"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+# Gerçek modelle yerel test (yavaş, CPU): uv sync --group model && GERCEK_MODEL=1 uv run pytest -k gercek
+model = ["chatterbox-tts>=0.1.7", "setuptools<81"]
+
+[tool.pytest.ini_options]
+testpaths = ["."]

@@ -22,3 +22,17 @@
 - `eleven_v4` sayıları yazıldığı gibi okur. "1962", "eight pence ha'penny" gibi ifadeler senaryodaki haliyle kalır. Yanlış okunan kelime olursa IPA ile düzeltilir (`/.../`).
 - Ses testi: aynı pilot pasajı Arthur, Chris (İngiliz), Robert ve North (Amerikan) ile denendi; ElevenLabs flow: "Anlatıcı ses testi — milkman pilot".
 - İngiliz bölümlerinde de aynı ses kullanılır (spec §8.4: tek anlatıcı). Diyaloglar da aynı sesle, karakter taklidi yapmadan okunur.
+
+---
+
+# Türkçe kanal — Chatterbox Multilingual (Kaggle, ücretsiz)
+
+*29–30 Kasım 2026: Türkçe deneme bölümü kullanıcının kendi sesinden klonlanarak Kaggle'ın ücretsiz GPU'sunda üretilir. Yerelde (M1, 8 GB) çalıştırma denendi; bir cümleyi 51 dakikada bitiremedi, bilgisayarı kilitledi. ElevenLabs ayarları İngilizce pilot için arşivdir.*
+
+| Ayar | Değer |
+|---|---|
+| Araç | `video-motoru/seslendirme/` (Kaggle notebook + `ses_uret.py`; adımlar README'de) |
+| Referans ses | `kanal/ses-referans.wav` (kullanıcının 10,6 sn'lik Türkçe kaydı) |
+| Anlatım | `Ayar(abarti=0.5, cfg=0.3)` |
+| Nidalar (vurgu) | `vurgu_abarti=0.9`, `vurgu_cfg=0.35`; en sona üretilir (1.3/0.2 T4'te CUDA hatası verdi) |
+| Parça | ≤300 karakter, chapter'ı aşmaz; çıktı `ses/01.mp3`, `ses/02.mp3` … |

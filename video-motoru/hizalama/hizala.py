@@ -88,14 +88,14 @@ def normalize(kelime: str, dil: str = "en") -> str:
 
 def ses_dosyalari(ses_klasoru: Path) -> list[Path]:
     tek = ses_klasoru / "anlatim.mp3"
-    parcalar = sorted((p for p in ses_klasoru.glob("*.mp3") if re.fullmatch(r"\d+", p.stem)), key=lambda p: int(p.stem))
+    parcalar = sorted((p for p in ses_klasoru.iterdir() if p.suffix in (".mp3", ".wav") and re.fullmatch(r"\d+", p.stem)), key=lambda p: int(p.stem))
     if tek.exists() and parcalar:
         raise ValueError(f"{ses_klasoru}: hem anlatim.mp3 hem parça dosyaları var; birini kaldır")
     if tek.exists():
         return [tek]
     if parcalar:
         return parcalar
-    raise FileNotFoundError(f"{ses_klasoru}: anlatim.mp3 ya da 01.mp3, 02.mp3… bulunamadı")
+    raise FileNotFoundError(f"{ses_klasoru}: anlatim.mp3 ya da 01.mp3/01.wav, 02… bulunamadı")
 
 
 def _tokenlar(kelimeler, dil="en"):

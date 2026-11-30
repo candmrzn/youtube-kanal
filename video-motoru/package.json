@@ -10,7 +10,8 @@
     "paket": "tsx scripts/paket.ts",
     "shorts": "tsx scripts/shorts.ts",
     "kapak": "tsx scripts/kapak.ts",
-    "kaggle": "tsx scripts/kaggle.ts"
+    "kaggle": "tsx scripts/kaggle.ts",
+    "seslendirme": "tsx scripts/seslendirme.ts"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.547",

@@ -26,7 +26,6 @@ CHAPTERS = ["Akşam Karanlığı Düşünce", "Boozaaa!", "Ekşi mi, Tatlı mı?
 EFEKTLER = [
     ("ruzgar", "Cold winter wind blowing softly through a narrow old stone street at night, steady, no voices, no music.", 20),
     ("adim-kar", "Slow footsteps of two people walking on fresh snow over cobblestones, steady pace, quiet night.", 8),
-    ("nida-usta", "A deep adult male street vendor calling out one long word, 'Boozaaa', at night, echoing between old stone and wooden houses.", 4),
     ("nida-cirak-catlak", "A 14-year-old boy calling out one long word, 'Boozaaa', his voice cracking awkwardly halfway, outdoors at night.", 3),
     ("nida-cirak", "A teenage boy calling out one long word, 'Boozaaa', clear and strong, echoing down a narrow snowy street at night.", 4),
     ("kapi", "An old wooden front door creaking slowly open, quiet street at night.", 3),
@@ -48,7 +47,7 @@ def s(ch, metin, **g):
 s(1, "Bugün boza, marketin rafında bir şişede bekliyor.", prompt="A modern supermarket shelf under cold white light, a row of plastic bottles of thick beige boza, nobody there. Close-up." + M, hareket="pan-sag")
 s(1, "Kimse getirmiyor. Kimse seslenmiyor.", gorsel="S001", kadraj={"x": 0.5, "y": 0.5, "zoom": 1.3}, hareket="zoom-in")
 s(1, "Eskiden boza, kış gecelerinde bir sesle gelirdi.", prompt=f"Wide view of {SOKAK}, completely empty, one lit window, the faint glow of a lantern far down the street." + M, referanslar=["R03"], hareket="zoom-in", atmosfer=["sis"], sesler=[{"ad": "ruzgar", "sure": 16}])
-s(1, "Uzaktan, sokak sokak. Boozaaa!", gorsel="S003", kadraj={"x": 0.5, "y": 0.45, "zoom": 1.35}, hareket="zoom-in", sesler=[{"ad": "nida-usta", "gecikme": 0.8}])
+s(1, "Uzaktan, sokak sokak. Boozaaa!", gorsel="S003", kadraj={"x": 0.5, "y": 0.45, "zoom": 1.35}, hareket="zoom-in", vurgu="Boozaaa!")
 s(1, "Bu kış o sesi taşıyan sensin.", prompt=f"Close-up of {HERO} looking down the dark street, breath steaming, a little nervous." + M, referanslar=["R01", "R03"], atmosfer=["buhar"])
 s(1, "İstanbul. Altmışlar. Bir kış akşamı. On dört yaşındasın.", prompt=f"{HERO} standing at the top of {SOKAK}, small figure, early evening blue light." + M, referanslar=["R01", "R03"], hareket="pan-sol")
 s(1, "Annen sana kırmızı bir bere örmüş. Karanlıkta kaybolma diye.", prompt=f"Close-up of {HERO} pulling the signal red knitted beanie down over his ears, a warm lit doorway behind him." + M, referanslar=["R01"], hareket="zoom-in")
@@ -61,7 +60,7 @@ s(1, "Akşam karanlığı düşünce yola çıkıyorsunuz.", prompt=f"From behin
 
 # 2 — Boozaaa!
 s(2, "İlk sokakta usta duruyor. Derin bir nefes alıyor.", prompt=f"{USTA} stopping at a corner of {SOKAK}, setting down {GUGUM}, chest rising as he breathes in." + M, referanslar=["R02", "R03"], hareket="zoom-in", atmosfer=["buhar"])
-s(2, "Boozaaa!", prompt=f"Close-up of {USTA} calling out with his head tilted back, breath vapour rising into the cold night air, lamplight on his face." + M, referanslar=["R02"], klip_prompt="The man calls out, his chest swelling and a long plume of breath vapour rising into the cold air. Camera completely still. Keep the exact illustration style.", atmosfer=["buhar"], sesler=[{"ad": "nida-usta"}])
+s(2, "Boozaaa!", prompt=f"Close-up of {USTA} calling out with his head tilted back, breath vapour rising into the cold night air, lamplight on his face." + M, referanslar=["R02"], klip_prompt="The man calls out, his chest swelling and a long plume of breath vapour rising into the cold air. Camera completely still. Keep the exact illustration style.", atmosfer=["buhar"], vurgu="Boozaaa!")
 s(2, "Ses duvarlara çarpıp sokağın sonuna kadar gidiyor.", gorsel="S003", kadraj={"x": 0.5, "y": 0.5, "zoom": 1.15}, hareket="pan-yukari")
 s(2, "Sıra sende, diyor usta.", prompt=f"{USTA} looking down at {HERO}, nodding towards the street, lantern between them." + M, referanslar=["R02", "R01"], hareket="zoom-in")
 s(2, "Ağzını açıyorsun. Boo… Sesin ortasında çatallanıyor.", prompt=f"Close-up of {HERO} calling out, eyes squeezed shut, embarrassed, breath vapour in the cold." + M, referanslar=["R01"], atmosfer=["buhar"], sesler=[{"ad": "nida-cirak-catlak"}])
@@ -93,7 +92,7 @@ s(4, "Bir köpek uzaktan havlıyor, sonra vazgeçiyor.", prompt="A stray dog sit
 s(4, "Son sokağın başında usta duruyor. Bu sokak senin, diyor.", prompt=f"{USTA} stopping at the top of a dark snowy street and pointing down it, {HERO} beside him holding the lantern." + M, referanslar=["R02", "R01", "R03"], hareket="zoom-in", atmosfer=["kar"])
 s(4, "Fener elinde. Kar yüzüne değiyor.", prompt=f"Close-up of {HERO} holding the lantern up, snowflakes on his red beanie and cheeks." + M, referanslar=["R01"], atmosfer=["kar"])
 s(4, "Derin bir nefes alıyorsun. Karnından.", gorsel="S041", kadraj={"x": 0.5, "y": 0.45, "zoom": 1.3}, hareket="zoom-in", atmosfer=["kar"])
-s(4, "Boozaaa! Bu sefer ses çatallanmıyor.", prompt=f"{HERO} calling out down the snowy street with his head back, lantern raised, breath vapour rising, snow falling." + M, referanslar=["R01", "R03"], klip_prompt="The boy calls out, breath vapour rising, snow falling steadily around him and the lantern swaying slightly. Camera completely still. Keep the exact illustration style.", atmosfer=["kar"], sesler=[{"ad": "nida-cirak"}])
+s(4, "Boozaaa! Bu sefer ses çatallanmıyor.", prompt=f"{HERO} calling out down the snowy street with his head back, lantern raised, breath vapour rising, snow falling." + M, referanslar=["R01", "R03"], klip_prompt="The boy calls out, breath vapour rising, snow falling steadily around him and the lantern swaying slightly. Camera completely still. Keep the exact illustration style.", atmosfer=["kar"], vurgu="Boozaaa!")
 s(4, "Pencereler birer birer yanıyor.", prompt="A row of old wooden Istanbul houses with bay windows at night in falling snow, windows lighting up one after another." + M, referanslar=["R03"], hareket="pan-sol", atmosfer=["kar"], sesler=[{"ad": "pencere", "gecikme": 1.0, "seviye": 0.25}])
 s(4, "Bir pencerede küçük bir çocuk. Senin sesini taklit ediyor. Boo…", gorsel="S019", kadraj={"x": 0.5, "y": 0.5, "zoom": 1.3}, hareket="zoom-in", sesler=[{"ad": "kikirdama", "gecikme": 1.2}])
 s(4, "Usta bir şey demiyor. Sadece bıyığının altından gülüyor.", prompt=f"Close-up of {USTA} in falling snow, a faint smile under his thick moustache, looking at the boy off-frame." + M, referanslar=["R02"], hareket="zoom-in", atmosfer=["kar"])

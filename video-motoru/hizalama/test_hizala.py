@@ -124,3 +124,8 @@ def test_hizala_turkce():
     z = hizala(sahneler, kelimeler, 10.0, "tr")
     assert z["uyarilar"] == []
     assert z["sahneler"][1]["baslangic"] == pytest.approx(1.0)
+
+
+def test_parcali_wav_da_kabul_edilir(tmp_path):
+    d = _dosyalar(tmp_path, ["02.wav", "01.wav", "_birlesik.wav"])
+    assert ses_dosyalari(d) == [tmp_path / "01.wav", tmp_path / "02.wav"]

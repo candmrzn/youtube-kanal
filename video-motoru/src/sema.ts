@@ -39,6 +39,8 @@ export const sahneSemasi = z.object({
   klip_prompt: z.string().min(1).optional(),
   kart: kartSemasi.optional(),
   sesler: z.array(sahneSesiSemasi).optional(),
+  // anlatımda yüksek duyguyla (bağırış, nida) okunacak bölüm; seslendirmede ayrı parça olur
+  vurgu: z.string().min(1).optional(),
 });
 
 export const bolumSemasi = z
@@ -70,6 +72,8 @@ export const bolumSemasi = z
       });
       if (!chapterNolari.has(s.chapter))
         ctx.addIssue({ code: "custom", path: ["sahneler", i, "chapter"], message: `${s.id}: chapter ${s.chapter} chapters listesinde yok` });
+      if (s.vurgu && !s.anlatim.includes(s.vurgu))
+        ctx.addIssue({ code: "custom", path: ["sahneler", i, "vurgu"], message: `${s.id}: vurgu "${s.vurgu}" anlatımda geçmiyor` });
       if (ids.has(s.id)) ctx.addIssue({ code: "custom", path: ["sahneler", i, "id"], message: `${s.id}: tekrar eden sahne id'si` });
       ids.add(s.id);
       if (s.kart) {

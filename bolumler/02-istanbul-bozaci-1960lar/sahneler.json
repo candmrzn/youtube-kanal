@@ -60,11 +60,6 @@
       "sure": 8
     },
     {
-      "ad": "nida-usta",
-      "prompt": "A deep adult male street vendor calling out one long word, 'Boozaaa', at night, echoing between old stone and wooden houses.",
-      "sure": 4
-    },
-    {
       "ad": "nida-cirak-catlak",
       "prompt": "A 14-year-old boy calling out one long word, 'Boozaaa', his voice cracking awkwardly halfway, outdoors at night.",
       "sure": 3
@@ -150,12 +145,7 @@
         "zoom": 1.35
       },
       "hareket": "zoom-in",
-      "sesler": [
-        {
-          "ad": "nida-usta",
-          "gecikme": 0.8
-        }
-      ]
+      "vurgu": "Boozaaa!"
     },
     {
       "id": "S005",
@@ -308,11 +298,7 @@
       "atmosfer": [
         "buhar"
       ],
-      "sesler": [
-        {
-          "ad": "nida-usta"
-        }
-      ]
+      "vurgu": "Boozaaa!"
     },
     {
       "id": "S016",
@@ -679,11 +665,7 @@
       "atmosfer": [
         "kar"
       ],
-      "sesler": [
-        {
-          "ad": "nida-cirak"
-        }
-      ]
+      "vurgu": "Boozaaa!"
     },
     {
       "id": "S044",

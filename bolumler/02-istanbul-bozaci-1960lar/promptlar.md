@@ -368,12 +368,6 @@ Dosya: `ses/efekt/adim-kar.mp3` · süre: 8 sn
 Slow footsteps of two people walking on fresh snow over cobblestones, steady pace, quiet night.
 ```
 
-### nida-usta
-Dosya: `ses/efekt/nida-usta.mp3` · süre: 4 sn
-```
-A deep adult male street vendor calling out one long word, 'Boozaaa', at night, echoing between old stone and wooden houses.
-```
-
 ### nida-cirak-catlak
 Dosya: `ses/efekt/nida-cirak-catlak.mp3` · süre: 3 sn
 ```
