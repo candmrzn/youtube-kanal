@@ -17,7 +17,7 @@ baglantiKur(kaynak, `${PUBLIC}/marka`);
 
 const bul = (ad: string) => ["png", "jpg", "jpeg", "webp"].map((u) => `${ad}.${u}`).find((f) => existsSync(`${kaynak}/${f}`));
 
-const isler: { comp: string; ad: string; src?: string }[] = [{ comp: "KanalProfil", ad: "profil-amblem" }];
+const isler: { comp: string; ad: string; src?: string; stil?: string }[] = [{ comp: "KanalProfil", ad: "profil-amblem" }];
 for (const ad of ["profil-kapi", "profil-cirak"]) {
   const f = bul(ad);
   if (f) isler.push({ comp: "KanalProfil", ad, src: `marka/${f}` });
@@ -25,11 +25,14 @@ for (const ad of ["profil-kapi", "profil-cirak"]) {
 }
 const b = bul("banner");
 if (!b) console.warn("UYARI: kanal/marka/banner.png yok — kapak düz zeminle üretiliyor");
-isler.push({ comp: "KanalBanner", ad: "banner", src: b ? `marka/${b}` : undefined });
+// --banner=duvar|tabela|sade|not : yalnız o stil; yoksa hepsi karşılaştırma için banner-<stil>.png
+const istenen = process.argv.find((a) => a.startsWith("--banner="))?.split("=")[1];
+for (const stil of istenen ? [istenen] : ["not", "duvar", "tabela", "sade"])
+  isler.push({ comp: "KanalBanner", ad: istenen ? "banner" : `banner-${stil}`, src: b ? `marka/${b}` : undefined, stil });
 
 for (const is of isler) {
   const props = `${MOTOR}/.props/marka-${is.ad}.json`;
-  writeFileSync(props, JSON.stringify(is.src ? { src: is.src } : {}));
+  writeFileSync(props, JSON.stringify({ ...(is.src ? { src: is.src } : {}), ...(is.stil ? { stil: is.stil } : {}) }));
   const r = spawnSync("nice", ["-n", "19", "npx", "remotion", "still", "src/index.ts", is.comp, `${cikti}/${is.ad}.png`, `--props=${props}`], { cwd: MOTOR, stdio: "inherit" });
   if (r.status !== 0) process.exit(r.status ?? 1);
 }
