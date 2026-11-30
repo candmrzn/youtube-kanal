@@ -5,7 +5,6 @@ import { Short, shortMetadata, type ShortProps } from "./Short";
 import { Kapak, type KapakProps } from "./Kapak";
 import type { BolumProps } from "./bolumTipleri";
 import type { Kart as KartTipi } from "./sema";
-import { KanalBanner, KanalProfil, type BannerProps, type ProfilProps } from "./marka/Marka";
 import { SahneGorseli, type SahneGorseliProps } from "./bilesenler/SahneGorseli";
 
 const onizlemeProps: SahneGorseliProps = {
@@ -22,7 +21,5 @@ export const Root: React.FC = () => (
     <Composition id="Bolum" component={Bolum} durationInFrames={30} fps={30} width={1920} height={1080} defaultProps={{ fps: 30, toplamKare: 30, sahneler: [], chapterBaslari: [] } as BolumProps} calculateMetadata={bolumMetadata} />
     <Composition id="Short" component={Short} durationInFrames={30} fps={30} width={1080} height={1920} defaultProps={{ fps: 30, sureKare: 30, sahneler: [], sesBaslangicKare: 0, etiket: "Your first round" } as ShortProps} calculateMetadata={shortMetadata} />
     <Composition id="Kapak" component={Kapak} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{ metin: "THE ROUND IS YOURS", vurgu: "YOURS", damga: "1962 · LONDON" } as KapakProps} />
-    <Composition id="KanalProfil" component={KanalProfil} durationInFrames={1} fps={30} width={800} height={800} defaultProps={{} as ProfilProps} />
-    <Composition id="KanalBanner" component={KanalBanner} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{} as BannerProps} />
   </>
 );
