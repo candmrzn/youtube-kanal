@@ -130,6 +130,33 @@ DUYGU = {
     "S048": "[warm, conversational]",
 }
 
+# Gemini 3.8 TTS satır içi olaylar: açılı parantez, yalnız belgelenmiş olanlar
+# (<short pause>, <sigh>, <laugh>, <gasp>, <cough>; ai.google.dev speech-generation). Duygu Style talimatında.
+GEMINI = {
+    "S004": ("Boozaaa!", "<short pause> Boozaaa!"),
+    "S014": ("Derin bir nefes alıyor.", "Derin bir nefes alıyor. <short pause>"),
+    "S018": ("Boo…", "Boo… <short pause>"),
+    "S026": ("Fazla koyuyorsun.", "Fazla koyuyorsun. <laugh>"),
+    "S032": ("Hâlâ açık.", "<short pause> Hâlâ açık."),
+    "S035": ("boza değil.", "boza değil. <laugh>"),
+    "S038": ("Ayakların", "<sigh> Ayakların"),
+    "S042": ("Karnından.", "<short pause> Karnından."),
+    "S043": ("Bu sefer", "<short pause> Bu sefer"),
+    "S046": ("gülüyor.", "gülüyor. <short pause>"),
+    "S047": ("Bugün boza", "<sigh> Bugün boza"),
+}
+
+
+def _uygula(metin: str, d) -> str:
+    for eski, yeni in d if isinstance(d, list) else [d]:
+        assert eski in metin, f"'{eski}' metinde yok"
+        metin = metin.replace(eski, yeni, 1)
+    return metin
+
+
+def gemini_etiketli(x: dict) -> str:
+    return _uygula(x["anlatim"], GEMINI[x["id"]]) if x["id"] in GEMINI else x["anlatim"]
+
 
 def etiketli(x: dict) -> str:
     d, metin = DUYGU.get(x["id"]), x["anlatim"]
@@ -188,10 +215,12 @@ def uret(klasor: Path) -> None:
              "like a street vendor (the first one sounds far away). On the first 'Boo…' let the voice crack, embarrassed; the last 'Boo…' is a "
              "small child's imitation. Say 'Fazla koyuyorsun' and 'Hikâye bedava, boza değil' with a light smile. The ending soft and nostalgic, "
              "the final question warm and conversational.")
-    gtam = "\n\n".join(bloklar)  # boş satır = sahne arası duraklama; köşeli etiket yok (Gemini onları okur)
+    gblok = [" ".join(gemini_etiketli(x) for x in S if x["chapter"] == ch) for ch in range(1, len(CHAPTERS) + 1)]
+    gtam = "\n\n<short pause> <short pause>\n\n".join(gblok)  # chapter arası daha uzun duraklama; köşeli etiket yok (Gemini onları okur)
     satir += ["## Gemini TTS (Google AI Studio) — etiketsiz metin", "",
               "Gemini köşeli parantezli ElevenLabs etiketlerini (`[quietly]` gibi) **yüksek sesle okur**. Duygu bu yüzden metinde değil, "
-              "**Style** kutusundaki talimatta. Metinde yalnız Gemini'nin kendi `<...>` etiketleri kullanılabilir (kutuya `<` yazınca liste çıkar).", "",
+              "**Style** kutusundaki talimatta. Metinde yalnız Gemini'nin kendi `<...>` olay etiketleri var: `<short pause>`, `<sigh>`, `<laugh>` "
+              "(belgelenmiş olanlar; kutuya `<` yazınca tam liste çıkar). Bir etiket yüksek sesle okunursa onu silip yeniden üret.", "",
               "**Style kutusuna:**", "", "```", gstil, "```", "", "**Metin kutusuna:**", "", "```", gtam, "```", ""]
     # sahne sınırlarından, chapter'ı aşmadan ≤ PARCA_SINIRI karakterlik parçalar
     parcalar = []

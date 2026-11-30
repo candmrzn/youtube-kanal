@@ -106,7 +106,7 @@ Rıza Bey'in kapısı her akşam aynı saatte açılıyor. [softly] Yaşlı adam
 
 ## Gemini TTS (Google AI Studio) — etiketsiz metin
 
-Gemini köşeli parantezli ElevenLabs etiketlerini (`[quietly]` gibi) **yüksek sesle okur**. Duygu bu yüzden metinde değil, **Style** kutusundaki talimatta. Metinde yalnız Gemini'nin kendi `<...>` etiketleri kullanılabilir (kutuya `<` yazınca liste çıkar).
+Gemini köşeli parantezli ElevenLabs etiketlerini (`[quietly]` gibi) **yüksek sesle okur**. Duygu bu yüzden metinde değil, **Style** kutusundaki talimatta. Metinde yalnız Gemini'nin kendi `<...>` olay etiketleri var: `<short pause>`, `<sigh>`, `<laugh>` (belgelenmiş olanlar; kutuya `<` yazınca tam liste çıkar). Bir etiket yüksek sesle okunursa onu silip yeniden üret.
 
 **Style kutusuna:**
 
@@ -117,13 +117,19 @@ Warm, close-mic documentary narrator telling a story in natural Istanbul Turkish
 **Metin kutusuna:**
 
 ```
-Bugün boza, marketin rafında bir şişede bekliyor. Kimse getirmiyor. Kimse seslenmiyor. Eskiden boza, kış gecelerinde bir sesle gelirdi. Uzaktan, sokak sokak. Boozaaa! Bu kış o sesi taşıyan sensin. İstanbul. Altmışlar. Bir kış akşamı. On dört yaşındasın. Annen sana kırmızı bir bere örmüş. Karanlıkta kaybolma diye. Kâzım Usta'nın kapısının önündesin. Usta iki güğümü ağzına kadar dolduruyor. Beline bardaklığı bağlıyor. Cebine tarçın kutusunu koyuyor. Sonra feneri yakıp sana uzatıyor. Fener senden. İki güğüm, belde bardaklık, tarçın kutusu ve fener. Bozacının bütün yükü bu. Akşam karanlığı düşünce yola çıkıyorsunuz.
+Bugün boza, marketin rafında bir şişede bekliyor. Kimse getirmiyor. Kimse seslenmiyor. Eskiden boza, kış gecelerinde bir sesle gelirdi. Uzaktan, sokak sokak. <short pause> Boozaaa! Bu kış o sesi taşıyan sensin. İstanbul. Altmışlar. Bir kış akşamı. On dört yaşındasın. Annen sana kırmızı bir bere örmüş. Karanlıkta kaybolma diye. Kâzım Usta'nın kapısının önündesin. Usta iki güğümü ağzına kadar dolduruyor. Beline bardaklığı bağlıyor. Cebine tarçın kutusunu koyuyor. Sonra feneri yakıp sana uzatıyor. Fener senden. İki güğüm, belde bardaklık, tarçın kutusu ve fener. Bozacının bütün yükü bu. Akşam karanlığı düşünce yola çıkıyorsunuz.
 
-İlk sokakta usta duruyor. Derin bir nefes alıyor. Boozaaa! Ses duvarlara çarpıp sokağın sonuna kadar gidiyor. Sıra sende, diyor usta. Ağzını açıyorsun. Boo… Sesin ortasında çatallanıyor. Bir pencereden kıkırdama geliyor. Karnından bağır, diyor usta. Boğazından değil. Bir daha deniyorsun. Bu sefer ses biraz daha uzağa gidiyor. Bir kapı aralanıyor. Bir kadın başını uzatıyor. İki bardak, diyor. Usta güğümü eğiyor. Koyu, kalın boza bardağa yavaşça akıyor. Tarçın serpme işi senin. Fazla koyuyorsun. Kadın gülümsüyor. Bol olsun, diyor. Usta bir avuç leblebi ekliyor. Bozanın yanında leblebi olmazsa olmaz.
+<short pause> <short pause>
 
-Rıza Bey'in kapısı her akşam aynı saatte açılıyor. Yaşlı adam bardağını iki eliyle tutuyor. Ekşi mi, tatlı mı, bilemiyorsun. İkisi birden, diyor Rıza Bey. Boza öyledir. Vefa'daki bozacı dükkânı bin sekiz yüz yetmiş altıda açılmış. Hâlâ açık. Atatürk'ün içtiği bardak orada. Camın arkasında duruyor. Rıza Bey anlatmayı sever. Evliya Çelebi'nin zamanında İstanbul'da üç yüz boza dükkânı varmış. Usta seni dürtüyor. Hikâye bedava, boza değil. Bardağı geri alıyorsun. Dibinde bir leblebi kalmış.
+İlk sokakta usta duruyor. Derin bir nefes alıyor. <short pause> Boozaaa! Ses duvarlara çarpıp sokağın sonuna kadar gidiyor. Sıra sende, diyor usta. Ağzını açıyorsun. Boo… <short pause> Sesin ortasında çatallanıyor. Bir pencereden kıkırdama geliyor. Karnından bağır, diyor usta. Boğazından değil. Bir daha deniyorsun. Bu sefer ses biraz daha uzağa gidiyor. Bir kapı aralanıyor. Bir kadın başını uzatıyor. İki bardak, diyor. Usta güğümü eğiyor. Koyu, kalın boza bardağa yavaşça akıyor. Tarçın serpme işi senin. Fazla koyuyorsun. <laugh> Kadın gülümsüyor. Bol olsun, diyor. Usta bir avuç leblebi ekliyor. Bozanın yanında leblebi olmazsa olmaz.
 
-Gece ilerledikçe kar başlıyor. Güğümler hafifliyor. Ayakların ağırlaşıyor. Bir köpek uzaktan havlıyor, sonra vazgeçiyor. Son sokağın başında usta duruyor. Bu sokak senin, diyor. Fener elinde. Kar yüzüne değiyor. Derin bir nefes alıyorsun. Karnından. Boozaaa! Bu sefer ses çatallanmıyor. Pencereler birer birer yanıyor. Bir pencerede küçük bir çocuk. Senin sesini taklit ediyor. Boo… Usta bir şey demiyor. Sadece bıyığının altından gülüyor. Bugün boza bir şişede bekliyor. O kış bir sesle gelirdi. Senin sesinle. Sen olsan bu sokakları kaç gece yürürdün? Yorumlarda yaz. Başka bir unutulmuş mesleği yaşamak istersen, abone ol.
+<short pause> <short pause>
+
+Rıza Bey'in kapısı her akşam aynı saatte açılıyor. Yaşlı adam bardağını iki eliyle tutuyor. Ekşi mi, tatlı mı, bilemiyorsun. İkisi birden, diyor Rıza Bey. Boza öyledir. Vefa'daki bozacı dükkânı bin sekiz yüz yetmiş altıda açılmış. <short pause> Hâlâ açık. Atatürk'ün içtiği bardak orada. Camın arkasında duruyor. Rıza Bey anlatmayı sever. Evliya Çelebi'nin zamanında İstanbul'da üç yüz boza dükkânı varmış. Usta seni dürtüyor. Hikâye bedava, boza değil. <laugh> Bardağı geri alıyorsun. Dibinde bir leblebi kalmış.
+
+<short pause> <short pause>
+
+Gece ilerledikçe kar başlıyor. Güğümler hafifliyor. <sigh> Ayakların ağırlaşıyor. Bir köpek uzaktan havlıyor, sonra vazgeçiyor. Son sokağın başında usta duruyor. Bu sokak senin, diyor. Fener elinde. Kar yüzüne değiyor. Derin bir nefes alıyorsun. <short pause> Karnından. Boozaaa! <short pause> Bu sefer ses çatallanmıyor. Pencereler birer birer yanıyor. Bir pencerede küçük bir çocuk. Senin sesini taklit ediyor. Boo… Usta bir şey demiyor. Sadece bıyığının altından gülüyor. <short pause> <sigh> Bugün boza bir şişede bekliyor. O kış bir sesle gelirdi. Senin sesinle. Sen olsan bu sokakları kaç gece yürürdün? Yorumlarda yaz. Başka bir unutulmuş mesleği yaşamak istersen, abone ol.
 ```
 
 ## 300 karakterlik parçalar
