@@ -12,7 +12,8 @@
     "kapak": "tsx scripts/kapak.ts",
     "kaggle": "tsx scripts/kaggle.ts",
     "seslendirme": "tsx scripts/seslendirme.ts",
-    "bulut": "tsx scripts/bulut.ts"
+    "bulut": "tsx scripts/bulut.ts",
+    "marka": "tsx scripts/marka.ts"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.547",
