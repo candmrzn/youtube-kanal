@@ -2,7 +2,7 @@ import { interpolate, useCurrentFrame } from "remotion";
 import type { KartVerisi } from "./semalar";
 import { Zemin } from "./ortak";
 import { tema } from "../tema";
-import { DAKTILO_FONT } from "../fontlar";
+import { EL_YAZISI_FONT } from "../fontlar";
 
 export const Rota: React.FC<{ veri: KartVerisi<"rota"> }> = ({ veri }) => {
   const f = useCurrentFrame();
@@ -26,7 +26,7 @@ export const Rota: React.FC<{ veri: KartVerisi<"rota"> }> = ({ veri }) => {
           return (
             <div key={d} style={{ position: "absolute", left: x - 22, top: y - 22, opacity: p }}>
               <div style={{ width: 44, height: 44, borderRadius: 22, background: son ? tema.kirmizi : tema.arduvaz, transform: `scale(${1.3 - 0.3 * p})` }} />
-              <div style={{ position: "absolute", top: i % 2 ? 60 : -70, left: 22, transform: "translateX(-50%)", whiteSpace: "nowrap", fontFamily: DAKTILO_FONT, fontSize: 34, fontWeight: 700 }}>{d}</div>
+              <div style={{ position: "absolute", top: i % 2 ? 60 : -70, left: 22, transform: "translateX(-50%)", whiteSpace: "nowrap", fontFamily: EL_YAZISI_FONT, fontSize: 44, fontWeight: 700 }}>{d}</div>
             </div>
           );
         })}

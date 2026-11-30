@@ -368,18 +368,6 @@ Dosya: `ses/efekt/adim-kar.mp3` · süre: 8 sn
 Slow footsteps of two people walking on fresh snow over cobblestones, steady pace, quiet night.
 ```
 
-### nida-cirak-catlak
-Dosya: `ses/efekt/nida-cirak-catlak.mp3` · süre: 3 sn
-```
-A 14-year-old boy calling out one long word, 'Boozaaa', his voice cracking awkwardly halfway, outdoors at night.
-```
-
-### nida-cirak
-Dosya: `ses/efekt/nida-cirak.mp3` · süre: 4 sn
-```
-A teenage boy calling out one long word, 'Boozaaa', clear and strong, echoing down a narrow snowy street at night.
-```
-
 ### kapi
 Dosya: `ses/efekt/kapi.mp3` · süre: 3 sn
 ```

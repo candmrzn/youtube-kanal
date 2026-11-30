@@ -3,7 +3,7 @@ import type { VarlikTuru } from "./varliklar";
 
 export const FPS = 30;
 export const MUZIK_SEVIYESI = 0.1; // ≈ −20 dB
-export const EFEKT_SEVIYESI = 0.35; // anlatımın altında
+export const EFEKT_SEVIYESI = 0.2; // anlatımın belirgin altında (0.35 fazla geldi)
 export const EFEKT_SOLMA_KARE = 9;
 export const GECIS_KARE = 10; // farklı görseller arasında çapraz geçiş
 

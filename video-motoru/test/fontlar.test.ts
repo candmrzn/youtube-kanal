@@ -9,7 +9,8 @@ describe("FONT_DOSYALARI", () => {
   it("her aile/ağırlık için latin-ext (Türkçe glifli) dosya tanımlı ve diskte var", () => {
     const gruplar = new Map<string, string[]>();
     for (const d of FONT_DOSYALARI) gruplar.set(`${d.aile}-${d.agirlik}`, [...(gruplar.get(`${d.aile}-${d.agirlik}`) ?? []), d.dosya]);
-    expect(gruplar.size).toBe(3);
+    expect(gruplar.size).toBe(5);
+    expect([...gruplar.keys()]).toEqual(expect.arrayContaining(["Caveat-400", "Caveat-700"]));
     for (const dosyalar of gruplar.values()) expect(dosyalar.some((f) => f.includes("latin-ext"))).toBe(true);
     for (const d of FONT_DOSYALARI) expect(existsSync(`${PUBLIC}/${d.dosya}`), d.dosya).toBe(true);
   });

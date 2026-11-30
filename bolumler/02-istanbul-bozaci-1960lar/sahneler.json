@@ -60,16 +60,6 @@
       "sure": 8
     },
     {
-      "ad": "nida-cirak-catlak",
-      "prompt": "A 14-year-old boy calling out one long word, 'Boozaaa', his voice cracking awkwardly halfway, outdoors at night.",
-      "sure": 3
-    },
-    {
-      "ad": "nida-cirak",
-      "prompt": "A teenage boy calling out one long word, 'Boozaaa', clear and strong, echoing down a narrow snowy street at night.",
-      "sure": 4
-    },
-    {
       "ad": "kapi",
       "prompt": "An old wooden front door creaking slowly open, quiet street at night.",
       "sure": 3
@@ -268,7 +258,7 @@
         {
           "ad": "ruzgar",
           "sure": 10,
-          "seviye": 0.25
+          "seviye": 0.15
         }
       ]
     },
@@ -333,11 +323,6 @@
       ],
       "atmosfer": [
         "buhar"
-      ],
-      "sesler": [
-        {
-          "ad": "nida-cirak-catlak"
-        }
       ]
     },
     {
@@ -379,13 +364,7 @@
         "y": 0.5,
         "zoom": 1.25
       },
-      "hareket": "zoom-out",
-      "sesler": [
-        {
-          "ad": "nida-cirak",
-          "seviye": 0.25
-        }
-      ]
+      "hareket": "zoom-out"
     },
     {
       "id": "S022",
@@ -465,7 +444,7 @@
       "sesler": [
         {
           "ad": "kapi",
-          "seviye": 0.25
+          "seviye": 0.15
         }
       ]
     },
@@ -606,7 +585,7 @@
       "sesler": [
         {
           "ad": "uzak-kopek",
-          "seviye": 0.2
+          "seviye": 0.12
         }
       ]
     },
@@ -683,7 +662,7 @@
         {
           "ad": "pencere",
           "gecikme": 1.0,
-          "seviye": 0.25
+          "seviye": 0.15
         }
       ]
     },
@@ -697,13 +676,7 @@
         "y": 0.5,
         "zoom": 1.3
       },
-      "hareket": "zoom-in",
-      "sesler": [
-        {
-          "ad": "kikirdama",
-          "gecikme": 1.2
-        }
-      ]
+      "hareket": "zoom-in"
     },
     {
       "id": "S046",

@@ -3,6 +3,7 @@ import { staticFile } from "remotion";
 
 export const BASLIK_FONT = "Zilla Slab";
 export const DAKTILO_FONT = "Courier Prime";
+export const EL_YAZISI_FONT = "Caveat"; // bilgi kartları: el yazısı not
 
 // fontsource alt küme aralıkları: latin (ı dahil) + latin-ext (ğ ş İ)
 const LATIN = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD";
@@ -19,6 +20,8 @@ export const FONT_DOSYALARI: FontDosyasi[] = [
   ...ikili(BASLIK_FONT, "700", "ZillaSlab-Bold"),
   ...ikili(DAKTILO_FONT, "400", "CourierPrime-Regular"),
   ...ikili(DAKTILO_FONT, "700", "CourierPrime-Bold"),
+  ...ikili(EL_YAZISI_FONT, "400", "Caveat-Regular"),
+  ...ikili(EL_YAZISI_FONT, "700", "Caveat-Bold"),
 ];
 
 let yuklendi = false;

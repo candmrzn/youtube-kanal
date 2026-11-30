@@ -129,3 +129,23 @@ def test_hizala_turkce():
 def test_parcali_wav_da_kabul_edilir(tmp_path):
     d = _dosyalar(tmp_path, ["02.wav", "01.wav", "_birlesik.wav"])
     assert ses_dosyalari(d) == [tmp_path / "01.wav", tmp_path / "02.wav"]
+
+
+def test_ses_basi_sessizlikten_sonraki_ilk_sesi_bulur():
+    import numpy as np
+    from hizala import ses_basi
+    sr = 16000
+    ses = np.zeros(3 * sr, np.float32)
+    ses[int(0.2 * sr):int(0.8 * sr)] = 0.02  # önceki cümlenin kuyruğu (sessizliğe sayılmaz, aralık dışında)
+    t = np.arange(int(0.5 * sr)) / sr
+    ses[int(1.5 * sr):int(2.0 * sr)] = 0.5 * np.sin(2 * np.pi * 300 * t)
+    assert ses_basi(ses, sr, 1.0, 3.0) == pytest.approx(1.5, abs=0.03)
+    assert ses_basi(np.zeros(sr, np.float32), sr, 0.0, 1.0) is None
+
+
+def test_eslesmeyen_sahne_ses_basindan_baslar():
+    sahneler = [("S001", "Derin bir nefes alıyor."), ("S002", "Boozaaa!"), ("S003", "Ses sokağa yayılıyor.")]
+    k = _kelimeler("Derin bir nefes alıyor.") + _kelimeler("Ses sokağa yayılıyor.", bas=4.0)
+    z = hizala(sahneler, k, 6.0, "tr", ses_basi_bul=lambda a, b: 2.6)
+    assert z["sahneler"][1]["baslangic"] == pytest.approx(2.6)
+    assert z["sahneler"][2]["baslangic"] == pytest.approx(4.0)

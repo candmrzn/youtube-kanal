@@ -122,7 +122,28 @@ def _lis(degerler: list[tuple[int, float]]) -> set[int]:
     return sonuc
 
 
-def hizala(sahneler: list[tuple[str, str]], kelimeler: list[tuple[str, float, float]], sure: float, dil: str = "en") -> dict:
+def ses_basi(ses, sr: int, bas: float, bit: float, esik_db: float = -30.0, pencere: float = 0.02) -> float | None:
+    """[bas, bit) aralığında sesin (tepe düzeyine göre esik_db üstü) ilk başladığı an; yoksa None."""
+    import numpy as np
+
+    n = max(1, int(pencere * sr))
+    k = len(ses) // n
+    if k == 0:
+        return None
+    rms = np.sqrt(np.mean(ses[: k * n].reshape(k, n).astype(np.float64) ** 2, axis=1))
+    tepe = rms.max()
+    if tepe <= 0:
+        return None
+    esik = tepe * 10 ** (esik_db / 20)
+    i0, i1 = int(bas * sr) // n, min(k, int(np.ceil(bit * sr / n)))
+    for i in range(i0, i1):
+        if rms[i] > esik:
+            return round(i * n / sr, 3)
+    return None
+
+
+def hizala(sahneler: list[tuple[str, str]], kelimeler: list[tuple[str, float, float]], sure: float, dil: str = "en", ses_basi_bul=None) -> dict:
+    """ses_basi_bul(a, b): eşleşmeyen sahne için [a, b) aralığında sesin başladığı an (ör. nidadan önceki nefes/sessizlik atlanır)."""
     s_tok: list[tuple[str, int]] = []
     sayilar = []
     for i, (_, metin) in enumerate(sahneler):
@@ -166,6 +187,10 @@ def hizala(sahneler: list[tuple[str, str]], kelimeler: list[tuple[str, float, fl
         if onceki in guvenilir and baslangic[onceki] < son_bitis.get(onceki, -1) < q:
             # önceki sahnenin son okunan kelimesinden sonra, yalnız eksik sahneler arasında paylaştır
             p, toplam, birikim = son_bitis[onceki], sum(sayilar[i:j]), 0
+            if ses_basi_bul:  # Whisper'ın yazamadığı nida gibi sahneler sessizlikten sonra gerçek sesle başlasın
+                t = ses_basi_bul(p, q)
+                if t is not None and p <= t < q:
+                    p = t
         else:
             p = baslangic[onceki]
             toplam, birikim = sum(sayilar[onceki:j]), sayilar[onceki]
@@ -213,17 +238,21 @@ def sesleri_birlestir(dosyalar: list[Path], hedef: Path) -> float:
         return w.getnframes() / w.getframerate()
 
 
-def transkript(wav: Path, dil: str = "en") -> list[tuple[str, float, float]]:
-    from faster_whisper import WhisperModel
-
+def _ses_oku(wav: Path):
+    """Sesi ffmpeg ile 16 kHz mono float olarak okur (PyAV sürüm uyumsuzluklarından kaçınmak için)."""
     import numpy as np
 
-    # PyAV sürüm uyumsuzluklarından kaçınmak için sesi ffmpeg ile 16 kHz mono float olarak oku
     ham = subprocess.run(
         [_ffmpeg(), "-loglevel", "error", "-i", str(wav), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
         check=True, capture_output=True,
     ).stdout
-    ses = np.frombuffer(ham, dtype=np.float32)
+    return np.frombuffer(ham, dtype=np.float32)
+
+
+def transkript(wav: Path, dil: str = "en") -> list[tuple[str, float, float]]:
+    from faster_whisper import WhisperModel
+
+    ses = _ses_oku(wav)
     model = WhisperModel("small.en" if dil == "en" else "small", device="cpu", compute_type="int8")
     parcalar, _ = model.transcribe(ses, word_timestamps=True, language=dil)
     return [(w.word.strip(), w.start, w.end) for p in parcalar for w in (p.words or [])]
@@ -262,7 +291,8 @@ def main(klasor: Path) -> None:
     sure = sesleri_birlestir(ses_dosyalari(klasor / "ses"), wav)
     print(f"Ses birleştirildi: {sure:.1f} sn. Whisper ({bolum.get('dil', 'en')}) çalışıyor…", flush=True)
     dil = bolum.get("dil", "en")
-    z = hizala(sahneler, transkript(wav, dil), sure, dil)
+    ses16 = _ses_oku(wav)
+    z = hizala(sahneler, transkript(wav, dil), sure, dil, ses_basi_bul=lambda a, b: ses_basi(ses16, 16000, a, b))
     (klasor / "zamanlama.json").write_text(json.dumps(z, ensure_ascii=False, indent=2), encoding="utf-8")
     (klasor / "altyazi.srt").write_text(srt(sahneler, z), encoding="utf-8")
     print(f"{len(z['sahneler'])} sahne zamanlandı, {len(z['uyarilar'])} uyarı.")
