@@ -49,8 +49,7 @@ if (bolum.muzik && existsSync(`${PROJE}/kanal/muzik/${bolum.muzik}`)) {
   mkdirSync(join(sahne, "_muzik"), { recursive: true });
   copyFileSync(`${PROJE}/kanal/muzik/${bolum.muzik}`, join(sahne, "_muzik", bolum.muzik));
 }
-const zip = join(tmpdir(), `medya-${bolum.bolum}.zip`);
-rmSync(zip, { force: true });
+const zip = join(mkdtempSync(join(tmpdir(), "zip-")), "medya.zip"); // asset adı iş akışında "medya.zip" aranır
 calis("zip", ["-q", "-r", zip, "."], { cwd: sahne });
 rmSync(sahne, { recursive: true, force: true });
 console.log(`Medya: ${dosyalar.length} dosya → ${zip}`);
@@ -58,8 +57,8 @@ console.log(`Medya: ${dosyalar.length} dosya → ${zip}`);
 // 3) Release'e yükle (gerekirse oluştur)
 if (ghSessiz("release", "view", etiket).status !== 0)
   gh("release", "create", etiket, "--prerelease", "--title", `Medya: ${bolum.bolum}`, "--notes", "Render için geçici medya; render bitince silinir.");
-gh("release", "upload", etiket, `${zip}#medya.zip`, "--clobber");
-rmSync(zip, { force: true });
+gh("release", "upload", etiket, zip, "--clobber");
+rmSync(dirname(zip), { recursive: true, force: true });
 console.log(`Yüklendi: Release ${etiket}`);
 
 // 4) iş akışını başlat ve kimliğini bul

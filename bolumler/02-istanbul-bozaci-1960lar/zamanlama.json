@@ -1,0 +1,248 @@
+{
+  "sure": 150.913,
+  "sahneler": [
+    {
+      "id": "S001",
+      "baslangic": 0.0,
+      "bitis": 2.84
+    },
+    {
+      "id": "S002",
+      "baslangic": 2.84,
+      "bitis": 5.0
+    },
+    {
+      "id": "S003",
+      "baslangic": 5.0,
+      "bitis": 7.68
+    },
+    {
+      "id": "S004",
+      "baslangic": 7.68,
+      "bitis": 12.12
+    },
+    {
+      "id": "S005",
+      "baslangic": 12.12,
+      "bitis": 14.48
+    },
+    {
+      "id": "S006",
+      "baslangic": 14.48,
+      "bitis": 17.84
+    },
+    {
+      "id": "S007",
+      "baslangic": 17.84,
+      "bitis": 20.9
+    },
+    {
+      "id": "S008",
+      "baslangic": 20.9,
+      "bitis": 22.76
+    },
+    {
+      "id": "S009",
+      "baslangic": 22.76,
+      "bitis": 25.55
+    },
+    {
+      "id": "S010",
+      "baslangic": 25.55,
+      "bitis": 29.1
+    },
+    {
+      "id": "S011",
+      "baslangic": 29.1,
+      "bitis": 32.02
+    },
+    {
+      "id": "S012",
+      "baslangic": 32.02,
+      "bitis": 36.74
+    },
+    {
+      "id": "S013",
+      "baslangic": 36.74,
+      "bitis": 39.86
+    },
+    {
+      "id": "S014",
+      "baslangic": 39.86,
+      "bitis": 42.94
+    },
+    {
+      "id": "S015",
+      "baslangic": 42.94,
+      "bitis": 46.18
+    },
+    {
+      "id": "S016",
+      "baslangic": 46.18,
+      "bitis": 49.36
+    },
+    {
+      "id": "S017",
+      "baslangic": 49.36,
+      "bitis": 51.2
+    },
+    {
+      "id": "S018",
+      "baslangic": 51.2,
+      "bitis": 54.2
+    },
+    {
+      "id": "S019",
+      "baslangic": 54.2,
+      "bitis": 55.92
+    },
+    {
+      "id": "S020",
+      "baslangic": 55.92,
+      "bitis": 58.08
+    },
+    {
+      "id": "S021",
+      "baslangic": 58.08,
+      "bitis": 61.06
+    },
+    {
+      "id": "S022",
+      "baslangic": 61.06,
+      "bitis": 62.74
+    },
+    {
+      "id": "S023",
+      "baslangic": 62.74,
+      "bitis": 65.24
+    },
+    {
+      "id": "S024",
+      "baslangic": 65.24,
+      "bitis": 68.66
+    },
+    {
+      "id": "S025",
+      "baslangic": 68.66,
+      "bitis": 69.6
+    },
+    {
+      "id": "S026",
+      "baslangic": 69.6,
+      "bitis": 72.68
+    },
+    {
+      "id": "S027",
+      "baslangic": 72.68,
+      "bitis": 77.56
+    },
+    {
+      "id": "S028",
+      "baslangic": 77.56,
+      "bitis": 80.38
+    },
+    {
+      "id": "S029",
+      "baslangic": 80.38,
+      "bitis": 82.6
+    },
+    {
+      "id": "S030",
+      "baslangic": 82.6,
+      "bitis": 84.54
+    },
+    {
+      "id": "S031",
+      "baslangic": 84.54,
+      "bitis": 87.15
+    },
+    {
+      "id": "S032",
+      "baslangic": 87.15,
+      "bitis": 90.89
+    },
+    {
+      "id": "S033",
+      "baslangic": 90.89,
+      "bitis": 94.06
+    },
+    {
+      "id": "S034",
+      "baslangic": 94.06,
+      "bitis": 99.68
+    },
+    {
+      "id": "S035",
+      "baslangic": 99.68,
+      "bitis": 102.92
+    },
+    {
+      "id": "S036",
+      "baslangic": 102.92,
+      "bitis": 106.52
+    },
+    {
+      "id": "S037",
+      "baslangic": 106.52,
+      "bitis": 108.75
+    },
+    {
+      "id": "S038",
+      "baslangic": 108.75,
+      "bitis": 111.38
+    },
+    {
+      "id": "S039",
+      "baslangic": 111.38,
+      "bitis": 114.02
+    },
+    {
+      "id": "S040",
+      "baslangic": 114.02,
+      "bitis": 117.38
+    },
+    {
+      "id": "S041",
+      "baslangic": 117.38,
+      "bitis": 119.24
+    },
+    {
+      "id": "S042",
+      "baslangic": 119.24,
+      "bitis": 123.91
+    },
+    {
+      "id": "S043",
+      "baslangic": 123.91,
+      "bitis": 126.18
+    },
+    {
+      "id": "S044",
+      "baslangic": 126.18,
+      "bitis": 127.86
+    },
+    {
+      "id": "S045",
+      "baslangic": 127.86,
+      "bitis": 131.12
+    },
+    {
+      "id": "S046",
+      "baslangic": 131.12,
+      "bitis": 134.02
+    },
+    {
+      "id": "S047",
+      "baslangic": 134.02,
+      "bitis": 142.6
+    },
+    {
+      "id": "S048",
+      "baslangic": 142.6,
+      "bitis": 150.913
+    }
+  ],
+  "uyarilar": [
+    "S015: anlatımla eşleşme bulunamadı, zaman tahmin edildi"
+  ]
+}
