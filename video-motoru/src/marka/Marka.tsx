@@ -19,7 +19,8 @@ export type ProfilProps = { src?: string };
 export const KanalProfil: React.FC<ProfilProps> = ({ src }) =>
   src ? (
     <AbsoluteFill style={{ background: tema.zemin }}>
-      <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      {/* Flow görsellerindeki boyalı beyaz kâğıt kenarı yuvarlak kırpmada görünmesin */}
+      <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", transform: "scale(1.12)" }} />
     </AbsoluteFill>
   ) : (
     <AbsoluteFill style={{ background: KAGIT.kraft, backgroundImage: kraftDoku, justifyContent: "center", alignItems: "center" }}>
@@ -36,7 +37,7 @@ export const KanalProfil: React.FC<ProfilProps> = ({ src }) =>
 export type BannerProps = { src?: string };
 export const KanalBanner: React.FC<BannerProps> = ({ src }) => (
   <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 50%, #2B3946, ${tema.zemin} 75%)` }}>
-    {src && <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />}
+    {src && <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", transform: "scale(1.05)" }} />}
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
       <div style={{ position: "relative", transform: "rotate(-1.5deg)", filter: "drop-shadow(0 18px 30px rgba(0,0,0,0.45))" }}>
         <div style={{ width: 1180, height: 330, background: KAGIT.kraft, backgroundImage: kraftDoku, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", color: KAGIT.murekkep, fontFamily: EL_YAZISI_FONT }}>
