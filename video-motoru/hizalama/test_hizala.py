@@ -149,3 +149,14 @@ def test_eslesmeyen_sahne_ses_basindan_baslar():
     z = hizala(sahneler, k, 6.0, "tr", ses_basi_bul=lambda a, b: 2.6)
     assert z["sahneler"][1]["baslangic"] == pytest.approx(2.6)
     assert z["sahneler"][2]["baslangic"] == pytest.approx(4.0)
+
+
+def test_ses_basi_onceki_cumlenin_kuyrugunu_atlar():
+    import numpy as np
+    from hizala import ses_basi
+    sr = 16000
+    t = lambda sn: np.arange(int(sn * sr)) / sr
+    ses = np.zeros(4 * sr, np.float32)
+    ses[0:int(1.3 * sr)] = 0.3 * np.sin(2 * np.pi * 200 * t(1.3))  # önceki cümle 1.3 sn'de bitiyor
+    ses[int(1.6 * sr):int(2.4 * sr)] = 0.5 * np.sin(2 * np.pi * 300 * t(0.8))  # nida 1.6'da başlıyor
+    assert ses_basi(ses, sr, 1.0, 3.0) == pytest.approx(1.6, abs=0.03)

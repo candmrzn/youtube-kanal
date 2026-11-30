@@ -47,3 +47,10 @@ describe("gecisleriIsaretle", () => {
     expect(g.map((x) => x.gecisli)).toEqual([false, false, true, false]);
   });
 });
+
+describe("gecisleriIsaretle klip", () => {
+  it("klip sahnesine çapraz geçiş yok (ağız/ses senkronu kaymasın)", () => {
+    const g = gecisleriIsaretle([s("S001", 0, 90), s("S002", 90, 60, { src: "k/S002.mp4", tur: "klip" })], []);
+    expect(g[1].gecisli).toBe(false);
+  });
+});

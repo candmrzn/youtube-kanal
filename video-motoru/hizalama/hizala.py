@@ -136,9 +136,15 @@ def ses_basi(ses, sr: int, bas: float, bit: float, esik_db: float = -30.0, pence
         return None
     esik = tepe * 10 ** (esik_db / 20)
     i0, i1 = int(bas * sr) // n, min(k, int(np.ceil(bit * sr / n)))
+    gerekli = max(1, int(0.1 / pencere))  # önceki cümlenin kuyruğunu atla: önce ≥0.1 sn sessizlik
+    sessiz = gerekli if (i0 == 0 or rms[i0 - 1] <= esik) and rms[i0] <= esik else 0
     for i in range(i0, i1):
-        if rms[i] > esik:
+        if rms[i] <= esik:
+            sessiz += 1
+        elif sessiz >= gerekli:
             return round(i * n / sr, 3)
+        else:
+            sessiz = 0
     return None
 
 

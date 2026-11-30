@@ -32,5 +32,6 @@ export function hareketGruplari(sahneler: BolumSahnesi[]): BolumSahnesi[] {
 /** Çapraz geçişle girecek sahneleri işaretler: ilk sahne, chapter başı (kararma var) ve grup içi devam hariç. */
 export function gecisleriIsaretle(sahneler: BolumSahnesi[], chapterBaslari: number[]): BolumSahnesi[] {
   const baslar = new Set(chapterBaslari);
-  return sahneler.map((s, i) => ({ ...s, gecisli: i > 0 && !baslar.has(s.ilk) && !(s.grupOfset !== undefined && s.grupOfset > 0) }));
+  // klipler sert kesimle girer: geçiş, klipteki ağız/el hareketini sesten geride bırakır
+  return sahneler.map((s, i) => ({ ...s, gecisli: i > 0 && s.tur !== "klip" && !baslar.has(s.ilk) && !(s.grupOfset !== undefined && s.grupOfset > 0) }));
 }
