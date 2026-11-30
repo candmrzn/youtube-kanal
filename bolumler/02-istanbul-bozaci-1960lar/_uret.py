@@ -12,7 +12,6 @@ RIZA = "Rıza Bey from the reference (a thin old man in his seventies, white hai
 SOKAK = "a narrow sloping cobbled street of old wooden Istanbul houses with projecting bay windows, dim yellow street lamps, a minaret silhouette far at the end, winter night, 1960s"
 GUGUM = "two tall lidded metal güğüm jugs"
 M = " Main subject centered in the frame."
-PARCA_SINIRI = 300  # seslendirme aracının tek seferde kabul ettiği karakter
 
 REFS = [
     ("R01", "Hero character sheet", "Character sheet of a 14-year-old Istanbul boy, a boza seller's apprentice in the 1960s: thin, dark wool coat a size too big, grey trousers, worn leather shoes, signal red knitted beanie. Front view, side view and back view side by side on a plain light background, full body."),
@@ -98,38 +97,6 @@ s(4, "Bugün boza bir şişede bekliyor. O kış bir sesle gelirdi. Senin sesinl
 s(4, "Sen olsan bu sokakları kaç gece yürürdün? Yorumlarda yaz. Başka bir unutulmuş mesleği yaşamak istersen, abone ol.", gorsel="S037", hareket="zoom-out", atmosfer=["kar"])
 
 
-# ElevenLabs (eleven_v3/v4) ses etiketleri: anlatıcı sakin kalır, duygu yalnız gereken yerde.
-# Değer bir metinse sahnenin başına eklenir; (eski, yeni) ise metnin içinde değiştirilir.
-# Etiketler yalnız senaryo.md'deki ElevenLabs metnine girer; sahneler.json (hizalama) temiz kalır.
-DUYGU = {
-    "S001": "[calm]",
-    "S003": "[softly]",
-    "S004": ("Boozaaa!", "[shouting from far away] Boozaaa!"),
-    "S005": "[warmly]",
-    "S007": "[gently]",
-    "S011": ("Fener senden.", "[quietly] Fener senden."),
-    "S014": "[slowly]",
-    "S015": ("Boozaaa!", "[shouting] Boozaaa!"),
-    "S017": "[encouraging]",
-    "S018": ("Boo…", "[voice cracking] Boo… [embarrassed]"),
-    "S019": "[amused]",
-    "S020": "[firmly]",
-    "S023": "[softly]",
-    "S026": "[chuckles]",
-    "S029": "[softly]",
-    "S031": "[warmly]",
-    "S035": "[playful]",
-    "S037": "[quietly]",
-    "S038": "[tired]",
-    "S040": "[seriously]",
-    "S042": ("Karnından.", "[inhales deeply] Karnından."),
-    "S043": [("Boozaaa!", "[shouting] Boozaaa!"), ("Bu sefer", "[proudly] Bu sefer")],
-    "S045": ("Boo…", "[childlike, voice cracking] Boo…"),
-    "S046": "[warmly]",
-    "S047": "[softly, nostalgic]",
-    "S048": "[warm, conversational]",
-}
-
 # Gemini 3.8 TTS satır içi olaylar: açılı parantez, yalnız belgelenmiş olanlar
 # (<short pause>, <sigh>, <laugh>, <gasp>, <cough>; ai.google.dev speech-generation). Duygu Style talimatında.
 GEMINI = {
@@ -156,18 +123,6 @@ def _uygula(metin: str, d) -> str:
 
 def gemini_etiketli(x: dict) -> str:
     return _uygula(x["anlatim"], GEMINI[x["id"]]) if x["id"] in GEMINI else x["anlatim"]
-
-
-def etiketli(x: dict) -> str:
-    d, metin = DUYGU.get(x["id"]), x["anlatim"]
-    if d is None:
-        return metin
-    if isinstance(d, str):
-        return f"{d} {metin}"
-    for eski, yeni in d if isinstance(d, list) else [d]:
-        assert eski in metin, f"{x['id']}: '{eski}' metinde yok"
-        metin = metin.replace(eski, yeni, 1)
-    return metin
 
 
 def uret(klasor: Path) -> None:
@@ -197,19 +152,7 @@ def uret(klasor: Path) -> None:
     for no, ad in enumerate(CHAPTERS, 1):
         satir += [f"## {no}. {ad}", ""] + [f"- **{x['id']}** {x['anlatim']}" for x in S if x["chapter"] == no] + [""]
     bloklar = [" ".join(x["anlatim"] for x in S if x["chapter"] == ch) for ch in range(1, len(CHAPTERS) + 1)]
-    tam = " [long pause] ".join(bloklar)
-    satir += ["## Okunacak metin (ElevenLabs'e yapıştırılır)", "",
-              f"Tek parça ({len(tam)} karakter). Chapter sınırlarında `[long pause]` var. Kaydı `ses/anlatim.mp3` olarak koy.", "",
-              "```", tam, "```", ""]
-    eblok = [" ".join(etiketli(x) for x in S if x["chapter"] == ch) for ch in range(1, len(CHAPTERS) + 1)]
-    etam = " [long pause] ".join(eblok)
-    satir += ["## ElevenLabs — duygu etiketli metin", "",
-              "Model `eleven_v3`/`eleven_v4` (ses etiketlerini destekleyen). Köşeli parantezdeki İngilizce etiketler okunmaz, ses tonunu yönlendirir. "
-              f"Tek parça {len(etam)} karakter; çok uzun gelirse aşağıdaki chapter parçalarını sırayla `ses/01.mp3` … `ses/{len(eblok):02}.mp3` olarak kaydet "
-              "(o zaman `anlatim.mp3` koyma; tek parçaysa yalnız `anlatim.mp3`).", "",
-              "```", etam, "```", ""]
-    for n, t in enumerate(eblok, 1):
-        satir += [f"### Chapter {n} → `ses/{n:02}.mp3` · {len(t)} karakter", "", "```", t + (" [long pause]" if n < len(eblok) else ""), "```", ""]
+    tam = " ".join(bloklar)
     gstil = ("Warm, close-mic documentary narrator telling a story in natural Istanbul Turkish, at a lively, natural conversational pace "
              "(not slow, not dragging); brief pauses at sentence ends and a longer pause between scenes. Shout every 'Boozaaa!' long and loud "
              "like a street vendor (the first one sounds far away). On the first 'Boo…' let the voice crack, embarrassed; the last 'Boo…' is a "
@@ -217,29 +160,11 @@ def uret(klasor: Path) -> None:
              "the final question warm and conversational.")
     gblok = [" ".join(gemini_etiketli(x) for x in S if x["chapter"] == ch) for ch in range(1, len(CHAPTERS) + 1)]
     gtam = "\n\n<short pause> <short pause>\n\n".join(gblok)  # chapter arası daha uzun duraklama; köşeli etiket yok (Gemini onları okur)
-    satir += ["## Gemini TTS (Google AI Studio) — etiketsiz metin", "",
+    satir += ["## Seslendirme — Gemini TTS (Google AI Studio, ses: Sadaltager)", "",
               "Gemini köşeli parantezli ElevenLabs etiketlerini (`[quietly]` gibi) **yüksek sesle okur**. Duygu bu yüzden metinde değil, "
               "**Style** kutusundaki talimatta. Metinde yalnız Gemini'nin kendi `<...>` olay etiketleri var: `<short pause>`, `<sigh>`, `<laugh>` "
               "(belgelenmiş olanlar; kutuya `<` yazınca tam liste çıkar). Bir etiket yüksek sesle okunursa onu silip yeniden üret.", "",
               "**Style kutusuna:**", "", "```", gstil, "```", "", "**Metin kutusuna:**", "", "```", gtam, "```", ""]
-    # sahne sınırlarından, chapter'ı aşmadan ≤ PARCA_SINIRI karakterlik parçalar
-    parcalar = []
-    for ch in range(1, len(CHAPTERS) + 1):
-        cur = ""
-        for x in (x for x in S if x["chapter"] == ch):
-            aday = (cur + " " + x["anlatim"]).strip()
-            if cur and len(aday) > PARCA_SINIRI:
-                parcalar.append((ch, cur))
-                cur = x["anlatim"]
-            else:
-                cur = aday
-        parcalar.append((ch, cur))
-    assert all(len(t) <= PARCA_SINIRI for _, t in parcalar), "tek sahne parça sınırını aşıyor"
-    satir += [f"## {PARCA_SINIRI} karakterlik parçalar", "",
-              f"Her parçayı ayrı seslendir ve `ses/01.mp3`, `ses/02.mp3` … diye sırayla kaydet (o zaman `anlatim.mp3` koyma). Motor parçaları sırayla birleştirip aralarına kısa sessizlik ekler. Chapter sonu olan parçadan sonra bir nefes daha bekle.", ""]
-    for n, (ch, t) in enumerate(parcalar, 1):
-        son = n == len(parcalar) or parcalar[n][0] != ch
-        satir += [f"### {n:02} → `ses/{n:02}.mp3` · {len(t)} karakter · chapter {ch}{' (chapter sonu)' if son else ''}", "", "```", t, "```", ""]
     (klasor / "senaryo.md").write_text("\n".join(satir), encoding="utf-8")
     print(f"sahne {len(S)} · benzersiz görsel {sum(1 for x in S if 'prompt' in x)} · klip {sum(1 for x in S if 'klip_prompt' in x)} · kart {sum(1 for x in S if 'kart' in x)} · efekt {len(EFEKTLER)} · kelime {kelime} · {len(tam)} karakter")
 
