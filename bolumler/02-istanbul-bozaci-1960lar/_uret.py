@@ -100,6 +100,51 @@ s(4, "Bugün boza bir şişede bekliyor. O kış bir sesle gelirdi. Senin sesinl
 s(4, "Sen olsan bu sokakları kaç gece yürürdün? Yorumlarda yaz. Başka bir unutulmuş mesleği yaşamak istersen, abone ol.", gorsel="S037", hareket="zoom-out", atmosfer=["kar"])
 
 
+# ElevenLabs (eleven_v3/v4) ses etiketleri: anlatıcı sakin kalır, duygu yalnız gereken yerde.
+# Değer bir metinse sahnenin başına eklenir; (eski, yeni) ise metnin içinde değiştirilir.
+# Etiketler yalnız senaryo.md'deki ElevenLabs metnine girer; sahneler.json (hizalama) temiz kalır.
+DUYGU = {
+    "S001": "[calm]",
+    "S003": "[softly]",
+    "S004": ("Boozaaa!", "[shouting from far away] Boozaaa!"),
+    "S005": "[warmly]",
+    "S007": "[gently]",
+    "S011": ("Fener senden.", "[quietly] Fener senden."),
+    "S014": "[slowly]",
+    "S015": ("Boozaaa!", "[shouting] Boozaaa!"),
+    "S017": "[encouraging]",
+    "S018": ("Boo…", "[voice cracking] Boo… [embarrassed]"),
+    "S019": "[amused]",
+    "S020": "[firmly]",
+    "S023": "[softly]",
+    "S026": "[chuckles]",
+    "S029": "[softly]",
+    "S031": "[warmly]",
+    "S035": "[playful]",
+    "S037": "[quietly]",
+    "S038": "[tired]",
+    "S040": "[seriously]",
+    "S042": ("Karnından.", "[inhales deeply] Karnından."),
+    "S043": [("Boozaaa!", "[shouting] Boozaaa!"), ("Bu sefer", "[proudly] Bu sefer")],
+    "S045": ("Boo…", "[childlike, voice cracking] Boo…"),
+    "S046": "[warmly]",
+    "S047": "[softly, nostalgic]",
+    "S048": "[warm, conversational]",
+}
+
+
+def etiketli(x: dict) -> str:
+    d, metin = DUYGU.get(x["id"]), x["anlatim"]
+    if d is None:
+        return metin
+    if isinstance(d, str):
+        return f"{d} {metin}"
+    for eski, yeni in d if isinstance(d, list) else [d]:
+        assert eski in metin, f"{x['id']}: '{eski}' metinde yok"
+        metin = metin.replace(eski, yeni, 1)
+    return metin
+
+
 def uret(klasor: Path) -> None:
     bolum = {
         "bolum": "02-istanbul-bozaci-1960lar",
@@ -131,6 +176,15 @@ def uret(klasor: Path) -> None:
     satir += ["## Okunacak metin (ElevenLabs'e yapıştırılır)", "",
               f"Tek parça ({len(tam)} karakter). Chapter sınırlarında `[long pause]` var. Kaydı `ses/anlatim.mp3` olarak koy.", "",
               "```", tam, "```", ""]
+    eblok = [" ".join(etiketli(x) for x in S if x["chapter"] == ch) for ch in range(1, len(CHAPTERS) + 1)]
+    etam = " [long pause] ".join(eblok)
+    satir += ["## ElevenLabs — duygu etiketli metin", "",
+              "Model `eleven_v3`/`eleven_v4` (ses etiketlerini destekleyen). Köşeli parantezdeki İngilizce etiketler okunmaz, ses tonunu yönlendirir. "
+              f"Tek parça {len(etam)} karakter; çok uzun gelirse aşağıdaki chapter parçalarını sırayla `ses/01.mp3` … `ses/{len(eblok):02}.mp3` olarak kaydet "
+              "(o zaman `anlatim.mp3` koyma; tek parçaysa yalnız `anlatim.mp3`).", "",
+              "```", etam, "```", ""]
+    for n, t in enumerate(eblok, 1):
+        satir += [f"### Chapter {n} → `ses/{n:02}.mp3` · {len(t)} karakter", "", "```", t + (" [long pause]" if n < len(eblok) else ""), "```", ""]
     # sahne sınırlarından, chapter'ı aşmadan ≤ PARCA_SINIRI karakterlik parçalar
     parcalar = []
     for ch in range(1, len(CHAPTERS) + 1):
