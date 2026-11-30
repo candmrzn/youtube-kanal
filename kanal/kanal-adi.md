@@ -6,6 +6,11 @@
 - **YouTube handle:** `@ekmekkapisi` boş görünüyor (30 Kasım 2026'da youtube.com/@ekmekkapisi 404 döndü; dolu bir handle, ör. @dununbirinde, 200 döndü). Kanal açılırken hemen al.
 - **Instagram / TikTok:** otomatik kontrol edilemedi (giriş duvarı). Elle bak: instagram.com/ekmekkapisi, tiktok.com/@ekmekkapisi.
 
+## Kanal görselleri (30 Kasım 2026)
+- **Profil fotoğrafı:** A — aralık kapı ve eşikte ekmek → `kanal/marka/cikti/profil-kapi.png` (kaynak: `kanal/marka/profil-kapi.jpg`, Flow)
+- **Kanal kapağı:** `kanal/marka/cikti/banner.png` (eski meslekler sokağı + kraft not "Ekmek Kapısı / Eski meslekleri bir günlüğüne yaşa")
+- Yeniden üretmek: `cd video-motoru && npm run marka` (promptlar: `kanal/marka/promptlar.md`)
+
 ## Değerlendirilen diğer öneriler
 | Öneri | Not |
 |---|---|
