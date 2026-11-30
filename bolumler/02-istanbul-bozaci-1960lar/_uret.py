@@ -183,6 +183,16 @@ def uret(klasor: Path) -> None:
               "```", etam, "```", ""]
     for n, t in enumerate(eblok, 1):
         satir += [f"### Chapter {n} → `ses/{n:02}.mp3` · {len(t)} karakter", "", "```", t + (" [long pause]" if n < len(eblok) else ""), "```", ""]
+    gstil = ("Warm, close-mic documentary narrator telling a story in natural Istanbul Turkish, at a lively, natural conversational pace "
+             "(not slow, not dragging); brief pauses at sentence ends and a longer pause between scenes. Shout every 'Boozaaa!' long and loud "
+             "like a street vendor (the first one sounds far away). On the first 'Boo…' let the voice crack, embarrassed; the last 'Boo…' is a "
+             "small child's imitation. Say 'Fazla koyuyorsun' and 'Hikâye bedava, boza değil' with a light smile. The ending soft and nostalgic, "
+             "the final question warm and conversational.")
+    gtam = "\n\n".join(bloklar)  # boş satır = sahne arası duraklama; köşeli etiket yok (Gemini onları okur)
+    satir += ["## Gemini TTS (Google AI Studio) — etiketsiz metin", "",
+              "Gemini köşeli parantezli ElevenLabs etiketlerini (`[quietly]` gibi) **yüksek sesle okur**. Duygu bu yüzden metinde değil, "
+              "**Style** kutusundaki talimatta. Metinde yalnız Gemini'nin kendi `<...>` etiketleri kullanılabilir (kutuya `<` yazınca liste çıkar).", "",
+              "**Style kutusuna:**", "", "```", gstil, "```", "", "**Metin kutusuna:**", "", "```", gtam, "```", ""]
     # sahne sınırlarından, chapter'ı aşmadan ≤ PARCA_SINIRI karakterlik parçalar
     parcalar = []
     for ch in range(1, len(CHAPTERS) + 1):
