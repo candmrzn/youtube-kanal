@@ -1,13 +1,17 @@
 # Kanal adı
 
-Seç, sonra YouTube'da (@handle), Instagram ve TikTok'ta müsait mi kontrol et.
+**Seçilen (30 Kasım 2026): Ekmek Kapısı**
 
-| Öneri | Neden | @handle müsait mi? | Not |
-|---|---|---|---|
-| Once, For a Living | "Bir zamanlar, geçimini…" — formatın özünü söylüyor | | |
-| Someone Else's Shift | "Başkasının vardiyası" — ikinci şahıs anlatıma uyuyor | | |
-| Yesterday's Jobs | Kısa, aranabilir | | |
-| Clock In, 1962 | Yıl her bölümde değişebilir, seri hissi | | |
-| The Old Shift | Kısa, akılda kalıcı | | |
+- **Neden:** "geçim kapısı" deyimi doğrudan bir mesleği anlatıyor; Türkiye'deki ve yurtdışındaki eski meslekleri aynı çatı altında topluyor (bozacı da Londra sütçüsü de bir ekmek kapısı). @dununbirinde'yi andırmıyor.
+- **YouTube handle:** `@ekmekkapisi` boş görünüyor (30 Kasım 2026'da youtube.com/@ekmekkapisi 404 döndü; dolu bir handle, ör. @dununbirinde, 200 döndü). Kanal açılırken hemen al.
+- **Instagram / TikTok:** otomatik kontrol edilemedi (giriş duvarı). Elle bak: instagram.com/ekmekkapisi, tiktok.com/@ekmekkapisi.
 
-**Seçilen:** ______
+## Değerlendirilen diğer öneriler
+| Öneri | Not |
+|---|---|
+| Eski Mesai | Kısa, özgün; duygusu zayıf |
+| Vardiya Defteri | Kartlardaki defter imgesine uyuyor; uzun |
+| Bir Günlüğüne | İkinci şahıs anlatıma uyuyor; aramada kaybolur |
+| Zanaat Defteri | El sanatı çağrıştırıyor; hizmet işleri dışarıda kalıyor |
+
+İngilizce kanal dönemindeki öneriler (Once, For a Living; Someone Else's Shift; …) Türkçe kanala geçişle geçersiz.
