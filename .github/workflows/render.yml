@@ -1,0 +1,107 @@
+# Bölümü GitHub'ın sunucusunda hizalar ve render eder (bilgisayarı yormaz).
+# Başlatma: cd video-motoru && npm run bulut -- <bolum> [--onizleme]
+# Medya (görsel, klip, ses) git'te değil; "medya-<bolum>" etiketli Release'teki medya.zip'ten gelir.
+name: Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      bolum:
+        description: "Bölüm klasörü (ör. 02-istanbul-bozaci-1960lar)"
+        required: true
+      mod:
+        description: "onizleme (540p) ya da render (1080p + YouTube paketi + kapak)"
+        default: onizleme
+        type: choice
+        options: [onizleme, render]
+      hizala:
+        description: "Sesi Whisper ile yeniden hizala"
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ inputs.bolum }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      BOLUM: ${{ inputs.bolum }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bölüm adını doğrula
+        run: |
+          [[ "$BOLUM" =~ ^[a-z0-9][a-z0-9-]*$ ]] || { echo "Geçersiz bölüm adı: $BOLUM"; exit 1; }
+          test -f "bolumler/$BOLUM/sahneler.json"
+
+      - name: Medyayı indir
+        run: |
+          gh release download "medya-$BOLUM" --pattern medya.zip --dir /tmp/medya
+          unzip -q -o /tmp/medya/medya.zip -d "bolumler/$BOLUM"
+          if [ -d "bolumler/$BOLUM/_muzik" ]; then mkdir -p kanal/muzik && mv "bolumler/$BOLUM/_muzik/"* kanal/muzik/; fi
+          du -sh "bolumler/$BOLUM"/{gorseller,klipler,ses} 2>/dev/null || true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: video-motoru/package-lock.json
+
+      - name: Node paketleri
+        working-directory: video-motoru
+        run: npm ci
+
+      - name: Chrome bağımlılıkları (Remotion)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+          cd video-motoru && npx remotion browser ensure
+
+      - uses: astral-sh/setup-uv@v5
+        if: ${{ inputs.hizala }}
+        with:
+          enable-cache: true
+          cache-dependency-glob: video-motoru/hizalama/uv.lock
+
+      - name: Whisper modeli önbelleği
+        if: ${{ inputs.hizala }}
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-${{ runner.os }}-small-v1
+
+      - name: Hizala
+        if: ${{ inputs.hizala }}
+        working-directory: video-motoru/hizalama
+        run: uv run python hizala.py "../../bolumler/$BOLUM"
+
+      - name: Render
+        working-directory: video-motoru
+        run: |
+          if [ "${{ inputs.mod }}" = "render" ]; then
+            npm run render -- "$BOLUM"
+            npm run paket -- "$BOLUM"
+            if grep -q '"kapaklar"' "../bolumler/$BOLUM/sahneler.json"; then npm run kapak -- "$BOLUM"; fi
+          else
+            npm run onizleme -- "$BOLUM"
+          fi
+
+      - name: Çıktıları topla
+        run: |
+          mkdir -p /tmp/cikti
+          cp -r "bolumler/$BOLUM/cikti/." /tmp/cikti/
+          cp "bolumler/$BOLUM/zamanlama.json" "bolumler/$BOLUM/altyazi.srt" /tmp/cikti/ 2>/dev/null || true
+          ls -la /tmp/cikti
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cikti-${{ inputs.bolum }}
+          path: /tmp/cikti
+          retention-days: 3

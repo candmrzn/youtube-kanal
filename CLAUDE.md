@@ -13,6 +13,7 @@
 - `video-motoru/hizalama/` — Whisper hizalama (uv). Testler: `uv run pytest`. Komut: `uv run python hizala.py <bolum-klasoru>`
 - `video-motoru/kaggle/` — Kaggle'da ücretsiz GPU ile LTX-Video klip üretimi (yedek yol; Flow öncelikli). Paket: `npm run kaggle -- <bolum>`; adımlar `video-motoru/kaggle/README.md`. Testler: `uv run pytest`
 - `video-motoru/seslendirme/` — Kaggle'da ücretsiz GPU ile Chatterbox Multilingual seslendirme (ElevenLabs'e ücretsiz alternatif; Türkçe destekli). Paket: `npm run seslendirme -- <bolum>` → `ses/01.mp3 …`; referans ses `kanal/ses-referans.wav`; adımlar `video-motoru/seslendirme/README.md`. Testler: `uv run pytest`
+- **Bulutta hizalama + render (GitHub Actions, bilgisayarı yormaz):** `npm run bulut -- <bolum> [--render] [--hizalama-yok]` → medyayı geçici `medya-<bolum>` Release'ine yükler, `.github/workflows/render.yml`'i çalıştırır, çıktıları `cikti/`'ya indirir, Release'i siler. Önce `git push origin main`. Depo public: `dununbirinde-analiz/` git'e girmez
 - `video-motoru/derinlik/` — derinlik haritası (Depth Anything V2 Small, uv). Testler: `uv run pytest`. Komut: `uv run python derinlik.py <bolum-klasoru> [S005 ...]` → `gorseller/derinlik/<id>.png`; haritası olan görsel sahne kurguda otomatik derinlikli parallax ile oynar
 
 ## Kurallar

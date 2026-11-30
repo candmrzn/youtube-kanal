@@ -19,3 +19,6 @@ public/_onizleme/
 !video-motoru/test/**/*.jpg
 !video-motoru/test/ornek-bolum/ses/_birlesik.wav
 .props/
+
+# Başka kanalın analizi: yalnız yerelde (public depoya girmez)
+dununbirinde-analiz/
