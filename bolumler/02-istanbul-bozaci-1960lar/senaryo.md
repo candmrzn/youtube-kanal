@@ -71,7 +71,7 @@ Gemini köşeli parantezli ElevenLabs etiketlerini (`[quietly]` gibi) **yüksek 
 **Style kutusuna:**
 
 ```
-Warm, close-mic documentary narrator telling a story in natural Istanbul Turkish, at a lively, natural conversational pace (not slow, not dragging); brief pauses at sentence ends and a longer pause between scenes. Shout every 'Boozaaa!' long and loud like a street vendor (the first one sounds far away). On the first 'Boo…' let the voice crack, embarrassed; the last 'Boo…' is a small child's imitation. Say 'Fazla koyuyorsun' and 'Hikâye bedava, boza değil' with a light smile. The ending soft and nostalgic, the final question warm and conversational.
+Warm, slightly older Istanbul storyteller remembering his own childhood, gentle and intimate as if by a stove on a winter night; natural pace with tender pauses at emotional moments. Shout every 'Boozaaa!' long and loud like a street vendor, with nostalgic pride (the first one sounds far away). On the first 'Boo…' let the voice crack, embarrassed; the last 'Boo…' is a small child's imitation. Smile through 'Fazla koyuyorsun' and 'Hikâye bedava, boza değil'. The ending soft, nostalgic, almost a whisper.
 ```
 
 **Metin kutusuna:**

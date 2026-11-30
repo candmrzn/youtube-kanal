@@ -153,11 +153,11 @@ def uret(klasor: Path) -> None:
         satir += [f"## {no}. {ad}", ""] + [f"- **{x['id']}** {x['anlatim']}" for x in S if x["chapter"] == no] + [""]
     bloklar = [" ".join(x["anlatim"] for x in S if x["chapter"] == ch) for ch in range(1, len(CHAPTERS) + 1)]
     tam = " ".join(bloklar)
-    gstil = ("Warm, close-mic documentary narrator telling a story in natural Istanbul Turkish, at a lively, natural conversational pace "
-             "(not slow, not dragging); brief pauses at sentence ends and a longer pause between scenes. Shout every 'Boozaaa!' long and loud "
-             "like a street vendor (the first one sounds far away). On the first 'Boo…' let the voice crack, embarrassed; the last 'Boo…' is a "
-             "small child's imitation. Say 'Fazla koyuyorsun' and 'Hikâye bedava, boza değil' with a light smile. The ending soft and nostalgic, "
-             "the final question warm and conversational.")
+    # Stil 2 "Masalcı" (kullanıcı seçimi, 30 Kasım 2026)
+    gstil = ("Warm, slightly older Istanbul storyteller remembering his own childhood, gentle and intimate as if by a stove on a winter night; "
+             "natural pace with tender pauses at emotional moments. Shout every 'Boozaaa!' long and loud like a street vendor, with nostalgic pride "
+             "(the first one sounds far away). On the first 'Boo…' let the voice crack, embarrassed; the last 'Boo…' is a small child's imitation. "
+             "Smile through 'Fazla koyuyorsun' and 'Hikâye bedava, boza değil'. The ending soft, nostalgic, almost a whisper.")
     gblok = [" ".join(gemini_etiketli(x) for x in S if x["chapter"] == ch) for ch in range(1, len(CHAPTERS) + 1)]
     gtam = "\n\n<short pause> <short pause>\n\n".join(gblok)  # chapter arası daha uzun duraklama; köşeli etiket yok (Gemini onları okur)
     satir += ["## Seslendirme — Gemini TTS (Google AI Studio, ses: Sadaltager)", "",

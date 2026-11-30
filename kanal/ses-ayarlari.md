@@ -32,7 +32,7 @@
 | Araç | Google AI Studio → Generate speech (Playground, ücretsiz; API anahtarı ve faturalandırma gerekmedi) |
 | Model | Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`) |
 | Ses | **Sadaltager** ("Knowledgeable", orta perde) |
-| Stil | `senaryo.md` → "Gemini TTS" bölümündeki Style talimatı (canlı doğal tempo; nidalar bağırarak) |
+| Stil | "Masalcı": çocukluğunu anlatan sıcak, biraz yaşlı İstanbullu anlatıcı; doğal tempo, duygusal anlarda yumuşak duraklar. Tam talimat `senaryo.md` → Seslendirme bölümünde |
 | Metin | Aynı bölümdeki etiketsiz metin. Köşeli `[...]` etiket yok: Gemini onları okur. Yalnız Gemini'nin `<...>` etiketleri |
 | Çıktı | `ses/anlatim.wav` (ya da `.mp3`) |
 
