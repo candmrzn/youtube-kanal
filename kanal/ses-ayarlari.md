@@ -25,6 +25,19 @@
 
 ---
 
+# Türkçe kanal — Gemini TTS (seçilen ses, 30 Kasım 2026)
+
+| Ayar | Değer |
+|---|---|
+| Araç | Google AI Studio → Generate speech (Playground, ücretsiz; API anahtarı ve faturalandırma gerekmedi) |
+| Model | Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`) |
+| Ses | **Sadaltager** ("Knowledgeable", orta perde) |
+| Stil | `senaryo.md` → "Gemini TTS" bölümündeki Style talimatı (canlı doğal tempo; nidalar bağırarak) |
+| Metin | Aynı bölümdeki etiketsiz metin. Köşeli `[...]` etiket yok: Gemini onları okur. Yalnız Gemini'nin `<...>` etiketleri |
+| Çıktı | `ses/anlatim.wav` (ya da `.mp3`) |
+
+Not: Voice Design (sesi tarifle tasarlama) ücretli katmanda. ElevenLabs (Fatih) bütçe nedeniyle bırakıldı.
+
 # Türkçe kanal — ElevenLabs (bozacı denemesinde kullanılan)
 
 *30 Kasım 2026: bozacı deneme bölümü ElevenLabs `eleven_v4` ile **Fatih – Warm Turkish Audiobook** sesiyle, `senaryo.md`'deki duygu etiketli metinden tek parça (`ses/anlatim.mp3`) üretildi. Dosya adındaki ayarlar: stabilite 50, benzerlik 75.*
