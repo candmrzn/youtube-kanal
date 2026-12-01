@@ -18,7 +18,7 @@ export const Karsilastirma: React.FC = () => {
         <Etiket metin="ŞİMDİKİ" />
       </Sequence>
       <Sequence from={DENEME_SURE} durationInFrames={DENEME_SURE}>
-        <UcBoyutSahne src={src} derinlikSrc={staticFile("deneme/S041-derinlik.png")} fener={{ x: 0.326, y: 0.708 }} kar={700} agiz={{ x: 0.505, y: 0.48 }} sis={0.6} />
+        <UcBoyutSahne src={src} derinlikSrc={staticFile("deneme/S041-derinlik.png")} fener={{ x: 0.326, y: 0.708 }} kar={700} agiz={{ x: 0.505, y: 0.49 }} sis={0.4} />
         <Etiket metin="THREE.JS" />
       </Sequence>
     </AbsoluteFill>

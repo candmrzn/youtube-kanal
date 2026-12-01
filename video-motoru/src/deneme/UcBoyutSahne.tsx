@@ -45,7 +45,7 @@ float fbm(vec2 p) {
   return t;
 }`;
 
-const SIS_RENGI = "vec3(0.115, 0.135, 0.18)"; // doğrusal renk; gece göğünden biraz açık
+const SIS_RENGI = "vec3(0.09, 0.105, 0.14)"; // doğrusal renk; gece göğünden biraz açık
 
 const YUZEY_PARCA = /* glsl */ `
 uniform sampler2D gorsel;
@@ -139,12 +139,12 @@ uniform float olcek;
 varying float vSaydam;
 void main() {
   float yas = mod(zaman - cikis, periyot);
-  vec3 p = agiz + yon * yas * 0.11 + vec3(0.0, 0.035 * yas * yas, 0.0);
-  p.x += sin(yas * 2.3 + cikis * 40.0) * 0.012 * yas;
+  vec3 p = agiz + yon * yas * 0.24 + vec3(0.0, 0.05 * yas * yas, 0.0);
+  p.x += sin(yas * 2.3 + cikis * 40.0) * 0.03 * yas;
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
   float canli = step(yas, omur);
-  gl_PointSize = canli * olcek * (0.018 + yas * 0.07) * (0.7 + 0.6 * boyut) / -mv.z;
-  vSaydam = canli * smoothstep(0.0, 0.12, yas) * pow(max(0.0, 1.0 - yas / omur), 1.6) * 0.20;
+  gl_PointSize = canli * olcek * (0.05 + yas * 0.14) * (0.7 + 0.6 * boyut) / -mv.z;
+  vSaydam = canli * smoothstep(0.0, 0.12, yas) * pow(max(0.0, 1.0 - yas / omur), 1.4) * 0.075;
   gl_Position = projectionMatrix * mv;
 }`;
 
@@ -152,7 +152,7 @@ const BUHAR_PARCA = /* glsl */ `
 varying float vSaydam;
 void main() {
   float r = length(gl_PointCoord - 0.5) * 2.0;
-  float a = exp(-r * r * 3.0) * vSaydam;
+  float a = exp(-r * r * 4.5) * vSaydam;
   gl_FragColor = vec4(0.82, 0.85, 0.9, a);
   #include <colorspace_fragment>
 }`;
@@ -267,7 +267,7 @@ async function kur(tuval: HTMLCanvasElement, p: UcBoyutSahneProps, en: number, b
   if (p.agiz) {
     const dz = derinlikOku(derinlik.image as HTMLImageElement, p.agiz.x, p.agiz.y);
     const agiz = new THREE.Vector3((p.agiz.x - 0.5) * yh * oran, (0.5 - p.agiz.y) * yh, (dz - 0.5) * DERINLIK_GUCU + 0.03);
-    const m = 90;
+    const m = 220;
     const rb = rastgele(7);
     const cikis = new Float32Array(m);
     const yon = new Float32Array(m * 3);
@@ -276,7 +276,7 @@ async function kur(tuval: HTMLCanvasElement, p: UcBoyutSahneProps, en: number, b
     for (let i = 0; i < m; i++) {
       const nefes = i % 2; // periyot başına bir nefes; iki dizi faz kaydırma ile doğal dursun
       cikis[i] = 1.0 + nefes * 0.05 + rb() * 0.85;
-      yon.set([(rb() - 0.5) * 0.5, -0.15 + rb() * 0.25, 0.35 + rb() * 0.4], i * 3);
+      yon.set([0.25 + (rb() - 0.5) * 0.6, -0.1 + rb() * 0.3, 0.2 + rb() * 0.3], i * 3); // fenerin tersine, hafif yukarı
       bb[i] = rb();
     }
     const bg = new THREE.BufferGeometry();
