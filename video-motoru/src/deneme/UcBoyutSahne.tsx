@@ -139,12 +139,12 @@ uniform float olcek;
 varying float vSaydam;
 void main() {
   float yas = mod(zaman - cikis, periyot);
-  vec3 p = agiz + yon * yas * 0.24 + vec3(0.0, 0.05 * yas * yas, 0.0);
+  vec3 p = agiz + yon * (1.0 - exp(-yas * 1.6)) * 0.42 + vec3(0.0, 0.06 * yas * yas, 0.0); // hızlı çıkar, havada yavaşlar
   p.x += sin(yas * 2.3 + cikis * 40.0) * 0.03 * yas;
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
   float canli = step(yas, omur);
-  gl_PointSize = canli * olcek * (0.05 + yas * 0.14) * (0.7 + 0.6 * boyut) / -mv.z;
-  vSaydam = canli * smoothstep(0.0, 0.12, yas) * pow(max(0.0, 1.0 - yas / omur), 1.4) * 0.075;
+  gl_PointSize = canli * olcek * (0.025 + yas * 0.16) * (0.6 + 0.8 * boyut) / -mv.z;
+  vSaydam = canli * smoothstep(0.0, 0.12, yas) * pow(max(0.0, 1.0 - yas / omur), 1.4) * 0.06;
   gl_Position = projectionMatrix * mv;
 }`;
 
@@ -276,7 +276,7 @@ async function kur(tuval: HTMLCanvasElement, p: UcBoyutSahneProps, en: number, b
     for (let i = 0; i < m; i++) {
       const nefes = i % 2; // periyot başına bir nefes; iki dizi faz kaydırma ile doğal dursun
       cikis[i] = 1.0 + nefes * 0.05 + rb() * 0.85;
-      yon.set([0.25 + (rb() - 0.5) * 0.6, -0.1 + rb() * 0.3, 0.2 + rb() * 0.3], i * 3); // fenerin tersine, hafif yukarı
+      yon.set([0.55 + (rb() - 0.5) * 0.7, -0.05 + rb() * 0.35, 0.15 + rb() * 0.2], i * 3); // fenerin tersine, yana ve hafif yukarı
       bb[i] = rb();
     }
     const bg = new THREE.BufferGeometry();
