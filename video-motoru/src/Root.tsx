@@ -6,6 +6,7 @@ import { Kapak, type KapakProps } from "./Kapak";
 import type { BolumProps } from "./bolumTipleri";
 import type { Kart as KartTipi } from "./sema";
 import { SahneGorseli, type SahneGorseliProps } from "./bilesenler/SahneGorseli";
+import { Karsilastirma, DENEME_SURE } from "./deneme/Karsilastirma";
 
 const onizlemeProps: SahneGorseliProps = {
   sahne: { id: "S001", chapter: 1, anlatim: "", hareket: "zoom-in", atmosfer: ["ampul", "toz"], kadraj: { x: 0.45, y: 0.5, zoom: 1.2 } },
@@ -21,5 +22,6 @@ export const Root: React.FC = () => (
     <Composition id="Bolum" component={Bolum} durationInFrames={30} fps={30} width={1920} height={1080} defaultProps={{ fps: 30, toplamKare: 30, sahneler: [], chapterBaslari: [] } as BolumProps} calculateMetadata={bolumMetadata} />
     <Composition id="Short" component={Short} durationInFrames={30} fps={30} width={1080} height={1920} defaultProps={{ fps: 30, sureKare: 30, sahneler: [], sesBaslangicKare: 0, etiket: "Your first round" } as ShortProps} calculateMetadata={shortMetadata} />
     <Composition id="Kapak" component={Kapak} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{ metin: "THE ROUND IS YOURS", vurgu: "YOURS", damga: "1962 · LONDON" } as KapakProps} />
+    <Composition id="Deneme3B" component={Karsilastirma} durationInFrames={DENEME_SURE * 2} fps={30} width={1920} height={1080} />
   </>
 );

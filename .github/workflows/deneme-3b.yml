@@ -1,0 +1,64 @@
+# DENEME: Three.js sahnesi (S041) — yalnızca deneme-3b dalına push'ta çalışır.
+# Medya: "medya-deneme-3b" Release'indeki S041.jpg. Çıktı: deneme-3b artifact'i.
+name: Deneme 3B
+
+on:
+  push:
+    branches: [deneme-3b]
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Görseli indir
+        run: |
+          mkdir -p /tmp/b/gorseller
+          gh release download medya-deneme-3b --pattern S041.jpg --dir /tmp/b/gorseller
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: video-motoru/derinlik/uv.lock
+
+      - name: Derinlik haritası
+        working-directory: video-motoru/derinlik
+        run: |
+          uv run python derinlik.py /tmp/b S041
+          mkdir -p ../public/deneme
+          cp /tmp/b/gorseller/S041.jpg ../public/deneme/S041.jpg
+          cp /tmp/b/gorseller/derinlik/S041.png ../public/deneme/S041-derinlik.png
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: video-motoru/package-lock.json
+
+      - name: Node paketleri ve Chrome
+        working-directory: video-motoru
+        run: |
+          npm ci
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+          npx remotion browser ensure
+
+      - name: Render
+        working-directory: video-motoru
+        run: |
+          mkdir -p /tmp/cikti
+          cp public/deneme/S041-derinlik.png /tmp/cikti/
+          time npx remotion render src/index.ts Deneme3B /tmp/cikti/deneme-3b.mp4 --gl=swangle --crf=18
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deneme-3b
+          path: /tmp/cikti
+          retention-days: 3
