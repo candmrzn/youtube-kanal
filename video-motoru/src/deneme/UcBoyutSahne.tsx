@@ -17,7 +17,7 @@ export type UcBoyutSahneProps = {
 };
 
 const DERINLIK_GUCU = 0.32; // yakın/uzak arasındaki z farkı (yüzey yüksekliği 2 birim)
-const TASMA = 1.14; // kamera kenarı görmesin diye yüzey büyütmesi
+const TASMA = 1.08; // kamera kenarı görmesin diye yüzey büyütmesi
 
 const YUZEY_KOSE = /* glsl */ `
 uniform sampler2D derinlik;
@@ -47,6 +47,7 @@ void main() {
   c += c * sicak * hale * 0.55 * titreme;              // yüzeyleri ısıt
   c += sicak * cekirdek * 0.22 * titreme;              // parıltı
   gl_FragColor = vec4(c, 1.0);
+  #include <colorspace_fragment>
 }`;
 
 const KAR_KOSE = /* glsl */ `
@@ -73,6 +74,7 @@ void main() {
   float r = length(gl_PointCoord - 0.5) * 2.0;
   float a = smoothstep(1.0, 0.25, r) * vSaydam;
   gl_FragColor = vec4(0.93, 0.95, 1.0, a);
+  #include <colorspace_fragment>
 }`;
 
 function rastgele(tohum: number) {
@@ -190,7 +192,7 @@ export const UcBoyutSahne: React.FC<UcBoyutSahneProps> = (p) => {
     const t = f / fps;
     const e = yumusat(f / Math.max(1, durationInFrames - 1));
     // kamera: yavaşça ileri süzülür ve hafifçe sola döner; bakış yüzeyin ortasında
-    k.kamera.position.set(0.06 - 0.12 * e, 0.02 - 0.03 * e, k.mesafe * (1 - 0.1 * e));
+    k.kamera.position.set(0.04 - 0.08 * e, 0.01 - 0.02 * e, k.mesafe * (1 - 0.07 * e));
     k.kamera.lookAt(0, 0, 0);
     k.yuzey.uniforms.titreme.value = titreme(t);
     k.kar.uniforms.zaman.value = t;
