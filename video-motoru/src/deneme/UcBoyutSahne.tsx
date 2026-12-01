@@ -14,6 +14,8 @@ export type UcBoyutSahneProps = {
   derinlikSrc: string;
   fener?: { x: number; y: number }; // görüntü koordinatı 0–1 (sol üst köken)
   kar?: number; // tane sayısı
+  agiz?: { x: number; y: number }; // görüntü koordinatı; verilirse ara ara nefes buharı çıkar
+  sis?: number; // 0–1: uzak planlarda sis ve kayan sis katmanı
 };
 
 const DERINLIK_GUCU = 0.32; // yakın/uzak arasındaki z farkı (yüzey yüksekliği 2 birim)
@@ -30,8 +32,27 @@ void main() {
   gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
 }`;
 
+const GURULTU = /* glsl */ `
+float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float gurultu(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(h21(i), h21(i + vec2(1, 0)), u.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), u.x), u.y);
+}
+float fbm(vec2 p) {
+  float t = 0.0, a = 0.5;
+  for (int i = 0; i < 5; i++) { t += a * gurultu(p); p = p * 2.03 + 17.0; a *= 0.5; }
+  return t;
+}`;
+
+const SIS_RENGI = "vec3(0.115, 0.135, 0.18)"; // doğrusal renk; gece göğünden biraz açık
+
 const YUZEY_PARCA = /* glsl */ `
 uniform sampler2D gorsel;
+uniform sampler2D derinlik;
+uniform float sis;
+uniform float zaman;
+${GURULTU}
 uniform vec2 fener;
 uniform float titreme;
 uniform float oran;
@@ -46,6 +67,11 @@ void main() {
   c *= 0.93 + 0.07 * titreme;                          // ortam ışığı hafifçe nefes alır
   c += c * sicak * hale * 0.55 * titreme;              // yüzeyleri ısıt
   c += sicak * cekirdek * 0.22 * titreme;              // parıltı
+  // derinlik sisi: uzak planlar sise gömülür, sis yavaşça akar
+  float d = texture2D(derinlik, vUv).r;
+  float akis = fbm(vUv * vec2(3.0, 5.0) + vec2(zaman * 0.04, 0.0));
+  float miktar = sis * pow(1.0 - d, 1.6) * (0.55 + 0.6 * akis);
+  c = mix(c, ${SIS_RENGI} + sicak * hale * 0.08 * titreme, clamp(miktar, 0.0, 0.85));
   gl_FragColor = vec4(c, 1.0);
   #include <colorspace_fragment>
 }`;
@@ -77,6 +103,60 @@ void main() {
   #include <colorspace_fragment>
 }`;
 
+const SIS_KOSE = /* glsl */ `
+varying vec2 vUv;
+void main() {
+  vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}`;
+
+const SIS_PARCA = /* glsl */ `
+uniform float zaman;
+uniform float guc;
+uniform float hiz;
+uniform float tohum;
+varying vec2 vUv;
+${GURULTU}
+void main() {
+  vec2 p = vUv * vec2(2.2, 3.0) + vec2(zaman * hiz + tohum, tohum * 0.37);
+  float n = fbm(p);
+  float a = smoothstep(0.42, 0.85, n) * guc;
+  a *= smoothstep(1.0, 0.35, vUv.y) * smoothstep(0.0, 0.12, vUv.y);  // aşağıda yoğun, üstte seyrek
+  a *= smoothstep(0.0, 0.08, vUv.x) * smoothstep(1.0, 0.92, vUv.x);
+  gl_FragColor = vec4(${SIS_RENGI} * 1.25, a);
+  #include <colorspace_fragment>
+}`;
+
+const BUHAR_KOSE = /* glsl */ `
+attribute float cikis;
+attribute vec3 yon;
+attribute float boyut;
+uniform float zaman;
+uniform float periyot;
+uniform float omur;
+uniform vec3 agiz;
+uniform float olcek;
+varying float vSaydam;
+void main() {
+  float yas = mod(zaman - cikis, periyot);
+  vec3 p = agiz + yon * yas * 0.11 + vec3(0.0, 0.035 * yas * yas, 0.0);
+  p.x += sin(yas * 2.3 + cikis * 40.0) * 0.012 * yas;
+  vec4 mv = modelViewMatrix * vec4(p, 1.0);
+  float canli = step(yas, omur);
+  gl_PointSize = canli * olcek * (0.018 + yas * 0.07) * (0.7 + 0.6 * boyut) / -mv.z;
+  vSaydam = canli * smoothstep(0.0, 0.12, yas) * pow(max(0.0, 1.0 - yas / omur), 1.6) * 0.20;
+  gl_Position = projectionMatrix * mv;
+}`;
+
+const BUHAR_PARCA = /* glsl */ `
+varying float vSaydam;
+void main() {
+  float r = length(gl_PointCoord - 0.5) * 2.0;
+  float a = exp(-r * r * 3.0) * vSaydam;
+  gl_FragColor = vec4(0.82, 0.85, 0.9, a);
+  #include <colorspace_fragment>
+}`;
+
 function rastgele(tohum: number) {
   let s = tohum >>> 0;
   return () => {
@@ -95,6 +175,7 @@ type Kurulum = {
   kamera: THREE.PerspectiveCamera;
   yuzey: THREE.ShaderMaterial;
   kar: THREE.ShaderMaterial;
+  zamanli: THREE.ShaderMaterial[]; // her karede "zaman" alan malzemeler
   mesafe: number;
 };
 
@@ -127,8 +208,11 @@ async function kur(tuval: HTMLCanvasElement, p: UcBoyutSahneProps, en: number, b
       fener: { value: new THREE.Vector2(p.fener?.x ?? -9, 1 - (p.fener?.y ?? -9)) },
       titreme: { value: 1 },
       oran: { value: oran },
+      sis: { value: p.sis ?? 0 },
+      zaman: { value: 0 },
     },
   });
+  const zamanli: THREE.ShaderMaterial[] = [yuzey];
   sahne.add(new THREE.Mesh(new THREE.PlaneGeometry(yh * oran, yh, 480, 270), yuzey));
 
   // kar: kameranın önünden yüzeyin biraz önüne kadar
@@ -157,8 +241,79 @@ async function kur(tuval: HTMLCanvasElement, p: UcBoyutSahneProps, en: number, b
     uniforms: { zaman: { value: 0 }, yukseklik: { value: yukseklik }, olcek: { value: boy * 0.012 } },
   });
   sahne.add(new THREE.Points(kg, kar));
+  zamanli.push(kar);
 
-  return { renderer, sahne, kamera, yuzey, kar, mesafe };
+  // kayan sis katmanları: arka sokak ile ön plan arasında; derinlik testi önündeki kişiyi korur
+  if (p.sis) {
+    [
+      { z: -0.07, guc: 0.5, hiz: 0.035, tohum: 3.1 },
+      { z: -0.02, guc: 0.3, hiz: -0.022, tohum: 8.7 },
+    ].forEach((k) => {
+      const m = new THREE.ShaderMaterial({
+        vertexShader: SIS_KOSE,
+        fragmentShader: SIS_PARCA,
+        transparent: true,
+        depthWrite: false,
+        uniforms: { zaman: { value: 0 }, guc: { value: k.guc * p.sis! }, hiz: { value: k.hiz }, tohum: { value: k.tohum } },
+      });
+      const katman = new THREE.Mesh(new THREE.PlaneGeometry(yh * oran * 1.1, yh * 1.1), m);
+      katman.position.z = k.z;
+      sahne.add(katman);
+      zamanli.push(m);
+    });
+  }
+
+  // nefes buharı: ağızdan periyodik olarak çıkan yumuşak bulutçuklar
+  if (p.agiz) {
+    const dz = derinlikOku(derinlik.image as HTMLImageElement, p.agiz.x, p.agiz.y);
+    const agiz = new THREE.Vector3((p.agiz.x - 0.5) * yh * oran, (0.5 - p.agiz.y) * yh, (dz - 0.5) * DERINLIK_GUCU + 0.03);
+    const m = 90;
+    const rb = rastgele(7);
+    const cikis = new Float32Array(m);
+    const yon = new Float32Array(m * 3);
+    const bb = new Float32Array(m);
+    const periyot = 3.4;
+    for (let i = 0; i < m; i++) {
+      const nefes = i % 2; // periyot başına bir nefes; iki dizi faz kaydırma ile doğal dursun
+      cikis[i] = 1.0 + nefes * 0.05 + rb() * 0.85;
+      yon.set([(rb() - 0.5) * 0.5, -0.15 + rb() * 0.25, 0.35 + rb() * 0.4], i * 3);
+      bb[i] = rb();
+    }
+    const bg = new THREE.BufferGeometry();
+    bg.setAttribute("position", new THREE.BufferAttribute(new Float32Array(m * 3), 3));
+    bg.setAttribute("cikis", new THREE.BufferAttribute(cikis, 1));
+    bg.setAttribute("yon", new THREE.BufferAttribute(yon, 3));
+    bg.setAttribute("boyut", new THREE.BufferAttribute(bb, 1));
+    const bm = new THREE.ShaderMaterial({
+      vertexShader: BUHAR_KOSE,
+      fragmentShader: BUHAR_PARCA,
+      transparent: true,
+      depthWrite: false,
+      uniforms: {
+        zaman: { value: 0 },
+        periyot: { value: periyot },
+        omur: { value: 2.2 },
+        agiz: { value: agiz },
+        olcek: { value: boy / (2 * Math.tan(THREE.MathUtils.degToRad(fov / 2))) },
+      },
+    });
+    const noktalar = new THREE.Points(bg, bm);
+    noktalar.frustumCulled = false; // konumlar shader'da hesaplanıyor
+    sahne.add(noktalar);
+    zamanli.push(bm);
+  }
+
+  return { renderer, sahne, kamera, yuzey, kar, zamanli, mesafe };
+}
+
+/** Derinlik haritasından (0–1) tek nokta okur; 1 = yakın. */
+function derinlikOku(img: HTMLImageElement, x: number, y: number): number {
+  const c = document.createElement("canvas");
+  c.width = img.width;
+  c.height = img.height;
+  const g = c.getContext("2d")!;
+  g.drawImage(img, 0, 0);
+  return g.getImageData(Math.round(x * (img.width - 1)), Math.round(y * (img.height - 1)), 1, 1).data[0] / 255;
 }
 
 const yumusat = (t: number) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, t)));
@@ -195,7 +350,7 @@ export const UcBoyutSahne: React.FC<UcBoyutSahneProps> = (p) => {
     k.kamera.position.set(0.04 - 0.08 * e, 0.01 - 0.02 * e, k.mesafe * (1 - 0.07 * e));
     k.kamera.lookAt(0, 0, 0);
     k.yuzey.uniforms.titreme.value = titreme(t);
-    k.kar.uniforms.zaman.value = t;
+    for (const m of k.zamanli) m.uniforms.zaman.value = t;
     k.renderer.render(k.sahne, k.kamera);
     if (ilk.current) {
       ilk.current = false;
